@@ -1,0 +1,670 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import resumen from "../../public/data/resumen_monitor.json";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const y22 = resumen.yearly_evolution.find((y) => y.anio === 2022)!;
+const y25 = resumen.yearly_evolution.find((y) => y.anio === 2025)!;
+const y26 = resumen.yearly_evolution.find((y) => y.anio === 2026)!;
+const growthPct = (((y25.denuncias - y22.denuncias) / y22.denuncias) * 100).toFixed(2);
+const growthPctShort = (((y25.denuncias - y22.denuncias) / y22.denuncias) * 100).toFixed(1);
+const critRow = resumen.category_summary.find((c) => c.categoria_prioridad === "Critico - Alta Brecha")!;
+const urbanGap = resumen.urban_gap_2025;
+const sunCorr = resumen.sunat_correlation_2025;
+const q1 = sunCorr.urban_quartiles.find((q) => q.quartile === "Q1")!;
+const q4 = sunCorr.urban_quartiles.find((q) => q.quartile === "Q4")!;
+const macroSur = resumen.macroregion_2025.regions.find((r) => r.macroregion === "Sur")!;
+const macroNorte = resumen.macroregion_2025.regions.find((r) => r.macroregion === "Norte")!;
+const ratioNorteSur = resumen.macroregion_2025.ratio_tasa_norte_sur;
+const pctSurSobreNorte = resumen.macroregion_2025.pct_gasto_sur_sobre_norte;
+const dsPrio = resumen.clean_datasets.find((d) => d.name === "distritos_priorizados_riesgo")!;
+const dsAnalitico = resumen.clean_datasets.find((d) => d.name === "monitor_extorsion_analitico_v1")!;
+const totalCleanCsvMb = (resumen.clean_datasets.reduce((s, d) => s + d.size_kb, 0) / 1024).toFixed(2);
+const totalDistritos = resumen.coverage_2025.total_distritos || 1892;
+const pctDistAfectados25 = ((y25.distritos_con_extorsion / totalDistritos) * 100).toFixed(1);
+const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
+---
+
+<BaseLayout title="Monitor Cívico de Riesgo Extorsivo · Perú 2022–2026">
+  <main id="monitor-app" data-base={base}>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span>Observatorio Territorial · Ciencia de Datos</span>
+          <span>·</span>
+          <span>1,892 Distritos · Validación {resumen.validation_status}</span>
+        </div>
+        <h1>Dónde golpea la extorsión y dónde falta capacidad municipal para contenerla</h1>
+        <p class="hero-lead">
+          Integración auditada de <strong>{resumen.storage.raw_total_gb_dec} GB</strong> de registros oficiales
+          (SIDPOL, MEF Consulta Amigable PP 0030, INEI Población &amp; RENAMU y SUNAT) para consultar indicadores por zona,
+          comparar períodos históricos y priorizar la inversión municipal en Seguridad Ciudadana.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explorador">Explorar 1,892 distritos</a>
+          <a class="btn btn-secondary" href="#conclusiones">Conclusiones y recomendaciones</a>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="card">
+            <div class="kpi-label">Crecimiento extorsión (2022–2025)</div>
+            <div class="kpi-value">+{growthPct}%</div>
+            <div class="kpi-note">{y22.denuncias.toLocaleString("es-PE")} → {y25.denuncias.toLocaleString("es-PE")} denuncias ({y25.distritos_con_extorsion} de 1,892 distritos)</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Distritos urbanos en brecha</div>
+            <div class="kpi-value">{urbanGap.high_risk_low_spend} / {urbanGap.total_urban}</div>
+            <div class="kpi-note">Alta tasa de extorsión con bajo gasto por habitante (2025)</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Ejecución PP 0030 (2025)</div>
+            <div class="kpi-value">{y25.pct_ejecucion_global.toFixed(2)}%</div>
+            <div class="kpi-note">S/ {(y25.devengado_pp0030 / 1e6).toLocaleString("es-PE", { maximumFractionDigits: 1 })}M gastados de S/ {(y25.pim_pp0030 / 1e6).toLocaleString("es-PE", { maximumFractionDigits: 1 })}M asignados</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Jurisdicciones Crítico - Alta Brecha</div>
+            <div class="kpi-value">{critRow.n_distritos}</div>
+            <div class="kpi-note">{critRow.denuncias_2025.toLocaleString("es-PE")} denuncias en 2025 con baja respuesta municipal</div>
+          </article>
+        </div>
+
+        <div class="glossary-strip" aria-label="Guía rápida de variables">
+          <div class="glossary-card">
+            <strong>PP 0030 · Seguridad</strong>
+            <span>Partida oficial del Estado para serenazgo, cámaras de vigilancia y patrullaje municipal.</span>
+          </div>
+          <div class="glossary-card">
+            <strong>PIM Total vs. PIM PP 0030</strong>
+            <span><strong>PIM Total</strong> es todo el presupuesto del distrito; <strong>PIM PP 0030</strong> es la parte asignada solo a Seguridad.</span>
+          </div>
+          <div class="glossary-card">
+            <strong>Devengado · Gasto ejecutado</strong>
+            <span>Dinero que sí se gastó y pagó realmente. Si es muy inferior al PIM, hubo <em>subejecución</em>.</span>
+          </div>
+          <div class="glossary-card">
+            <strong>S/ / hab · Gasto por vecino</strong>
+            <span>Devengado dividido entre habitantes. Mide cuánto dinero real llega por cada persona.</span>
+          </div>
+          <div class="glossary-card">
+            <strong>Tasa x100k · Intensidad</strong>
+            <span>Denuncias por cada 100,000 habitantes. Permite comparar justamente distritos chicos y grandes.</span>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Sobre el año 2026 (*):</strong> <strong>2026 no muestra una caída real del delito</strong>, es un corte incompleto en las fuentes públicas
+          (SIDPOL solo hasta marzo: {y26.denuncias.toLocaleString("es-PE")} denuncias en 3 meses; MEF hasta octubre: {y26.pct_ejecucion_global.toFixed(2)}% de ejecución; sin RENAMU 2026).
+          Por eso la evaluación anual cerrada se realiza sobre <strong>2025</strong> (12 meses completos) y <strong>2026*</strong> se muestra solo como alerta temprana.
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA Y DIAGNÓSTICO NACIONAL -->
+    <section id="diagnostico" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · Mapa Multianual (2022–2026*) y Ranking Territorial</span>
+            <h2>Evolución territorial por año, departamento y distrito</h2>
+            <p class="section-desc">
+              Cambia el año para ver cómo creció la extorsión desde 2022, alterna el ranking entre departamentos o los
+              <strong>Top 15 distritos</strong>, o haz clic en un departamento del mapa para filtrar sus distritos abajo.
+            </p>
+          </div>
+          <div class="toolbar-wrap">
+            <div class="seg-group" role="group" aria-label="Año del mapa y ranking">
+              <button class="seg-btn" data-map-year="2022">2022</button>
+              <button class="seg-btn" data-map-year="2023">2023</button>
+              <button class="seg-btn" data-map-year="2024">2024</button>
+              <button class="seg-btn active" data-map-year="2025">2025</button>
+              <button class="seg-btn" data-map-year="2026">2026* (ene–mar)</button>
+            </div>
+            <div class="seg-group" role="group" aria-label="Indicador territorial">
+              <button class="seg-btn active" data-dpto-metric="tasa_extorsion_x100k">Tasa x100k</button>
+              <button class="seg-btn" data-dpto-metric="denuncias_extorsion">Denuncias</button>
+              <button class="seg-btn" data-dpto-metric="devengado_pp0030_per_capita">Gasto S/ / hab</button>
+              <button class="seg-btn" data-dpto-metric="pct_ejecucion">% Ejecución</button>
+            </div>
+            <button id="btn-reset-dpto" class="btn btn-secondary" style="padding:6px 11px;font-size:12.5px;">
+              Ver todo el Perú
+            </button>
+          </div>
+        </div>
+
+        <div id="year-scope-summary" class="chart-note">
+          <strong>Resumen 2025:</strong> {y25.denuncias.toLocaleString("es-PE")} denuncias concentradas en {y25.distritos_con_extorsion} de {totalDistritos.toLocaleString("es-PE")} distritos ({pctDistAfectados25}%). Los {distSinDen25.toLocaleString("es-PE")} distritos restantes (mayormente rurales) registran 0 denuncias formales.
+        </div>
+
+        <div class="timeline-player" aria-label="Reproductor de evolución territorial anual 2022–2026*">
+          <button id="btn-map-play" class="btn-play" type="button" aria-label="Reproducir evolución territorial anual">
+            <span id="map-play-icon">▶</span>
+            <span id="map-play-label">Reproducir 2022–2026*</span>
+          </button>
+          <div class="timeline-track-wrap">
+            <input
+              id="map-year-slider"
+              class="timeline-slider"
+              type="range"
+              min="0"
+              max="4"
+              step="1"
+              value="3"
+              aria-label="Seleccionar año del mapa y ranking territorial"
+            />
+            <div class="timeline-stops">
+              <button type="button" class="timeline-stop" data-map-timeline-idx="0">2022</button>
+              <button type="button" class="timeline-stop" data-map-timeline-idx="1">2023</button>
+              <button type="button" class="timeline-stop" data-map-timeline-idx="2">2024</button>
+              <button type="button" class="timeline-stop active" data-map-timeline-idx="3">2025</button>
+              <button type="button" class="timeline-stop" data-map-timeline-idx="4">2026*</button>
+            </div>
+          </div>
+          <div id="map-timeline-story" class="timeline-story">
+            <strong>2025 (+{growthPctShort}% vs. 2022):</strong> Año cerrado con pico nacional de exposición extorsiva.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <div>
+                <h3 id="map-card-title" class="card-title">Mapa Departamental del Perú (2025)</h3>
+                <p id="map-card-sub" class="card-sub" style="margin-bottom:0;">
+                  Haz clic en un departamento para abrir su mapa por distritos
+                </p>
+              </div>
+              <button
+                id="btn-map-back-peru"
+                class="btn btn-secondary"
+                type="button"
+                hidden
+                style="padding:5px 10px;font-size:12px;white-space:nowrap;"
+              >
+                ← Volver a todo el Perú
+              </button>
+            </div>
+            <div id="chart-peru-map" class="chart-map"></div>
+          </article>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <div>
+                <h3 id="rank-card-title" class="card-title">Ranking Territorial (2025)</h3>
+                <p id="rank-card-sub" class="card-sub" style="margin-bottom:0;">Alterna entre vista departamental o Top 15 distritos del año elegido</p>
+              </div>
+              <div class="seg-group" role="group" aria-label="Nivel del ranking">
+                <button class="seg-btn active" data-rank-scope="dpto">Por Departamento</button>
+                <button class="seg-btn" data-rank-scope="distrito">Top 15 Distritos</button>
+              </div>
+            </div>
+            <div id="chart-departments" class="chart-map"></div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 id="evo-card-title" class="card-title">Tendencia Histórica (2022–2026*): Todo el Perú — Denuncias vs. Presupuesto PP 0030</h3>
+              <p class="card-sub" style="margin-bottom:0;">
+                Barras (eje izquierdo) = denuncias policiales SIDPOL · Líneas (eje derecho) = PIM asignado y Devengado ejecutado en Seguridad Ciudadana.
+              </p>
+            </div>
+            <div class="field" style="min-width:250px;">
+              <label for="evo-scope-select">Ver trayectoria de</label>
+              <select id="evo-scope-select">
+                <option value="PERU" selected>Todo el Perú (Nacional)</option>
+              </select>
+            </div>
+          </div>
+          <div id="evo-card-note" class="chart-note">
+            <strong>¿Por qué sube hasta 2025 y cae en 2026*?</strong> Entre 2022 y 2025 las denuncias <strong>crecieron +{growthPct}%</strong> (<code>{y22.denuncias.toLocaleString("es-PE")} → {y25.denuncias.toLocaleString("es-PE")}</code>). La barra final <strong>2026*</strong> baja visualmente a <code>{y26.denuncias.toLocaleString("es-PE")}</code> únicamente porque SIDPOL trae <strong>solo 3 meses (enero–marzo)</strong> frente a los 12 meses de años anteriores.
+          </div>
+          <div id="chart-evolution" class="chart-box"></div>
+        </article>
+
+        <article class="card" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h3 id="monthly-card-title" class="card-title">Estacionalidad Mensual (Ene–Dic): Denuncias vs. Gasto Mensual PP 0030</h3>
+              <p class="card-sub" style="margin-bottom:0;">
+                Compara en qué meses suben las denuncias entre <strong>2022–2026*</strong> y cuándo ejecutan realmente el presupuesto PP 0030 las municipalidades.
+              </p>
+            </div>
+            <div class="toolbar-wrap">
+              <div class="seg-group" role="group" aria-label="Modo del gráfico mensual">
+                <button class="seg-btn active" data-monthly-mode="den_years">Denuncias (2022–2026*)</button>
+                <button class="seg-btn" data-monthly-mode="mef_years">Gasto PP 0030 (2022–2026*)</button>
+                <button class="seg-btn" data-monthly-mode="dual_year">Cruce Delito vs. Gasto</button>
+              </div>
+              <select id="monthly-year-select" aria-label="Año para cruce mensual" style="display:none;padding:6px 9px;border-radius:6px;border:1px solid var(--border-strong);font-size:12.5px;background:var(--bg-canvas);">
+                <option value="2025" selected>Año 2025</option>
+                <option value="2024">Año 2024</option>
+                <option value="2023">Año 2023</option>
+                <option value="2022">Año 2022</option>
+                <option value="2026">Año 2026* (parcial)</option>
+              </select>
+              <select id="monthly-scope-select" aria-label="Ámbito mensual" style="padding:6px 9px;border-radius:6px;border:1px solid var(--border-strong);font-size:12.5px;background:var(--bg-canvas);">
+                <option value="PERU" selected>Todo el Perú (Nacional)</option>
+              </select>
+            </div>
+          </div>
+          <div id="monthly-card-note" class="chart-note">
+            Cargando serie mensual SIDPOL + MEF PP 0030...
+          </div>
+          <div id="chart-monthly" class="chart-box"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPLORADOR Y COMPARADOR -->
+    <section id="explorador" class="section section-explorer reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · Diagnóstico Gerencial por Distrito (Unidad Principal de Análisis)</span>
+            <h2>¿Dónde está el mayor problema y cuál es su cuello de botella?</h2>
+            <p class="section-desc">
+              Explora cualquier año (<strong>2022–2026*</strong>), ordena los distritos por extorsión o baja ejecución, y analiza si su cuello de botella es
+              <strong>ejecución</strong>, <strong>presupuesto/hab.</strong>, <strong>gestión operativa</strong> o su relación con <strong>empresas SUNAT</strong>.
+            </p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Año del explorador distrital">
+            <button class="seg-btn" data-explorer-year="2022">2022</button>
+            <button class="seg-btn" data-explorer-year="2023">2023</button>
+            <button class="seg-btn" data-explorer-year="2024">2024</button>
+            <button class="seg-btn active" data-explorer-year="2025">2025</button>
+            <button class="seg-btn" data-explorer-year="2026">2026* (ene–mar)</button>
+          </div>
+        </div>
+
+        <div class="filters-shell">
+          <div class="filters-scope-banner">
+            <span>
+              <strong>Panel maestro de la sección:</strong> cualquier orden o filtro aquí controla a la vez los gráficos, la ficha lateral y la tabla inferior.
+            </span>
+            <button
+              id="btn-clear-explorer-filters"
+              class="btn btn-secondary"
+              type="button"
+              style="padding:4px 10px;font-size:12px;"
+            >
+              ↺ Limpiar filtros
+            </button>
+          </div>
+          <div class="filters-bar">
+            <div class="filters-row-4">
+              <div class="field">
+                <label for="filter-dpto">Departamento</label>
+                <select id="filter-dpto"></select>
+              </div>
+              <div class="field">
+                <label for="filter-prov">Provincia</label>
+                <select id="filter-prov">
+                  <option value="ALL">Todas las provincias</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-size">Ámbito poblacional</label>
+                <select id="filter-size">
+                  <option value="URBAN" selected>Urbanos (&ge; 20,000 hab.)</option>
+                  <option value="ALL">Todos los tamaños</option>
+                  <option value="SMALL">Rurales / pequeños (&lt; 20,000 hab.)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-search">Buscar distrito o UBIGEO</label>
+                <input id="filter-search" type="search" placeholder="Ej. Lurigancho, La Esperanza, 130101..." />
+              </div>
+            </div>
+            <div class="filters-row-3">
+              <div class="field">
+                <label for="filter-sort">Ordenar distritos por (Ranking y Tabla)</label>
+                <select id="filter-sort">
+                  <option value="DEN_DESC" selected>Más denuncias de extorsión</option>
+                  <option value="TASA_DESC">Mayor intensidad (tasa x100k hab.)</option>
+                  <option value="DELTA_DESC">Mayor aumento acumulado (vs. 2022)</option>
+                  <option value="BRECHA_DESC">Mayor brecha crítica (índice año activo)</option>
+                  <option value="EJEC_ASC">Menor % ejecución (en distritos con casos)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-diag">Diagnóstico gerencial (causa)</label>
+                <select id="filter-diag">
+                  <option value="ALL">Todos los diagnósticos</option>
+                  <option value="EJECUCION">Problema de ejecución (&lt;85% PIM)</option>
+                  <option value="PRESUPUESTO">Falta presupuesto (bajo S/ / hab.)</option>
+                  <option value="OPERATIVO">Problema operativo / políticas (con fondos)</option>
+                  <option value="SIN_PP0030">Sin presupuesto PP 0030 (S/ 0)</option>
+                  <option value="CONTROL">Control preventivo (baja exposición)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-cat">Categoría del modelo (índice anual)</label>
+                <select id="filter-cat">
+                  <option value="ALL">Todas las categorías</option>
+                  <option value="Critico - Alta Brecha">Critico - Alta Brecha</option>
+                  <option value="Riesgo Alto con Capacidad Activa">Riesgo Alto con Capacidad Activa</option>
+                  <option value="Seguimiento Focalizado">Seguimiento Focalizado</option>
+                  <option value="Bajo Riesgo Relativo">Bajo Riesgo Relativo</option>
+                  <option value="Requiere Revision">Requiere Revision</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="focus-chip-bar" class="focus-chip-bar" hidden>
+            <div class="focus-chip-main">
+              <span class="focus-dot" aria-hidden="true"></span>
+              <span id="focus-chip-text">Foco activo</span>
+            </div>
+            <div class="focus-chip-actions">
+              <button id="btn-focus-prov" class="btn btn-secondary" type="button" style="padding:4px 9px;font-size:11.5px;">
+                Solo su provincia
+              </button>
+              <button id="btn-focus-dpto" class="btn btn-secondary" type="button" style="padding:4px 9px;font-size:11.5px;">
+                Todo su dpto.
+              </button>
+              <button id="btn-focus-peru" class="btn btn-secondary" type="button" style="padding:4px 9px;font-size:11.5px;">
+                Comparar en todo el Perú
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-explorer">
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <div>
+                <h3 id="explorer-chart-title" class="card-title">Top 15 Distritos según criterio y su Diagnóstico Gerencial (2025)</h3>
+                <p id="explorer-chart-sub" class="card-sub" style="margin-bottom:0;">
+                  Color = cuello de botella · Haz clic en una barra o punto para inspeccionar su ficha completa.
+                </p>
+              </div>
+              <div class="seg-group" role="group" aria-label="Vista del explorador">
+                <button class="seg-btn active" data-explorer-view="ranking">Ranking Gerencial</button>
+                <button class="seg-btn" data-explorer-view="delta">Mejora vs. Empeora</button>
+                <button class="seg-btn" data-explorer-view="quadrant">Cuadrante Brecha</button>
+                <button class="seg-btn" data-explorer-view="sunat">SUNAT vs. Extorsión</button>
+              </div>
+            </div>
+            <div class="timeline-player" aria-label="Reproductor de evolución anual 2022–2026*">
+              <button id="btn-explorer-play" class="btn-play" type="button" aria-label="Reproducir evolución anual">
+                <span id="play-icon">▶</span>
+                <span id="play-label">Reproducir 2022–2026*</span>
+              </button>
+              <div class="timeline-track-wrap">
+                <input
+                  id="explorer-year-slider"
+                  class="timeline-slider"
+                  type="range"
+                  min="0"
+                  max="4"
+                  step="1"
+                  value="3"
+                  aria-label="Seleccionar año en la línea de tiempo"
+                />
+                <div class="timeline-stops">
+                  <button type="button" class="timeline-stop" data-timeline-idx="0">2022</button>
+                  <button type="button" class="timeline-stop" data-timeline-idx="1">2023</button>
+                  <button type="button" class="timeline-stop" data-timeline-idx="2">2024</button>
+                  <button type="button" class="timeline-stop active" data-timeline-idx="3">2025</button>
+                  <button type="button" class="timeline-stop" data-timeline-idx="4">2026*</button>
+                </div>
+              </div>
+              <div id="timeline-story" class="timeline-story">
+                <strong>2025:</strong> Año cerrado con pico nacional (+{growthPctShort}% denuncias vs. 2022).
+              </div>
+            </div>
+            <div id="chart-quadrant" class="chart-box-tall"></div>
+            <div id="sunat-scale-bar" class="sunat-scale-bar" hidden aria-label="Escala de riesgo extorsivo en 4 tramos"></div>
+          </article>
+
+          <aside class="card" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h3 id="detail-title" class="card-title">Cargando distrito...</h3>
+                <p id="detail-sub" class="card-sub" style="margin-bottom:6px;">--</p>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span id="detail-diag-badge" class="badge badge-diag-ctrl">--</span>
+                <span id="detail-badge" class="badge badge-revision">--</span>
+              </div>
+            </div>
+
+            <div id="detail-metrics" class="detail-metrics"></div>
+            <div id="detail-prescription" class="prescription-box"></div>
+
+            <div>
+              <span class="section-kicker" style="margin-bottom:2px;">Evolución anual del distrito (2022–2026*)</span>
+              <p class="card-sub" style="margin-bottom:8px;font-size:11.5px;">
+                Clic en un año para cambiar el corte de toda la sección · 2026* parcial (ene–mar).
+              </p>
+              <div id="district-annual-summary" class="annual-summary-wrap"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="table-bar">
+          <span id="filtered-count" class="upload-status">Cargando tabla...</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Año tabla:</span>
+            <div class="seg-group" role="group" aria-label="Año de la tabla distrital">
+              <button class="seg-btn" data-explorer-year="2022">2022</button>
+              <button class="seg-btn" data-explorer-year="2023">2023</button>
+              <button class="seg-btn" data-explorer-year="2024">2024</button>
+              <button class="seg-btn active" data-explorer-year="2025">2025</button>
+              <button class="seg-btn" data-explorer-year="2026">2026* (ene–mar)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:10px;">
+          <table id="districts-table" class="table-compact">
+            <thead>
+              <tr>
+                <th class="sortable-th" data-sort-col="distrito">Distrito /<br/>UBIGEO <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-sort-col="dpto">Dpto. <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-sort-col="diag">Diagnóstico<br/>gerencial <span class="sort-ind">↕</span></th>
+                <th id="th-den" class="sortable-th is-sorted" data-sort-col="den" data-sort-dir="desc" style="text-align:right">Denuncias<br/>(2025) <span class="sort-ind">↓</span></th>
+                <th class="sortable-th" data-sort-col="tasa" style="text-align:right">Tasa<br/>x100k <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-sort-col="emp" style="text-align:right">Empresas<br/>RUC20/1k <span class="sort-ind">↕</span></th>
+                <th id="th-pim-gl" class="sortable-th" data-sort-col="pim_gl" style="text-align:right">PIM Total<br/>Distrito <span class="sort-ind">↕</span></th>
+                <th id="th-pim" class="sortable-th" data-sort-col="pim" style="text-align:right">PIM<br/>PP 0030 <span class="sort-ind">↕</span></th>
+                <th id="th-dev" class="sortable-th" data-sort-col="dev" style="text-align:right">Devengado<br/>PP 0030 <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-sort-col="ejec" style="text-align:right">% Ejec.<br/>PP 0030 <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-sort-col="dev_hab" style="text-align:right">PP 0030/hab.<br/>(Dev. / PIM) <span class="sort-ind">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="districts-tbody"></tbody>
+          </table>
+        </div>
+        <div id="districts-pagination" class="table-pagination" aria-label="Paginación de distritos"></div>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONES Y RESPUESTAS A LA PROBLEMÁTICA -->
+    <section id="conclusiones" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 · Resolución de la Problemática Planteada</span>
+            <h2>Conclusiones verificadas y recomendaciones accionables</h2>
+            <p class="section-desc">
+              Respuestas basadas en evidencia a las preguntas iniciales del proyecto sobre crecimiento extorsivo,
+              cifra negra, asignación presupuestal del PP 0030 y focalización operativa distrital.
+            </p>
+          </div>
+        </div>
+
+        <div class="conclusions-grid">
+          {resumen.conclusions.map((c) => (
+            <article class="card">
+              <span class="section-kicker">{c.id}</span>
+              <h3 class="card-title">{c.title}</h3>
+              <p style="margin:8px 0 0;color:var(--text-secondary);font-size:14px;">{c.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <article class="card" style="margin-top:20px;">
+          <h3 class="card-title">Economía formal (SUNAT), contraste Norte vs. Sur y límites de PBI / Pobreza distrital</h3>
+          <div class="conclusions-grid" style="margin-top:12px;">
+            <div class="mini-stat" style="padding:14px;">
+              <span style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">1. Evidencia SUNAT RUC 20* (2025)</span>
+              <div style="font-size:13px;color:var(--text-secondary);line-height:1.55;">
+                A nivel nacional (<code>{sunCorr.n_districts.toLocaleString("es-PE")}</code> distritos), existe correlación fuerte (<code>Spearman rho = {sunCorr.spearman_rho.toFixed(2)}</code>) entre cantidad de empresas formales <code>RUC 20*</code> y denuncias. En ciudades &ge;20k hab., la mediana sube de <strong>{q1.median_denuncias} denuncias</strong> (cuartil Q1: {q1.median_emp_x1k.toFixed(1)} emp./1k) a <strong>{q4.median_denuncias.toFixed(1)} denuncias</strong> (Q4: {q4.median_emp_x1k.toFixed(1)} emp./1k).
+              </div>
+            </div>
+            <div class="mini-stat" style="padding:14px;">
+              <span style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">2. Contraste Norte vs. Sur (Evidencia + Hipótesis)</span>
+              <div style="font-size:13px;color:var(--text-secondary);line-height:1.55;">
+                El <strong>Sur</strong> (Arequipa, Cusco, Puno, Tacna, etc.) tiene más empresas/1k hab. (<strong>{macroSur.empresas_juridicas_x1k_hab.toFixed(2)}</strong> vs. <strong>{macroNorte.empresas_juridicas_x1k_hab.toFixed(2)}</strong> en el Norte) y ejecuta <strong>{Number(pctSurSobreNorte).toFixed(0)}% más gasto/hab. en seguridad</strong> (<strong>S/ {macroSur.devengado_pp0030_per_capita.toFixed(2)}</strong> y {macroSur.pct_ejecucion.toFixed(1)}% ejec. vs. <strong>S/ {macroNorte.devengado_pp0030_per_capita.toFixed(2)}</strong>), con una tasa <strong>{Number(ratioNorteSur).toFixed(1)}&times; menor</strong> ({macroSur.tasa_extorsion_x100k.toFixed(1)} vs. {macroNorte.tasa_extorsion_x100k.toFixed(1)}). <em>Hipótesis a validar:</em> mayor inversión preventiva, organización vecinal/rondas y menor arraigo de redes criminales portuarias contienen la expansión.
+              </div>
+            </div>
+            <div class="mini-stat" style="padding:14px;">
+              <span style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">3. ¿Por qué no hay PBI ni Pobreza 2025 distrital?</span>
+              <div style="font-size:13px;color:var(--text-secondary);line-height:1.55;">
+                El <strong>INEI no calcula PBI oficial por distrito</strong> (solo departamental); por ello usamos <code>SUNAT RUC 20*</code> como <em>proxy</em> de actividad económica local. Además, el último <strong>Mapa de Pobreza Distrital</strong> oficial es de <strong>2018</strong> (Censo 2017), previo al periodo analizado.
+              </div>
+            </div>
+            <div class="mini-stat" style="padding:14px;">
+              <span style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">4. Segmento víctima e implicancia</span>
+              <div style="font-size:13px;color:var(--text-secondary);line-height:1.55;">
+                Aunque pequeños negocios y transportistas operan bajo <code>RUC 10*</code> (enmascarado en 99.96% por SUNAT), los datos confirman que las denuncias explotan en corredores urbanos con mayor densidad comercial formal <code>RUC 20*</code> y déficit municipal de gasto por vecino.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="margin-top:20px;">
+          <h3 class="card-title">Hoja de ruta recomendada según tipo de brecha</h3>
+          <ul class="rec-list">
+            {resumen.recommendations.map((rec) => (
+              <li class="rec-item">
+                <div class="rec-target">{rec.target}</div>
+                <div style="font-size:14px;color:var(--text-primary);">{rec.action}</div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FUENTES, LÍMITES Y MEJORAS FUTURAS -->
+    <section id="limites" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 · Transparencia Metodológica y Alcance</span>
+            <h2>Fuentes oficiales, límites de interpretación y mejoras pendientes</h2>
+            <p class="section-desc">
+              Documentación explícita de la trazabilidad de datos, sesgos conocidos de las fuentes públicas y
+              líneas de mejora identificadas para la etapa de validación final y futuras iteraciones.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3-limits">
+          <article class="card">
+            <span class="section-kicker">Fuentes integradas</span>
+            <h3 class="card-title">5 fuentes oficiales ({resumen.storage.raw_total_gb_dec} GB &rarr; {resumen.storage.duckdb_size_mb_dec} MB)</h3>
+            <p style="margin:8px 0 0;color:var(--text-secondary);font-size:13.5px;">
+              <strong>MEF</strong> (5 CSV anuales 2022–2026, PP 0030, cuadre S/ {resumen.max_abs_diff_soles.toFixed(2)}), <strong>SIDPOL</strong> (hoja Temp5.2 modalidad Extorsión),
+              <strong>INEI Población</strong> (1,892 distritos), <strong>INEI RENAMU</strong> (2022–2025) y <strong>SUNAT</strong> (Padrón Reducido RUC, corte único).
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="section-kicker">Límites de interpretación</span>
+            <h3 class="card-title">Cifra negra, cortes parciales y RUC 10*</h3>
+            <p style="margin:8px 0 0;color:var(--text-secondary);font-size:13.5px;">
+              SIDPOL refleja denuncias formales (existe subregistro por temor). SUNAT enmascara el 99.96% de UBIGEOs en personas naturales (<code>RUC 10*</code>), por lo que medimos comercio formal con <code>RUC 20*</code> sobre población 2025. El año <strong>2026</strong> es parcial y distritos &lt;20k hab. presentan tasas sensibles a pocos casos.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="section-kicker">Qué falta probar o mejorar</span>
+            <h3 class="card-title">Hoja de ruta (Semanas 14–16)</h3>
+            <p style="margin:8px 0 0;color:var(--text-secondary);font-size:13.5px;">
+              1) Incorporar <strong>ENAPRES</strong> solo como contexto departamental de cifra negra (no tiene representatividad en los 1,892 distritos); 2) cruzar el <strong>Censo de Comisarías PNP</strong> para completar capacidad policial (el mapa interactivo ya incluye polígonos distritales por departamento en los 25 dptos.).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS ABIERTOS Y REPRODUCIBILIDAD -->
+    <section id="datos-abiertos" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 · Datos Abiertos y Reproducibilidad</span>
+            <h2>Descarga directa de los {resumen.clean_datasets.length} datasets limpios</h2>
+            <p class="section-desc">
+              Equivalente real a las tablas depuradas del curso: tras limpiar los <strong>{resumen.storage.raw_total_gb_dec} GB</strong> crudos con DuckDB,
+              tanto los 2 datasets analíticos integrados como las 6 tablas normalizadas por fuente (~{totalCleanCsvMb} MB en total, codificación UTF-8-SIG con BOM para Excel)
+              quedan disponibles en <code>public/data/</code> para descarga directa desde GitHub Pages.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <article class="card">
+            <h3 class="card-title">Priorización Distrital 2025 + Alerta 2026</h3>
+            <p class="card-sub"><code>{dsPrio.file}</code> · {dsPrio.rows.toLocaleString("es-PE")} distritos · {dsPrio.size_kb.toLocaleString("es-PE", { maximumFractionDigits: 1 })} KB</p>
+            <a class="btn btn-primary" href={`${base}${dsPrio.rel_url}`} download>
+              Descargar CSV Priorización
+            </a>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Panel Histórico Distrital (2022–2026)</h3>
+            <p class="card-sub"><code>{dsAnalitico.file}</code> · {dsAnalitico.rows.toLocaleString("es-PE")} filas · {(dsAnalitico.size_kb / 1024).toFixed(2)} MB</p>
+            <a class="btn btn-secondary" href={`${base}${dsAnalitico.rel_url}`} download>
+              Descargar CSV Panel Completo
+            </a>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table id="datasets-table">
+            <thead>
+              <tr>
+                <th class="sortable-th" data-ds-col="0" data-ds-type="str">Dataset limpio (CSV UTF-8-SIG) <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-ds-col="1" data-ds-type="str">Fuente original <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-ds-col="2" data-ds-type="str">Descripción <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-ds-col="3" data-ds-type="num" style="text-align:right">Filas <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-ds-col="4" data-ds-type="num" style="text-align:right">Cols <span class="sort-ind">↕</span></th>
+                <th class="sortable-th" data-ds-col="5" data-ds-type="num" style="text-align:right">Tamaño <span class="sort-ind">↕</span></th>
+                <th>Descarga</th>
+              </tr>
+            </thead>
+            <tbody>
+              {resumen.clean_datasets.map((ds) => (
+                <tr>
+                  <td class="mono" data-val={ds.file}><strong>{ds.file}</strong></td>
+                  <td data-val={ds.origin}>{ds.origin}</td>
+                  <td data-val={ds.description}>{ds.description}</td>
+                  <td class="num" data-val={String(ds.rows)}>{ds.rows.toLocaleString("es-PE")}</td>
+                  <td class="num" data-val={String(ds.cols)}>{ds.cols}</td>
+                  <td class="num" data-val={String(ds.size_kb)}>{ds.size_kb.toLocaleString("es-PE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB</td>
+                  <td>
+                    <a class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" href={`${base}${ds.rel_url}`} download>
+                      Descargar
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import "../scripts/monitor.ts";
+  </script>
+</BaseLayout>

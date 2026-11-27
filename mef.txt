@@ -1,0 +1,14 @@
+Comparación de Presupuesto y Ejecución de Gasto
+https://datosabiertos.mef.gob.pe/dataset/comparacion-de-presupuesto-ejecucion-gasto
+MEF GATOS
+https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto/resource/1904862a-a8c8-4b0f-ae2e-49e577996588
+
+INEI
+https://proyectos.inei.gob.pe/microdatos/
+registro nacional de municipalidades
+
+SUNAT   padron reducido 23/11/2026
+https://www.sunat.gob.pe/descargaPRR/mrc137_padron_reducido.html
+
+INEI  ubigeo
+https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026

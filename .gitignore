@@ -1,0 +1,30 @@
+# Datos crudos (~59.5 GB) y artefactos binarios pesados (no subir a GitHub)
+fuente_datos/
+data/clean/*.duckdb
+data/clean/*.duckdb.wal
+data/clean/*.parquet
+data/clean/*.csv
+data/clean/backups/
+data/audit/duckdb_tmp/
+data/audit/recovery_test_tmp/
+
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node / Astro build artifacts (subir solo código fuente + web/public/data/*.csv|json)
+web/node_modules/
+web/dist/
+web/.astro/
+npm-debug.log*
+
+# Archivos temporales de Office / OS, guías de referencia y proyecto privado aparte
+guia_procedimiento_semanal/
+radar_comercial/
+~$*.xlsx
+~$*.docx
+.DS_Store
+Thumbs.db

@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: "monitor" | "informe" | "presentacion";
+}
+
+const {
+  title,
+  description = "Monitor Cívico de Riesgo Extorsivo: observatorio territorial distrital con datos SIDPOL, MEF PP 0030, INEI Población & RENAMU y SUNAT (2022–2026).",
+  activeNav = "monitor",
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href={base}>
+          <span class="brand-mark">M·E</span>
+          <span>Monitor Cívico de Riesgo Extorsivo</span>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href={base} class={activeNav === "monitor" ? "nav-active" : ""}>Monitor (PMV)</a>
+          <a href={`${base}informe/`} class={activeNav === "informe" ? "nav-active" : ""}>Informe Técnico</a>
+          <a href={`${base}presentacion/`} class={activeNav === "presentacion" ? "nav-active" : ""}>Presentación</a>
+          {activeNav === "monitor" && (
+            <>
+              <span class="nav-sep" aria-hidden="true">|</span>
+              <a href="#diagnostico">Mapa</a>
+              <a href="#explorador">Explorador</a>
+              <a href="#conclusiones">Conclusiones</a>
+              <a href="#limites">Límites</a>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="container footer">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+        <span>Monitor Cívico de Riesgo Extorsivo · Equipo 07 · Proyecto Productivo IB · Módulo I</span>
+        <span class="mono">Fuentes: MEF · SIDPOL · INEI Población &amp; RENAMU · SUNAT</span>
+      </div>
+    </footer>
+  </body>
+</html>

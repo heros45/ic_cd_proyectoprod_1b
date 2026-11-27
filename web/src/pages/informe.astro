@@ -1,0 +1,199 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { marked } from "marked";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import resumen from "../../public/data/resumen_monitor.json";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const docsDir = fs.existsSync(path.resolve(process.cwd(), "../docs"))
+  ? path.resolve(process.cwd(), "../docs")
+  : path.resolve(process.cwd(), "docs");
+
+const DOC_FILES = [
+  {
+    id: "fase-1",
+    file: "01_diccionario_preliminar.md",
+    label: "Fase 1 · Diccionario Preliminar",
+    py: "src/01_inspect_sources.py",
+  },
+  {
+    id: "fase-2",
+    file: "02_log_limpieza.md",
+    label: "Fase 2 · Log de Limpieza",
+    py: "src/02_etl_duckdb.py",
+  },
+  {
+    id: "fase-3",
+    file: "03_reporte_validacion.md",
+    label: "Fase 3 · Validación (PASS)",
+    py: "src/03_validate_data.py",
+  },
+  {
+    id: "fase-4",
+    file: "04_diccionario_final_y_respaldo.md",
+    label: "Fase 4 · Diccionario Final y Respaldo",
+    py: "src/04_package_and_backup.py",
+  },
+  {
+    id: "fase-5",
+    file: "05_analisis_descriptivo.md",
+    label: "Fase 5 · Análisis Descriptivo (EDA)",
+    py: "src/05_descriptive_eda.py",
+  },
+  {
+    id: "fase-6",
+    file: "06_componente_analitico.md",
+    label: "Fase 6 · Componente Analítico",
+    py: "src/06_risk_gap_model.py",
+  },
+  {
+    id: "fase-7",
+    file: "07_arquitectura_webapp.md",
+    label: "Fase 7 · Arquitectura Web App",
+    py: "src/07_export_web_data.py + web/",
+  },
+  {
+    id: "fase-8",
+    file: "08_informe_final_proyecto.md",
+    label: "Informe Final (EFSRT + FAQ)",
+    py: "Consolidado completo (Fases 0–7)",
+  },
+];
+
+marked.setOptions({
+  gfm: true,
+  breaks: false,
+});
+
+const phases = DOC_FILES.map((item) => {
+  const fullPath = path.join(docsDir, item.file);
+  const rawMd = fs.existsSync(fullPath) ? fs.readFileSync(fullPath, "utf-8") : `# No encontrado: ${item.file}`;
+  let html = marked.parse(rawMd) as string;
+  html = html
+    .replaceAll('src="figures/', `src="${base}figures/`)
+    .replaceAll("<table>", '<div class="md-table-wrap"><table>')
+    .replaceAll("</table>", "</table></div>");
+  return { ...item, html };
+});
+---
+
+<BaseLayout
+  title="Informe Técnico Completo · Monitor Cívico de Riesgo Extorsivo"
+  description="Consolidado de todas las fases documentadas del pipeline de datos (Fases 1 a 8) sin alteración de los documentos fuente."
+  activeNav="informe"
+>
+  <main class="container">
+    <section class="hero" style="padding:40px 0 28px;">
+      <div class="eyebrow">
+        <span>Informe Técnico Integrado · Fases 1 a 8</span>
+        <span>·</span>
+        <span>Generado directo desde docs/*.md</span>
+      </div>
+      <h1>Documentación completa del pipeline y decisiones metodológicas</h1>
+      <p class="hero-lead" style="margin-bottom:18px;">
+        Compilación íntegra de los reportes técnicos generados por el pipeline en <code>src/</code> y del Informe Final consolidado del proyecto.
+        Navega por fase o despliega el documento completo para impresión o exportación a PDF.
+      </p>
+      <div class="hero-actions">
+        <button id="btn-show-all-phases" class="btn btn-secondary" type="button">Mostrar todas las fases juntas</button>
+        <button id="btn-print-report" class="btn btn-primary" type="button">Imprimir / Guardar PDF</button>
+        <a class="btn btn-secondary" href={`${base}presentacion/`}>Ir a Presentación (15 min)</a>
+      </div>
+    </section>
+
+    <div class="report-shell">
+      <aside class="report-sidebar" aria-label="Fases del informe">
+        <span class="section-kicker" style="margin-bottom:10px;">Fases del proyecto</span>
+        {phases.map((p, idx) => (
+          <button
+            class={`phase-btn ${idx === 0 ? "active" : ""}`}
+            type="button"
+            data-phase-target={p.id}
+          >
+            <span>{p.label}</span>
+            <span class="phase-meta">{p.py}</span>
+          </button>
+        ))}
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-hairline);">
+          <span class="section-kicker" style="margin-bottom:8px;">Datasets limpios (CSV)</span>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            {resumen.clean_datasets.map((ds) => (
+              <a
+                href={`${base}${ds.rel_url}`}
+                download
+                style="font-size:12px;color:var(--text-secondary);text-decoration:none;display:flex;justify-content:space-between;gap:6px;"
+              >
+                <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{ds.file}</span>
+                <span class="mono" style="color:var(--text-muted);white-space:nowrap;">{Math.round(ds.size_kb)} KB</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <div id="report-content">
+        {phases.map((p, idx) => (
+          <article
+            id={p.id}
+            class="md-prose phase-panel"
+            hidden={idx !== 0}
+          >
+            <div class="eyebrow" style="margin-bottom:10px;">
+              <span>Archivo fuente: docs/{p.file}</span>
+              <span>·</span>
+              <span>Módulo: {p.py}</span>
+            </div>
+            <div set:html={p.html} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-phase-target]");
+    const panels = document.querySelectorAll<HTMLElement>(".phase-panel");
+    const showAllBtn = document.getElementById("btn-show-all-phases");
+    const printBtn = document.getElementById("btn-print-report");
+    let showingAll = false;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showingAll = false;
+        if (showAllBtn) showAllBtn.textContent = "Mostrar todas las fases juntas";
+        const target = btn.dataset.phaseTarget;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        panels.forEach((p) => {
+          p.hidden = p.id !== target;
+        });
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      });
+    });
+
+    showAllBtn?.addEventListener("click", () => {
+      showingAll = !showingAll;
+      if (showingAll) {
+        panels.forEach((p) => {
+          p.hidden = false;
+        });
+        buttons.forEach((b) => b.classList.remove("active"));
+        showAllBtn.textContent = "Volver a vista por pestañas";
+      } else {
+        panels.forEach((p, idx) => {
+          p.hidden = idx !== 0;
+        });
+        buttons.forEach((b, idx) => b.classList.toggle("active", idx === 0));
+        showAllBtn.textContent = "Mostrar todas las fases juntas";
+      }
+    });
+
+    printBtn?.addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</BaseLayout>

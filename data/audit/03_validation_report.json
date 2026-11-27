@@ -1,0 +1,505 @@
+{
+  "generated_at": "2026-11-26T21:21:22",
+  "elapsed_sec": 31.22,
+  "overall_status": "PASS",
+  "uniqueness": {
+    "primary_keys": [
+      {
+        "table": "dim_ubigeo",
+        "key_columns": [
+          "ubigeo"
+        ],
+        "rows": 1892,
+        "distinct_keys": 1892,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": 1892,
+        "status": "PASS"
+      },
+      {
+        "table": "poblacion_distrital",
+        "key_columns": [
+          "ubigeo",
+          "anio"
+        ],
+        "rows": 9460,
+        "distinct_keys": 9460,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": 9460,
+        "status": "PASS"
+      },
+      {
+        "table": "mef_gasto_distrital",
+        "key_columns": [
+          "ubigeo",
+          "anio"
+        ],
+        "rows": 9456,
+        "distinct_keys": 9456,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": null,
+        "status": "PASS"
+      },
+      {
+        "table": "sidpol_extorsion_distrital",
+        "key_columns": [
+          "ubigeo",
+          "anio"
+        ],
+        "rows": 8090,
+        "distinct_keys": 8090,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": null,
+        "status": "PASS"
+      },
+      {
+        "table": "sunat_contribuyentes_distrital",
+        "key_columns": [
+          "ubigeo"
+        ],
+        "rows": 1891,
+        "distinct_keys": 1891,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": null,
+        "status": "PASS"
+      },
+      {
+        "table": "renamu_seguridad_distrital",
+        "key_columns": [
+          "ubigeo",
+          "anio"
+        ],
+        "rows": 7547,
+        "distinct_keys": 7547,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": null,
+        "status": "PASS"
+      },
+      {
+        "table": "mart_monitor_extorsion",
+        "key_columns": [
+          "ubigeo",
+          "anio"
+        ],
+        "rows": 9460,
+        "distinct_keys": 9460,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": 9460,
+        "status": "PASS"
+      },
+      {
+        "table": "estacionalidad_mensual_dpto",
+        "key_columns": [
+          "departamento_ubigeo",
+          "anio",
+          "mes"
+        ],
+        "rows": 1450,
+        "distinct_keys": 1450,
+        "duplicates": 0,
+        "null_keys": 0,
+        "expected_rows": null,
+        "status": "PASS"
+      }
+    ],
+    "invalid_ubigeo_format_count": 0,
+    "logical_duplicate_dept_prov_dist": 0,
+    "homonym_district_names_across_provinces": 99,
+    "status": "PASS"
+  },
+  "temporal_consistency": {
+    "out_of_range_counts": {
+      "poblacion_distrital": 0,
+      "mef_gasto_distrital": 0,
+      "sidpol_extorsion_distrital": 0,
+      "renamu_seguridad_distrital": 0,
+      "mart_monitor_extorsion": 0,
+      "estacionalidad_mensual_dpto": 0
+    },
+    "bad_partial_flag_count": 0,
+    "renamu_non_null_in_2026": 0,
+    "by_year": [
+      {
+        "anio": 2022,
+        "filas": 1892,
+        "filas_parcial_true": 0,
+        "max_mes_mef": 12,
+        "max_mes_sidpol": 12,
+        "filas_con_renamu": 1874
+      },
+      {
+        "anio": 2023,
+        "filas": 1892,
+        "filas_parcial_true": 0,
+        "max_mes_mef": 12,
+        "max_mes_sidpol": 12,
+        "filas_con_renamu": 1891
+      },
+      {
+        "anio": 2024,
+        "filas": 1892,
+        "filas_parcial_true": 0,
+        "max_mes_mef": 12,
+        "max_mes_sidpol": 12,
+        "filas_con_renamu": 1891
+      },
+      {
+        "anio": 2025,
+        "filas": 1892,
+        "filas_parcial_true": 0,
+        "max_mes_mef": 12,
+        "max_mes_sidpol": 12,
+        "filas_con_renamu": 1891
+      },
+      {
+        "anio": 2026,
+        "filas": 1892,
+        "filas_parcial_true": 1892,
+        "max_mes_mef": 10,
+        "max_mes_sidpol": 3,
+        "filas_con_renamu": 0
+      }
+    ],
+    "status": "PASS"
+  },
+  "monetary_reconciliation": {
+    "yearly_reconciliation": [
+      {
+        "anio": 2022,
+        "raw_pim_pp0030": 1525851696.0,
+        "mart_pim_pp0030": 1525851696.0,
+        "diff_pim_pp0030": 0.0,
+        "raw_dev_pp0030": 1263379589.74,
+        "mart_dev_pp0030": 1263379589.74,
+        "diff_dev_pp0030": 0.0,
+        "raw_pim_gl": 52886839768.0,
+        "mart_pim_gl": 52886839768.0,
+        "diff_pim_gl": 0.0,
+        "raw_dev_gl": 37740361880.19,
+        "mart_dev_gl": 37740361880.19,
+        "diff_dev_gl": 0.0,
+        "mef_tbl_matches_mart": true
+      },
+      {
+        "anio": 2023,
+        "raw_pim_pp0030": 1741530408.0,
+        "mart_pim_pp0030": 1741530408.0,
+        "diff_pim_pp0030": 0.0,
+        "raw_dev_pp0030": 1467282203.21,
+        "mart_dev_pp0030": 1467282203.21,
+        "diff_dev_pp0030": 0.0,
+        "raw_pim_gl": 49738851508.0,
+        "mart_pim_gl": 49738851508.0,
+        "diff_pim_gl": 0.0,
+        "raw_dev_gl": 36105323252.05,
+        "mart_dev_gl": 36105323252.05,
+        "diff_dev_gl": 0.0,
+        "mef_tbl_matches_mart": true
+      },
+      {
+        "anio": 2024,
+        "raw_pim_pp0030": 2051842116.0,
+        "mart_pim_pp0030": 2051842116.0,
+        "diff_pim_pp0030": 0.0,
+        "raw_dev_pp0030": 1820948382.04,
+        "mart_dev_pp0030": 1820948382.04,
+        "diff_dev_pp0030": 0.0,
+        "raw_pim_gl": 51803818284.0,
+        "mart_pim_gl": 51803818284.0,
+        "diff_pim_gl": 0.0,
+        "raw_dev_gl": 39275797634.48,
+        "mart_dev_gl": 39275797634.48,
+        "diff_dev_gl": 0.0,
+        "mef_tbl_matches_mart": true
+      },
+      {
+        "anio": 2025,
+        "raw_pim_pp0030": 2191637681.0,
+        "mart_pim_pp0030": 2191637681.0,
+        "diff_pim_pp0030": 0.0,
+        "raw_dev_pp0030": 2013206522.09,
+        "mart_dev_pp0030": 2013206522.09,
+        "diff_dev_pp0030": 0.0,
+        "raw_pim_gl": 53613348120.0,
+        "mart_pim_gl": 53613348120.0,
+        "diff_pim_gl": 0.0,
+        "raw_dev_gl": 43234264463.85,
+        "mart_dev_gl": 43234264463.85,
+        "diff_dev_gl": 0.0,
+        "mef_tbl_matches_mart": true
+      },
+      {
+        "anio": 2026,
+        "raw_pim_pp0030": 2389131152.0,
+        "mart_pim_pp0030": 2389131152.0,
+        "diff_pim_pp0030": 0.0,
+        "raw_dev_pp0030": 1716812791.77,
+        "mart_dev_pp0030": 1716812791.77,
+        "diff_dev_pp0030": 0.0,
+        "raw_pim_gl": 59016217552.0,
+        "mart_pim_gl": 59016217552.0,
+        "diff_pim_gl": 0.0,
+        "raw_dev_gl": 36047696573.05,
+        "mart_dev_gl": 36047696573.05,
+        "diff_dev_gl": 0.0,
+        "mef_tbl_matches_mart": true
+      }
+    ],
+    "monthly_reconciliation": [
+      {
+        "anio": 2022,
+        "den_monthly": 16350,
+        "den_mart": 16350,
+        "diff_den": 0,
+        "dev_monthly": 1263379589.74,
+        "dev_mart": 1263379589.74,
+        "diff_dev": 0.0
+      },
+      {
+        "anio": 2023,
+        "den_monthly": 22681,
+        "den_mart": 22681,
+        "diff_den": 0,
+        "dev_monthly": 1467282203.21,
+        "dev_mart": 1467282203.21,
+        "diff_dev": 0.0
+      },
+      {
+        "anio": 2024,
+        "den_monthly": 22370,
+        "den_mart": 22370,
+        "diff_den": 0,
+        "dev_monthly": 1820948382.04,
+        "dev_mart": 1820948382.04,
+        "diff_dev": 0.0
+      },
+      {
+        "anio": 2025,
+        "den_monthly": 26769,
+        "den_mart": 26769,
+        "diff_den": 0,
+        "dev_monthly": 2013206522.09,
+        "dev_mart": 2013206522.09,
+        "diff_dev": 0.0
+      },
+      {
+        "anio": 2026,
+        "den_monthly": 3891,
+        "den_mart": 3891,
+        "diff_den": 0,
+        "dev_monthly": 1716812791.77,
+        "dev_mart": 1716812791.77,
+        "diff_dev": 0.0
+      }
+    ],
+    "monthly_max_abs_diff_den": 0,
+    "monthly_max_abs_diff_dev": 0.0,
+    "max_abs_diff_soles": 0.0,
+    "orphan_ubigeos_in_clean_tables": {
+      "poblacion_distrital": 0,
+      "mef_gasto_distrital": 0,
+      "sidpol_extorsion_distrital": 0,
+      "sunat_contribuyentes_distrital": 0,
+      "renamu_seguridad_distrital": 0
+    },
+    "status": "PASS"
+  },
+  "business_rules": {
+    "hard_rules": [
+      {
+        "rule": "devengado_pp0030 >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "pim_pp0030 >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "pia_pp0030 >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "devengado_total_gl >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "pim_total_gl >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "poblacion > 0 (cuando no es NULL por creación distrital)",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "denuncias_extorsion >= 0",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "denuncias_extorsion <= denuncias_totales_temp5_2",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "serenos_total >= 0 (cuando existe RENAMU)",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "camaras_operativas >= 0 (cuando existe RENAMU)",
+        "violations": 0,
+        "status": "PASS"
+      }
+    ],
+    "warnings": {
+      "devengado_gt_pim_pp0030_cases": 0,
+      "renamu_camaras_operativas_gt_total_cases": 0,
+      "population_null_new_districts": [
+        {
+          "ubigeo": "130112",
+          "distrito": "ALTO TRUJILLO",
+          "anio": 2022,
+          "nota": "Distrito creado en 2022"
+        },
+        {
+          "ubigeo": "160405",
+          "distrito": "SANTA ROSA DE LORETO",
+          "anio": 2022,
+          "nota": "Distrito creado en 2025"
+        },
+        {
+          "ubigeo": "160405",
+          "distrito": "SANTA ROSA DE LORETO",
+          "anio": 2023,
+          "nota": "Distrito creado en 2025"
+        },
+        {
+          "ubigeo": "160405",
+          "distrito": "SANTA ROSA DE LORETO",
+          "anio": 2024,
+          "nota": "Distrito creado en 2025"
+        }
+      ]
+    },
+    "coverage_by_year": [
+      {
+        "anio": 2022,
+        "total_distritos": 1892,
+        "con_poblacion": 1890,
+        "con_mef_gl": 1890,
+        "con_mef_pp0030": 1751,
+        "con_sidpol": 1686,
+        "con_extorsion_positiva": 528,
+        "con_renamu": 1874,
+        "con_sunat": 1891
+      },
+      {
+        "anio": 2023,
+        "total_distritos": 1892,
+        "con_poblacion": 1891,
+        "con_mef_gl": 1891,
+        "con_mef_pp0030": 1788,
+        "con_sidpol": 1707,
+        "con_extorsion_positiva": 651,
+        "con_renamu": 1891,
+        "con_sunat": 1891
+      },
+      {
+        "anio": 2024,
+        "total_distritos": 1892,
+        "con_poblacion": 1891,
+        "con_mef_gl": 1891,
+        "con_mef_pp0030": 1828,
+        "con_sidpol": 1703,
+        "con_extorsion_positiva": 609,
+        "con_renamu": 1891,
+        "con_sunat": 1891
+      },
+      {
+        "anio": 2025,
+        "total_distritos": 1892,
+        "con_poblacion": 1892,
+        "con_mef_gl": 1892,
+        "con_mef_pp0030": 1834,
+        "con_sidpol": 1684,
+        "con_extorsion_positiva": 660,
+        "con_renamu": 1891,
+        "con_sunat": 1891
+      },
+      {
+        "anio": 2026,
+        "total_distritos": 1892,
+        "con_poblacion": 1892,
+        "con_mef_gl": 1892,
+        "con_mef_pp0030": 1841,
+        "con_sidpol": 1310,
+        "con_extorsion_positiva": 361,
+        "con_renamu": 0,
+        "con_sunat": 1891
+      }
+    ],
+    "duckdb_parquet_parity": [
+      {
+        "table": "dim_ubigeo",
+        "duckdb_rows": 1892,
+        "parquet_rows": 1892,
+        "match": true
+      },
+      {
+        "table": "poblacion_distrital",
+        "duckdb_rows": 9460,
+        "parquet_rows": 9460,
+        "match": true
+      },
+      {
+        "table": "mef_gasto_distrital",
+        "duckdb_rows": 9456,
+        "parquet_rows": 9456,
+        "match": true
+      },
+      {
+        "table": "sidpol_extorsion_distrital",
+        "duckdb_rows": 8090,
+        "parquet_rows": 8090,
+        "match": true
+      },
+      {
+        "table": "sunat_contribuyentes_distrital",
+        "duckdb_rows": 1891,
+        "parquet_rows": 1891,
+        "match": true
+      },
+      {
+        "table": "renamu_seguridad_distrital",
+        "duckdb_rows": 7547,
+        "parquet_rows": 7547,
+        "match": true
+      },
+      {
+        "table": "mart_monitor_extorsion",
+        "duckdb_rows": 9460,
+        "parquet_rows": 9460,
+        "match": true
+      },
+      {
+        "table": "estacionalidad_mensual_dpto",
+        "duckdb_rows": 1450,
+        "parquet_rows": 1450,
+        "match": true
+      }
+    ],
+    "status": "PASS"
+  }
+}

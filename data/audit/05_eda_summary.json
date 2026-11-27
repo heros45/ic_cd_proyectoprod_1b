@@ -1,0 +1,1094 @@
+{
+  "generated_at": "2026-11-26T21:21:28",
+  "elapsed_sec": 2.59,
+  "figures": [
+    "fig01_evolucion_temporal_2022_2026.png",
+    "fig02_distribuciones_e_iqr_2025.png",
+    "fig03_ranking_departamental_2025.png",
+    "fig04_riesgo_vs_gasto_distritos_2025.png"
+  ],
+  "yearly_evolution": [
+    {
+      "anio": 2022,
+      "es_anio_parcial": false,
+      "denuncias": 16350,
+      "distritos_con_extorsion": 528,
+      "pim_pp0030": 1525851696.0,
+      "devengado_pp0030": 1263379589.74,
+      "pct_ejecucion_global": 82.8,
+      "serenos_total": 34548,
+      "camaras_operativas": 12182
+    },
+    {
+      "anio": 2023,
+      "es_anio_parcial": false,
+      "denuncias": 22681,
+      "distritos_con_extorsion": 651,
+      "pim_pp0030": 1741530408.0,
+      "devengado_pp0030": 1467282203.21,
+      "pct_ejecucion_global": 84.25,
+      "serenos_total": 37006,
+      "camaras_operativas": 14722
+    },
+    {
+      "anio": 2024,
+      "es_anio_parcial": false,
+      "denuncias": 22370,
+      "distritos_con_extorsion": 609,
+      "pim_pp0030": 2051842116.0,
+      "devengado_pp0030": 1820948382.04,
+      "pct_ejecucion_global": 88.75,
+      "serenos_total": 39591,
+      "camaras_operativas": 16491
+    },
+    {
+      "anio": 2025,
+      "es_anio_parcial": false,
+      "denuncias": 26769,
+      "distritos_con_extorsion": 660,
+      "pim_pp0030": 2191637681.0,
+      "devengado_pp0030": 2013206522.09,
+      "pct_ejecucion_global": 91.86,
+      "serenos_total": 42333,
+      "camaras_operativas": 19737
+    },
+    {
+      "anio": 2026,
+      "es_anio_parcial": true,
+      "denuncias": 3891,
+      "distritos_con_extorsion": 361,
+      "pim_pp0030": 2389131152.0,
+      "devengado_pp0030": 1716812791.77,
+      "pct_ejecucion_global": 71.86,
+      "serenos_total": null,
+      "camaras_operativas": null
+    }
+  ],
+  "descriptive_2022_2025": [
+    {
+      "variable": "denuncias_extorsion",
+      "label": "Denuncias extorsión (n)",
+      "count": 7568,
+      "mean": 11.65,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1589.0,
+      "std": 66.22,
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr": 1.0,
+      "iqr_upper_fence": 2.5,
+      "n_outliers_upper": 1486
+    },
+    {
+      "variable": "tasa_extorsion_x100k",
+      "label": "Tasa extorsión x100k hab",
+      "count": 7564,
+      "mean": 18.98,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 757.83,
+      "std": 50.26,
+      "q1": 0.0,
+      "q3": 15.59,
+      "iqr": 15.59,
+      "iqr_upper_fence": 38.97,
+      "n_outliers_upper": 1104
+    },
+    {
+      "variable": "pim_pp0030",
+      "label": "PIM PP 0030 (S/)",
+      "count": 7568,
+      "mean": 992450.04,
+      "median": 67108.0,
+      "min": 0.0,
+      "max": 88922896.0,
+      "std": 4190044.5,
+      "q1": 11000.0,
+      "q3": 379437.0,
+      "iqr": 368437.0,
+      "iqr_upper_fence": 932092.5,
+      "n_outliers_upper": 1105
+    },
+    {
+      "variable": "devengado_pp0030",
+      "label": "Devengado PP 0030 (S/)",
+      "count": 7568,
+      "mean": 867444.07,
+      "median": 57918.74,
+      "min": 0.0,
+      "max": 86128814.18,
+      "std": 3755451.02,
+      "q1": 8499.14,
+      "q3": 329758.52,
+      "iqr": 321259.38,
+      "iqr_upper_fence": 811647.6,
+      "n_outliers_upper": 1102
+    },
+    {
+      "variable": "pct_ejecucion_pp0030",
+      "label": "% Ejecución PP 0030",
+      "count": 6915,
+      "mean": 85.82,
+      "median": 94.67,
+      "min": 0.0,
+      "max": 100.0,
+      "std": 22.32,
+      "q1": 83.73,
+      "q3": 99.43,
+      "iqr": 15.7,
+      "iqr_upper_fence": 122.97,
+      "n_outliers_upper": 0
+    },
+    {
+      "variable": "devengado_pp0030_per_capita",
+      "label": "Devengado PP 0030 per cápita (S/)",
+      "count": 7564,
+      "mean": 38.6,
+      "median": 16.61,
+      "min": 0.0,
+      "max": 1687.12,
+      "std": 82.53,
+      "q1": 4.19,
+      "q3": 39.33,
+      "iqr": 35.14,
+      "iqr_upper_fence": 92.04,
+      "n_outliers_upper": 681
+    },
+    {
+      "variable": "serenos_x10k_hab",
+      "label": "Serenos x10k hab (RENAMU)",
+      "count": 7547,
+      "mean": 11.89,
+      "median": 6.65,
+      "min": 0.0,
+      "max": 592.11,
+      "std": 23.35,
+      "q1": 0.0,
+      "q3": 14.37,
+      "iqr": 14.37,
+      "iqr_upper_fence": 35.93,
+      "n_outliers_upper": 520
+    },
+    {
+      "variable": "camaras_op_x10k_hab",
+      "label": "Cámaras operativas x10k hab (RENAMU)",
+      "count": 7547,
+      "mean": 4.47,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 489.36,
+      "std": 16.83,
+      "q1": 0.0,
+      "q3": 1.54,
+      "iqr": 1.54,
+      "iqr_upper_fence": 3.86,
+      "n_outliers_upper": 1545
+    }
+  ],
+  "descriptive_2025": [
+    {
+      "variable": "denuncias_extorsion",
+      "label": "Denuncias extorsión (n)",
+      "count": 1892,
+      "mean": 14.15,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1589.0,
+      "std": 82.52,
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr": 2.0,
+      "iqr_upper_fence": 5.0,
+      "n_outliers_upper": 289
+    },
+    {
+      "variable": "tasa_extorsion_x100k",
+      "label": "Tasa extorsión x100k hab",
+      "count": 1892,
+      "mean": 22.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 598.49,
+      "std": 57.51,
+      "q1": 0.0,
+      "q3": 19.16,
+      "iqr": 19.16,
+      "iqr_upper_fence": 47.89,
+      "n_outliers_upper": 257
+    },
+    {
+      "variable": "pim_pp0030",
+      "label": "PIM PP 0030 (S/)",
+      "count": 1892,
+      "mean": 1158370.87,
+      "median": 73715.5,
+      "min": 0.0,
+      "max": 88922896.0,
+      "std": 4812352.67,
+      "q1": 13634.75,
+      "q3": 415593.5,
+      "iqr": 401958.75,
+      "iqr_upper_fence": 1018531.62,
+      "n_outliers_upper": 279
+    },
+    {
+      "variable": "devengado_pp0030",
+      "label": "Devengado PP 0030 (S/)",
+      "count": 1892,
+      "mean": 1064062.64,
+      "median": 65519.8,
+      "min": 0.0,
+      "max": 86128814.18,
+      "std": 4481281.95,
+      "q1": 10493.75,
+      "q3": 373880.75,
+      "iqr": 363387.0,
+      "iqr_upper_fence": 918961.24,
+      "n_outliers_upper": 273
+    },
+    {
+      "variable": "pct_ejecucion_pp0030",
+      "label": "% Ejecución PP 0030",
+      "count": 1776,
+      "mean": 86.68,
+      "median": 94.67,
+      "min": 0.0,
+      "max": 100.0,
+      "std": 21.28,
+      "q1": 85.62,
+      "q3": 99.14,
+      "iqr": 13.52,
+      "iqr_upper_fence": 119.43,
+      "n_outliers_upper": 0
+    },
+    {
+      "variable": "devengado_pp0030_per_capita",
+      "label": "Devengado PP 0030 per cápita (S/)",
+      "count": 1892,
+      "mean": 44.18,
+      "median": 19.05,
+      "min": 0.0,
+      "max": 1627.5,
+      "std": 94.68,
+      "q1": 5.29,
+      "q3": 45.18,
+      "iqr": 39.89,
+      "iqr_upper_fence": 105.02,
+      "n_outliers_upper": 168
+    },
+    {
+      "variable": "serenos_x10k_hab",
+      "label": "Serenos x10k hab (RENAMU)",
+      "count": 1891,
+      "mean": 12.0,
+      "median": 7.1,
+      "min": 0.0,
+      "max": 418.57,
+      "std": 21.28,
+      "q1": 0.0,
+      "q3": 15.06,
+      "iqr": 15.06,
+      "iqr_upper_fence": 37.66,
+      "n_outliers_upper": 120
+    },
+    {
+      "variable": "camaras_op_x10k_hab",
+      "label": "Cámaras operativas x10k hab (RENAMU)",
+      "count": 1891,
+      "mean": 6.53,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 489.36,
+      "std": 23.14,
+      "q1": 0.0,
+      "q3": 4.46,
+      "iqr": 4.46,
+      "iqr_upper_fence": 11.16,
+      "n_outliers_upper": 279
+    },
+    {
+      "variable": "empresas_juridicas_x1k_hab",
+      "label": "Empresas jurídicas RUC20 x1k hab",
+      "count": 1892,
+      "mean": 12.35,
+      "median": 8.44,
+      "min": 0.0,
+      "max": 321.53,
+      "std": 15.99,
+      "q1": 5.12,
+      "q3": 14.14,
+      "iqr": 9.02,
+      "iqr_upper_fence": 27.66,
+      "n_outliers_upper": 139
+    }
+  ],
+  "sunat_correlation_2025": {
+    "n_districts": 1892,
+    "spearman_rho": 0.7048,
+    "pearson_r": 0.7155,
+    "spearman_rho_rates": 0.3206,
+    "pearson_r_rates": 0.2769,
+    "n_urban": 295,
+    "urban_spearman_rho": 0.6427,
+    "urban_pearson_r": 0.6622,
+    "urban_spearman_rho_rates": 0.2265,
+    "urban_pearson_r_rates": 0.1009,
+    "urban_quartiles": [
+      {
+        "quartile": "Q1",
+        "n": 74,
+        "median_denuncias": 8.5,
+        "median_emp_x1k": 6.63,
+        "median_tasa_x100k": 31.67
+      },
+      {
+        "quartile": "Q2",
+        "n": 74,
+        "median_denuncias": 19.0,
+        "median_emp_x1k": 12.9,
+        "median_tasa_x100k": 42.03
+      },
+      {
+        "quartile": "Q3",
+        "n": 73,
+        "median_denuncias": 32.0,
+        "median_emp_x1k": 21.28,
+        "median_tasa_x100k": 47.06
+      },
+      {
+        "quartile": "Q4",
+        "n": 74,
+        "median_denuncias": 51.0,
+        "median_emp_x1k": 40.6,
+        "median_tasa_x100k": 57.98
+      }
+    ]
+  },
+  "macroregion_2025": {
+    "regions": [
+      {
+        "macroregion": "Norte",
+        "n_distritos": 493,
+        "poblacion": 8620566.0,
+        "denuncias_extorsion": 9947,
+        "sunat_empresas_juridicas_20": 145135.0,
+        "pim_pp0030": 425900896.0,
+        "devengado_pp0030": 379474890.8,
+        "tasa_extorsion_x100k": 115.39,
+        "empresas_juridicas_x1k_hab": 16.84,
+        "pct_ejecucion": 89.1,
+        "devengado_pp0030_per_capita": 44.02
+      },
+      {
+        "macroregion": "Lima+Callao",
+        "n_distritos": 178,
+        "poblacion": 12690406.0,
+        "denuncias_extorsion": 13560,
+        "sunat_empresas_juridicas_20": 464796.0,
+        "pim_pp0030": 1037843602.0,
+        "devengado_pp0030": 962655791.19,
+        "tasa_extorsion_x100k": 106.85,
+        "empresas_juridicas_x1k_hab": 36.63,
+        "pct_ejecucion": 92.76,
+        "devengado_pp0030_per_capita": 75.86
+      },
+      {
+        "macroregion": "Centro/Oriente",
+        "n_distritos": 741,
+        "poblacion": 7569325.0,
+        "denuncias_extorsion": 2162,
+        "sunat_empresas_juridicas_20": 131498.0,
+        "pim_pp0030": 299549997.0,
+        "devengado_pp0030": 270850978.68,
+        "tasa_extorsion_x100k": 28.56,
+        "empresas_juridicas_x1k_hab": 17.37,
+        "pct_ejecucion": 90.42,
+        "devengado_pp0030_per_capita": 35.78
+      },
+      {
+        "macroregion": "Sur",
+        "n_distritos": 480,
+        "poblacion": 5469947.0,
+        "denuncias_extorsion": 1100,
+        "sunat_empresas_juridicas_20": 136562.0,
+        "pim_pp0030": 428343186.0,
+        "devengado_pp0030": 400224861.42,
+        "tasa_extorsion_x100k": 20.11,
+        "empresas_juridicas_x1k_hab": 24.97,
+        "pct_ejecucion": 93.44,
+        "devengado_pp0030_per_capita": 73.17
+      }
+    ],
+    "ratio_tasa_norte_sur": 5.74,
+    "pct_gasto_sur_sobre_norte": 66.22
+  },
+  "pp0030_share_2025": {
+    "national_median_pct": 0.8,
+    "national_weighted_pct": 4.09,
+    "urban_median_pct": 4.39,
+    "urban_weighted_pct": 6.03,
+    "examples": [
+      {
+        "ubigeo": "150101",
+        "distrito_nombre": "LIMA",
+        "departamento_nombre": "LIMA",
+        "pim_total_gl": 3206134713.0,
+        "pim_pp0030": 76008791.0,
+        "pct_pim_pp0030_sobre_total": 2.3707
+      },
+      {
+        "ubigeo": "150132",
+        "distrito_nombre": "SAN JUAN DE LURIGANCHO",
+        "departamento_nombre": "LIMA",
+        "pim_total_gl": 417491363.0,
+        "pim_pp0030": 52499326.0,
+        "pct_pim_pp0030_sobre_total": 12.5749
+      },
+      {
+        "ubigeo": "150601",
+        "distrito_nombre": "HUARAL",
+        "departamento_nombre": "LIMA",
+        "pim_total_gl": 125988456.0,
+        "pim_pp0030": 1959467.0,
+        "pct_pim_pp0030_sobre_total": 1.5553
+      },
+      {
+        "ubigeo": "150801",
+        "distrito_nombre": "HUACHO",
+        "departamento_nombre": "LIMA",
+        "pim_total_gl": 104123370.0,
+        "pim_pp0030": 2847687.0,
+        "pct_pim_pp0030_sobre_total": 2.7349
+      },
+      {
+        "ubigeo": "240101",
+        "distrito_nombre": "TUMBES",
+        "departamento_nombre": "TUMBES",
+        "pim_total_gl": 121896725.0,
+        "pim_pp0030": 4717703.0,
+        "pct_pim_pp0030_sobre_total": 3.8702
+      }
+    ]
+  },
+  "urban_gap_2025": {
+    "total_urban": 295,
+    "high_risk_low_spend": 55,
+    "median_tasa_x100k": 44.03,
+    "median_devengado_per_capita": 38.19
+  },
+  "department_2025": [
+    {
+      "departamento_nombre": "LIMA",
+      "n_distritos": 171,
+      "poblacion": 11461995.0,
+      "denuncias_extorsion": 12618,
+      "pim_pp0030": 929426557.0,
+      "devengado_pp0030": 865935429.55,
+      "tasa_extorsion_x100k": 110.09,
+      "pct_ejecucion": 93.17,
+      "devengado_pp0030_per_capita": 75.55
+    },
+    {
+      "departamento_nombre": "LA LIBERTAD",
+      "n_distritos": 84,
+      "poblacion": 2155943.0,
+      "denuncias_extorsion": 4426,
+      "pim_pp0030": 96454603.0,
+      "devengado_pp0030": 83567382.72,
+      "tasa_extorsion_x100k": 205.29,
+      "pct_ejecucion": 86.64,
+      "devengado_pp0030_per_capita": 38.76
+    },
+    {
+      "departamento_nombre": "PIURA",
+      "n_distritos": 65,
+      "poblacion": 2172710.0,
+      "denuncias_extorsion": 2858,
+      "pim_pp0030": 122045917.0,
+      "devengado_pp0030": 112092201.25,
+      "tasa_extorsion_x100k": 131.54,
+      "pct_ejecucion": 91.84,
+      "devengado_pp0030_per_capita": 51.59
+    },
+    {
+      "departamento_nombre": "LAMBAYEQUE",
+      "n_distritos": 38,
+      "poblacion": 1372301.0,
+      "denuncias_extorsion": 983,
+      "pim_pp0030": 55909077.0,
+      "devengado_pp0030": 50921250.5,
+      "tasa_extorsion_x100k": 71.63,
+      "pct_ejecucion": 91.08,
+      "devengado_pp0030_per_capita": 37.11
+    },
+    {
+      "departamento_nombre": "CALLAO",
+      "n_distritos": 7,
+      "poblacion": 1228411.0,
+      "denuncias_extorsion": 942,
+      "pim_pp0030": 108417045.0,
+      "devengado_pp0030": 96720361.64,
+      "tasa_extorsion_x100k": 76.68,
+      "pct_ejecucion": 89.21,
+      "devengado_pp0030_per_capita": 78.74
+    },
+    {
+      "departamento_nombre": "ÁNCASH",
+      "n_distritos": 166,
+      "poblacion": 1205639.0,
+      "denuncias_extorsion": 764,
+      "pim_pp0030": 80688926.0,
+      "devengado_pp0030": 71629461.52,
+      "tasa_extorsion_x100k": 63.37,
+      "pct_ejecucion": 88.77,
+      "devengado_pp0030_per_capita": 59.41
+    },
+    {
+      "departamento_nombre": "ICA",
+      "n_distritos": 43,
+      "poblacion": 1083566.0,
+      "denuncias_extorsion": 757,
+      "pim_pp0030": 54906534.0,
+      "devengado_pp0030": 47816729.13,
+      "tasa_extorsion_x100k": 69.86,
+      "pct_ejecucion": 87.09,
+      "devengado_pp0030_per_capita": 44.13
+    },
+    {
+      "departamento_nombre": "TUMBES",
+      "n_distritos": 13,
+      "poblacion": 270134.0,
+      "denuncias_extorsion": 598,
+      "pim_pp0030": 35026817.0,
+      "devengado_pp0030": 32252815.57,
+      "tasa_extorsion_x100k": 221.37,
+      "pct_ejecucion": 92.08,
+      "devengado_pp0030_per_capita": 119.4
+    },
+    {
+      "departamento_nombre": "AREQUIPA",
+      "n_distritos": 109,
+      "poblacion": 1631136.0,
+      "denuncias_extorsion": 499,
+      "pim_pp0030": 145862539.0,
+      "devengado_pp0030": 137411699.69,
+      "tasa_extorsion_x100k": 30.59,
+      "pct_ejecucion": 94.21,
+      "devengado_pp0030_per_capita": 84.24
+    },
+    {
+      "departamento_nombre": "CAJAMARCA",
+      "n_distritos": 127,
+      "poblacion": 1443839.0,
+      "denuncias_extorsion": 318,
+      "pim_pp0030": 35775556.0,
+      "devengado_pp0030": 29011779.240000002,
+      "tasa_extorsion_x100k": 22.02,
+      "pct_ejecucion": 81.09,
+      "devengado_pp0030_per_capita": 20.09
+    },
+    {
+      "departamento_nombre": "HUÁNUCO",
+      "n_distritos": 84,
+      "poblacion": 741887.0,
+      "denuncias_extorsion": 267,
+      "pim_pp0030": 26524995.0,
+      "devengado_pp0030": 25078051.83,
+      "tasa_extorsion_x100k": 35.99,
+      "pct_ejecucion": 94.54,
+      "devengado_pp0030_per_capita": 33.8
+    },
+    {
+      "departamento_nombre": "SAN MARTÍN",
+      "n_distritos": 78,
+      "poblacion": 955789.0,
+      "denuncias_extorsion": 219,
+      "pim_pp0030": 26868098.0,
+      "devengado_pp0030": 22207919.28,
+      "tasa_extorsion_x100k": 22.91,
+      "pct_ejecucion": 82.66,
+      "devengado_pp0030_per_capita": 23.24
+    },
+    {
+      "departamento_nombre": "JUNÍN",
+      "n_distritos": 124,
+      "poblacion": 1383107.0,
+      "denuncias_extorsion": 211,
+      "pim_pp0030": 55546342.0,
+      "devengado_pp0030": 49393305.2,
+      "tasa_extorsion_x100k": 15.26,
+      "pct_ejecucion": 88.92,
+      "devengado_pp0030_per_capita": 35.71
+    },
+    {
+      "departamento_nombre": "LORETO",
+      "n_distritos": 54,
+      "poblacion": 1063495.0,
+      "denuncias_extorsion": 205,
+      "pim_pp0030": 35038338.0,
+      "devengado_pp0030": 33713834.97,
+      "tasa_extorsion_x100k": 19.28,
+      "pct_ejecucion": 96.22,
+      "devengado_pp0030_per_capita": 31.7
+    },
+    {
+      "departamento_nombre": "CUSCO",
+      "n_distritos": 116,
+      "poblacion": 1406165.0,
+      "denuncias_extorsion": 198,
+      "pim_pp0030": 112153483.0,
+      "devengado_pp0030": 105401833.58,
+      "tasa_extorsion_x100k": 14.08,
+      "pct_ejecucion": 93.98,
+      "devengado_pp0030_per_capita": 74.96
+    },
+    {
+      "departamento_nombre": "UCAYALI",
+      "n_distritos": 19,
+      "poblacion": 651416.0,
+      "denuncias_extorsion": 172,
+      "pim_pp0030": 36379096.0,
+      "devengado_pp0030": 33765174.12,
+      "tasa_extorsion_x100k": 26.4,
+      "pct_ejecucion": 92.81,
+      "devengado_pp0030_per_capita": 51.83
+    },
+    {
+      "departamento_nombre": "AYACUCHO",
+      "n_distritos": 124,
+      "poblacion": 669020.0,
+      "denuncias_extorsion": 145,
+      "pim_pp0030": 28771760.0,
+      "devengado_pp0030": 27111563.259999998,
+      "tasa_extorsion_x100k": 21.67,
+      "pct_ejecucion": 94.23,
+      "devengado_pp0030_per_capita": 40.52
+    },
+    {
+      "departamento_nombre": "MADRE DE DIOS",
+      "n_distritos": 11,
+      "poblacion": 203069.0,
+      "denuncias_extorsion": 113,
+      "pim_pp0030": 10436808.0,
+      "devengado_pp0030": 8255535.48,
+      "tasa_extorsion_x100k": 55.65,
+      "pct_ejecucion": 79.1,
+      "devengado_pp0030_per_capita": 40.65
+    },
+    {
+      "departamento_nombre": "PUNO",
+      "n_distritos": 110,
+      "poblacion": 1199636.0,
+      "denuncias_extorsion": 110,
+      "pim_pp0030": 54595725.0,
+      "devengado_pp0030": 50299034.38,
+      "tasa_extorsion_x100k": 9.17,
+      "pct_ejecucion": 92.13,
+      "devengado_pp0030_per_capita": 41.93
+    },
+    {
+      "departamento_nombre": "AMAZONAS",
+      "n_distritos": 84,
+      "poblacion": 430251.0,
+      "denuncias_extorsion": 99,
+      "pim_pp0030": 9688567.0,
+      "devengado_pp0030": 8810305.63,
+      "tasa_extorsion_x100k": 23.01,
+      "pct_ejecucion": 90.94,
+      "devengado_pp0030_per_capita": 20.48
+    },
+    {
+      "departamento_nombre": "TACNA",
+      "n_distritos": 28,
+      "poblacion": 402089.0,
+      "denuncias_extorsion": 85,
+      "pim_pp0030": 71388645.0,
+      "devengado_pp0030": 68945547.09,
+      "tasa_extorsion_x100k": 21.14,
+      "pct_ejecucion": 96.58,
+      "devengado_pp0030_per_capita": 171.47
+    },
+    {
+      "departamento_nombre": "PASCO",
+      "n_distritos": 29,
+      "poblacion": 263354.0,
+      "denuncias_extorsion": 65,
+      "pim_pp0030": 12313636.0,
+      "devengado_pp0030": 11041144.54,
+      "tasa_extorsion_x100k": 24.68,
+      "pct_ejecucion": 89.67,
+      "devengado_pp0030_per_capita": 41.93
+    },
+    {
+      "departamento_nombre": "APURÍMAC",
+      "n_distritos": 85,
+      "poblacion": 424906.0,
+      "denuncias_extorsion": 50,
+      "pim_pp0030": 16943406.0,
+      "devengado_pp0030": 15546636.6,
+      "tasa_extorsion_x100k": 11.77,
+      "pct_ejecucion": 91.76,
+      "devengado_pp0030_per_capita": 36.59
+    },
+    {
+      "departamento_nombre": "MOQUEGUA",
+      "n_distritos": 21,
+      "poblacion": 202946.0,
+      "denuncias_extorsion": 45,
+      "pim_pp0030": 16962580.0,
+      "devengado_pp0030": 14364574.6,
+      "tasa_extorsion_x100k": 22.17,
+      "pct_ejecucion": 84.68,
+      "devengado_pp0030_per_capita": 70.78
+    },
+    {
+      "departamento_nombre": "HUANCAVELICA",
+      "n_distritos": 102,
+      "poblacion": 327440.0,
+      "denuncias_extorsion": 22,
+      "pim_pp0030": 13512631.0,
+      "devengado_pp0030": 11912950.72,
+      "tasa_extorsion_x100k": 6.72,
+      "pct_ejecucion": 88.16,
+      "devengado_pp0030_per_capita": 36.38
+    }
+  ],
+  "top15_volume_2025": [
+    {
+      "ubigeo": "150101",
+      "distrito_nombre": "LIMA",
+      "departamento_nombre": "LIMA",
+      "poblacion": 265503.0,
+      "denuncias_extorsion": 1589,
+      "tasa_extorsion_x100k": 598.4866,
+      "devengado_pp0030": 68679176.72,
+      "devengado_pp0030_per_capita": 258.6757,
+      "pct_ejecucion_pp0030": 90.3569
+    },
+    {
+      "ubigeo": "150132",
+      "distrito_nombre": "SAN JUAN DE LURIGANCHO",
+      "departamento_nombre": "LIMA",
+      "poblacion": 1282635.0,
+      "denuncias_extorsion": 1464,
+      "tasa_extorsion_x100k": 114.14,
+      "devengado_pp0030": 51920068.54,
+      "devengado_pp0030_per_capita": 40.4792,
+      "pct_ejecucion_pp0030": 98.8966
+    },
+    {
+      "ubigeo": "130101",
+      "distrito_nombre": "TRUJILLO",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 359982.0,
+      "denuncias_extorsion": 1277,
+      "tasa_extorsion_x100k": 354.74,
+      "devengado_pp0030": 12076149.95,
+      "devengado_pp0030_per_capita": 33.5465,
+      "pct_ejecucion_pp0030": 76.3525
+    },
+    {
+      "ubigeo": "200601",
+      "distrito_nombre": "SULLANA",
+      "departamento_nombre": "PIURA",
+      "poblacion": 198198.0,
+      "denuncias_extorsion": 1033,
+      "tasa_extorsion_x100k": 521.196,
+      "devengado_pp0030": 9150144.85,
+      "devengado_pp0030_per_capita": 46.1667,
+      "pct_ejecucion_pp0030": 87.6027
+    },
+    {
+      "ubigeo": "150103",
+      "distrito_nombre": "ATE",
+      "departamento_nombre": "LIMA",
+      "poblacion": 743517.0,
+      "denuncias_extorsion": 818,
+      "tasa_extorsion_x100k": 110.0177,
+      "devengado_pp0030": 27975646.82,
+      "devengado_pp0030_per_capita": 37.6261,
+      "pct_ejecucion_pp0030": 83.942
+    },
+    {
+      "ubigeo": "150110",
+      "distrito_nombre": "COMAS",
+      "departamento_nombre": "LIMA",
+      "poblacion": 600307.0,
+      "denuncias_extorsion": 725,
+      "tasa_extorsion_x100k": 120.7715,
+      "devengado_pp0030": 20896598.63,
+      "devengado_pp0030_per_capita": 34.8099,
+      "pct_ejecucion_pp0030": 92.6025
+    },
+    {
+      "ubigeo": "150125",
+      "distrito_nombre": "PUENTE PIEDRA",
+      "departamento_nombre": "LIMA",
+      "poblacion": 435888.0,
+      "denuncias_extorsion": 636,
+      "tasa_extorsion_x100k": 145.909,
+      "devengado_pp0030": 31120135.15,
+      "devengado_pp0030_per_capita": 71.3948,
+      "pct_ejecucion_pp0030": 98.8293
+    },
+    {
+      "ubigeo": "150142",
+      "distrito_nombre": "VILLA EL SALVADOR",
+      "departamento_nombre": "LIMA",
+      "poblacion": 442292.0,
+      "denuncias_extorsion": 578,
+      "tasa_extorsion_x100k": 130.6829,
+      "devengado_pp0030": 30180915.81,
+      "devengado_pp0030_per_capita": 68.2375,
+      "pct_ejecucion_pp0030": 92.4616
+    },
+    {
+      "ubigeo": "070101",
+      "distrito_nombre": "CALLAO",
+      "departamento_nombre": "CALLAO",
+      "poblacion": 549626.0,
+      "denuncias_extorsion": 577,
+      "tasa_extorsion_x100k": 104.9805,
+      "devengado_pp0030": 47763724.55,
+      "devengado_pp0030_per_capita": 86.9022,
+      "pct_ejecucion_pp0030": 84.4298
+    },
+    {
+      "ubigeo": "200101",
+      "distrito_nombre": "PIURA",
+      "departamento_nombre": "PIURA",
+      "poblacion": 194198.0,
+      "denuncias_extorsion": 558,
+      "tasa_extorsion_x100k": 287.3356,
+      "devengado_pp0030": 15826350.36,
+      "devengado_pp0030_per_capita": 81.4959,
+      "pct_ejecucion_pp0030": 89.6108
+    },
+    {
+      "ubigeo": "130105",
+      "distrito_nombre": "LA ESPERANZA",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 249310.0,
+      "denuncias_extorsion": 507,
+      "tasa_extorsion_x100k": 203.3613,
+      "devengado_pp0030": 8431223.54,
+      "devengado_pp0030_per_capita": 33.8182,
+      "pct_ejecucion_pp0030": 83.4082
+    },
+    {
+      "ubigeo": "150135",
+      "distrito_nombre": "SAN MARTIN DE PORRES",
+      "departamento_nombre": "LIMA",
+      "poblacion": 802774.0,
+      "denuncias_extorsion": 476,
+      "tasa_extorsion_x100k": 59.2944,
+      "devengado_pp0030": 29463187.43,
+      "devengado_pp0030_per_capita": 36.7017,
+      "pct_ejecucion_pp0030": 90.6171
+    },
+    {
+      "ubigeo": "150108",
+      "distrito_nombre": "CHORRILLOS",
+      "departamento_nombre": "LIMA",
+      "poblacion": 380313.0,
+      "denuncias_extorsion": 467,
+      "tasa_extorsion_x100k": 122.7936,
+      "devengado_pp0030": 16140253.51,
+      "devengado_pp0030_per_capita": 42.4394,
+      "pct_ejecucion_pp0030": 89.5758
+    },
+    {
+      "ubigeo": "150117",
+      "distrito_nombre": "LOS OLIVOS",
+      "departamento_nombre": "LIMA",
+      "poblacion": 368511.0,
+      "denuncias_extorsion": 463,
+      "tasa_extorsion_x100k": 125.6408,
+      "devengado_pp0030": 16480889.34,
+      "devengado_pp0030_per_capita": 44.7229,
+      "pct_ejecucion_pp0030": 99.4637
+    },
+    {
+      "ubigeo": "140101",
+      "distrito_nombre": "CHICLAYO",
+      "departamento_nombre": "LAMBAYEQUE",
+      "poblacion": 298094.0,
+      "denuncias_extorsion": 460,
+      "tasa_extorsion_x100k": 154.3137,
+      "devengado_pp0030": 10077632.8,
+      "devengado_pp0030_per_capita": 33.8069,
+      "pct_ejecucion_pp0030": 82.4605
+    }
+  ],
+  "top15_rate_2025": [
+    {
+      "ubigeo": "150101",
+      "distrito_nombre": "LIMA",
+      "departamento_nombre": "LIMA",
+      "poblacion": 265503.0,
+      "denuncias_extorsion": 1589,
+      "tasa_extorsion_x100k": 598.4866,
+      "devengado_pp0030_per_capita": 258.6757,
+      "serenos_x10k_hab": 37.25
+    },
+    {
+      "ubigeo": "200601",
+      "distrito_nombre": "SULLANA",
+      "departamento_nombre": "PIURA",
+      "poblacion": 198198.0,
+      "denuncias_extorsion": 1033,
+      "tasa_extorsion_x100k": 521.196,
+      "devengado_pp0030_per_capita": 46.1667,
+      "serenos_x10k_hab": 10.6459
+    },
+    {
+      "ubigeo": "130208",
+      "distrito_nombre": "CASA GRANDE",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 29984.0,
+      "denuncias_extorsion": 139,
+      "tasa_extorsion_x100k": 463.5806,
+      "devengado_pp0030_per_capita": 255.187,
+      "serenos_x10k_hab": 6.0032
+    },
+    {
+      "ubigeo": "021808",
+      "distrito_nombre": "SANTA",
+      "departamento_nombre": "ÁNCASH",
+      "poblacion": 24031.0,
+      "denuncias_extorsion": 104,
+      "tasa_extorsion_x100k": 432.7743,
+      "devengado_pp0030_per_capita": 99.8882,
+      "serenos_x10k_hab": 18.3097
+    },
+    {
+      "ubigeo": "130401",
+      "distrito_nombre": "CHEPEN",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 50115.0,
+      "denuncias_extorsion": 215,
+      "tasa_extorsion_x100k": 429.0133,
+      "devengado_pp0030_per_capita": 45.1804,
+      "serenos_x10k_hab": 7.9816
+    },
+    {
+      "ubigeo": "240301",
+      "distrito_nombre": "ZARUMILLA",
+      "departamento_nombre": "TUMBES",
+      "poblacion": 28414.0,
+      "denuncias_extorsion": 108,
+      "tasa_extorsion_x100k": 380.0943,
+      "devengado_pp0030_per_capita": 326.579,
+      "serenos_x10k_hab": 13.0217
+    },
+    {
+      "ubigeo": "131201",
+      "distrito_nombre": "VIRU",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 61934.0,
+      "denuncias_extorsion": 223,
+      "tasa_extorsion_x100k": 360.0607,
+      "devengado_pp0030_per_capita": 114.2616,
+      "serenos_x10k_hab": 10.495
+    },
+    {
+      "ubigeo": "130702",
+      "distrito_nombre": "GUADALUPE",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 46402.0,
+      "denuncias_extorsion": 166,
+      "tasa_extorsion_x100k": 357.7432,
+      "devengado_pp0030_per_capita": 25.2537,
+      "serenos_x10k_hab": 8.6203
+    },
+    {
+      "ubigeo": "130101",
+      "distrito_nombre": "TRUJILLO",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 359982.0,
+      "denuncias_extorsion": 1277,
+      "tasa_extorsion_x100k": 354.74,
+      "devengado_pp0030_per_capita": 33.5465,
+      "serenos_x10k_hab": 20.5566
+    },
+    {
+      "ubigeo": "240101",
+      "distrito_nombre": "TUMBES",
+      "departamento_nombre": "TUMBES",
+      "poblacion": 121016.0,
+      "denuncias_extorsion": 383,
+      "tasa_extorsion_x100k": 316.4871,
+      "devengado_pp0030_per_capita": 37.2181,
+      "serenos_x10k_hab": 5.2886
+    },
+    {
+      "ubigeo": "131202",
+      "distrito_nombre": "CHAO",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 44915.0,
+      "denuncias_extorsion": 140,
+      "tasa_extorsion_x100k": 311.6999,
+      "devengado_pp0030_per_capita": 55.0761,
+      "serenos_x10k_hab": 13.5812
+    },
+    {
+      "ubigeo": "130102",
+      "distrito_nombre": "EL PORVENIR",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 134258.0,
+      "denuncias_extorsion": 413,
+      "tasa_extorsion_x100k": 307.6167,
+      "devengado_pp0030_per_capita": 36.1729,
+      "serenos_x10k_hab": 5.0649
+    },
+    {
+      "ubigeo": "130704",
+      "distrito_nombre": "PACASMAYO",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 34340.0,
+      "denuncias_extorsion": 104,
+      "tasa_extorsion_x100k": 302.8538,
+      "devengado_pp0030_per_capita": 30.7599,
+      "serenos_x10k_hab": 9.6098
+    },
+    {
+      "ubigeo": "130205",
+      "distrito_nombre": "PAIJAN",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 30960.0,
+      "denuncias_extorsion": 93,
+      "tasa_extorsion_x100k": 300.3876,
+      "devengado_pp0030_per_capita": 20.0827,
+      "serenos_x10k_hab": 5.168
+    },
+    {
+      "ubigeo": "130402",
+      "distrito_nombre": "PACANGA",
+      "departamento_nombre": "LA LIBERTAD",
+      "poblacion": 26986.0,
+      "denuncias_extorsion": 80,
+      "tasa_extorsion_x100k": 296.45,
+      "devengado_pp0030_per_capita": 24.1807,
+      "serenos_x10k_hab": 8.8935
+    }
+  ],
+  "findings_matrix": [
+    {
+      "question": "¿Cómo evolucionaron las denuncias de extorsión entre 2022 y 2025?",
+      "finding": "Pasaron de 16,350 (2022) a 26,769 (2025), un incremento de +63.72% en años cerrados (y 660 distritos afectados en 2025)."
+    },
+    {
+      "question": "¿El presupuesto municipal PP 0030 creció al mismo ritmo y se ejecutó por completo?",
+      "finding": "El PIM PP 0030 subió de S/ 1,525,851,696.00 (2022) a S/ 2,191,637,681.00 (2025), mejorando su ejecución nacional de 82.80% a 91.86%."
+    },
+    {
+      "question": "¿Qué departamentos concentran mayor volumen y mayor tasa per cápita en 2025?",
+      "finding": "Mayor volumen: LIMA (12,618 denuncias). Mayor tasa: TUMBES (221.37 por 100k hab.)."
+    },
+    {
+      "question": "¿Existe desbalance entre riesgo extorsivo y gasto en distritos urbanos (>=20k hab.)?",
+      "finding": "Sí: 55 distritos urbanos de 295 presentan simultáneamente tasa de extorsión sobre la mediana y gasto devengado PP 0030 per cápita bajo la mediana."
+    }
+  ]
+}

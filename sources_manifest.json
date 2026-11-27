@@ -1,0 +1,83 @@
+{
+  "description": "Manifiesto de fuentes crudas para replicación del pipeline en otra PC. Rellene `download_url` con enlaces directos (p. ej. espejo S3/Drive/Release o recurso directo) cuando desee descarga automática.",
+  "sources": [
+    {
+      "key": "mef_2022",
+      "relative_path": "2022-Gasto.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto",
+      "download_url": ""
+    },
+    {
+      "key": "mef_2023",
+      "relative_path": "2023-Gasto.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto",
+      "download_url": ""
+    },
+    {
+      "key": "mef_2024",
+      "relative_path": "2024-Gasto.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto",
+      "download_url": ""
+    },
+    {
+      "key": "mef_2025",
+      "relative_path": "2025-Gasto-Mensual.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto",
+      "download_url": ""
+    },
+    {
+      "key": "mef_2026",
+      "relative_path": "2026-Gasto-Mensual.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/presupuesto-y-ejecucion-de-gasto/resource/1904862a-a8c8-4b0f-ae2e-49e577996588",
+      "download_url": ""
+    },
+    {
+      "key": "mef_comparativo",
+      "relative_path": "comparativo_gastos_2022_2026.csv",
+      "portal_url": "https://datosabiertos.mef.gob.pe/dataset/comparacion-de-presupuesto-ejecucion-gasto",
+      "download_url": ""
+    },
+    {
+      "key": "sidpol",
+      "relative_path": "SIDPOL_Peru_2018_2026.xlsx",
+      "portal_url": "https://observatorio.mininter.gob.pe/",
+      "download_url": ""
+    },
+    {
+      "key": "inei_poblacion",
+      "relative_path": "6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx",
+      "portal_url": "https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026",
+      "download_url": ""
+    },
+    {
+      "key": "sunat_ruc",
+      "relative_path": "padron_reducido_ruc.txt",
+      "portal_url": "https://www.sunat.gob.pe/descargaPRR/mrc137_padron_reducido.html",
+      "download_url": ""
+    },
+    {
+      "key": "renamu_2022",
+      "relative_path": "inei_renamu_2022_2023_2024_2025_csv/Base_RENAMU_2022_f.csv",
+      "portal_url": "https://proyectos.inei.gob.pe/microdatos/",
+      "download_url": ""
+    },
+    {
+      "key": "renamu_2023",
+      "relative_path": "inei_renamu_2022_2023_2024_2025_csv/Base-Datos_2023_f.csv",
+      "portal_url": "https://proyectos.inei.gob.pe/microdatos/",
+      "download_url": ""
+    },
+    {
+      "key": "renamu_2024",
+      "relative_path": "inei_renamu_2022_2023_2024_2025_csv/Base-Datos_2024_f.csv",
+      "portal_url": "https://proyectos.inei.gob.pe/microdatos/",
+      "download_url": ""
+    },
+    {
+      "key": "renamu_2025",
+      "relative_path": "inei_renamu_2022_2023_2024_2025_csv/Base-Datos_2025_f_.csv",
+      "portal_url": "https://proyectos.inei.gob.pe/microdatos/",
+      "download_url": ""
+    }
+  ]
+}

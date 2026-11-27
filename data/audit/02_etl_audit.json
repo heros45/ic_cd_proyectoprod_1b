@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-11-26T21:20:50",
+  "duckdb_version": "2.0.1",
+  "total_elapsed_sec": 141.29,
+  "poblacion": {
+    "source": "6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx",
+    "elapsed_sec": 0.2,
+    "excel_rows_total": 2145,
+    "dropped_header_and_footnotes": 31,
+    "dropped_macro_aggregates": 222,
+    "districts_retained": 1892,
+    "district_year_rows": 9460,
+    "names_with_footnote_cleaned": 41,
+    "non_numeric_population_cells_2022_2026": [
+      {
+        "ubigeo": "130112",
+        "distrito": "ALTO TRUJILLO",
+        "anio": 2022,
+        "nota": "Distrito creado en 2022"
+      },
+      {
+        "ubigeo": "160405",
+        "distrito": "SANTA ROSA DE LORETO",
+        "anio": 2022,
+        "nota": "Distrito creado en 2025"
+      },
+      {
+        "ubigeo": "160405",
+        "distrito": "SANTA ROSA DE LORETO",
+        "anio": 2023,
+        "nota": "Distrito creado en 2025"
+      },
+      {
+        "ubigeo": "160405",
+        "distrito": "SANTA ROSA DE LORETO",
+        "anio": 2024,
+        "nota": "Distrito creado en 2025"
+      }
+    ]
+  },
+  "mef": {
+    "elapsed_sec": 87.2,
+    "yearly": [
+      {
+        "anio": 2022,
+        "file": "2022-Gasto.csv",
+        "elapsed_sec": 17.23,
+        "raw_rows": 10541598,
+        "rows_gob_local": 5714797,
+        "dropped_non_gob_local": 4826801,
+        "rows_gob_local_pp0030": 207867,
+        "mes_corte": 12,
+        "raw_pia_pp0030": 922318168.0,
+        "raw_pim_pp0030": 1525851696.0,
+        "raw_dev_pp0030": 1263379589.74,
+        "raw_negative_line_items_pp0030": 1257,
+        "clean_districts_gl": 1890,
+        "clean_districts_with_pp0030": 1751,
+        "clean_pim_pp0030": 1525851696.0,
+        "clean_dev_pp0030": 1263379589.74,
+        "clean_negative_district_pp0030": 0
+      },
+      {
+        "anio": 2023,
+        "file": "2023-Gasto.csv",
+        "elapsed_sec": 17.05,
+        "raw_rows": 10741794,
+        "rows_gob_local": 5841903,
+        "dropped_non_gob_local": 4899891,
+        "rows_gob_local_pp0030": 217243,
+        "mes_corte": 12,
+        "raw_pia_pp0030": 1076298378.0,
+        "raw_pim_pp0030": 1741530408.0,
+        "raw_dev_pp0030": 1467282203.21,
+        "raw_negative_line_items_pp0030": 1308,
+        "clean_districts_gl": 1891,
+        "clean_districts_with_pp0030": 1788,
+        "clean_pim_pp0030": 1741530408.0,
+        "clean_dev_pp0030": 1467282203.21,
+        "clean_negative_district_pp0030": 0
+      },
+      {
+        "anio": 2024,
+        "file": "2024-Gasto.csv",
+        "elapsed_sec": 18.21,
+        "raw_rows": 11191966,
+        "rows_gob_local": 6068354,
+        "dropped_non_gob_local": 5123612,
+        "rows_gob_local_pp0030": 247514,
+        "mes_corte": 12,
+        "raw_pia_pp0030": 1395934798.0,
+        "raw_pim_pp0030": 2051842116.0,
+        "raw_dev_pp0030": 1820948382.04,
+        "raw_negative_line_items_pp0030": 1763,
+        "clean_districts_gl": 1891,
+        "clean_districts_with_pp0030": 1828,
+        "clean_pim_pp0030": 2051842116.0,
+        "clean_dev_pp0030": 1820948382.04,
+        "clean_negative_district_pp0030": 0
+      },
+      {
+        "anio": 2025,
+        "file": "2025-Gasto-Mensual.csv",
+        "elapsed_sec": 18.85,
+        "raw_rows": 11440287,
+        "rows_gob_local": 6106123,
+        "dropped_non_gob_local": 5334164,
+        "rows_gob_local_pp0030": 255475,
+        "mes_corte": 12,
+        "raw_pia_pp0030": 1567622728.0,
+        "raw_pim_pp0030": 2191637681.0,
+        "raw_dev_pp0030": 2013206522.09,
+        "raw_negative_line_items_pp0030": 1550,
+        "clean_districts_gl": 1892,
+        "clean_districts_with_pp0030": 1834,
+        "clean_pim_pp0030": 2191637681.0,
+        "clean_dev_pp0030": 2013206522.09,
+        "clean_negative_district_pp0030": 0
+      },
+      {
+        "anio": 2026,
+        "file": "2026-Gasto-Mensual.csv",
+        "elapsed_sec": 15.86,
+        "raw_rows": 9404291,
+        "rows_gob_local": 5007148,
+        "dropped_non_gob_local": 4397143,
+        "rows_gob_local_pp0030": 202525,
+        "mes_corte": 10,
+        "raw_pia_pp0030": 1727954914.0,
+        "raw_pim_pp0030": 2389131152.0,
+        "raw_dev_pp0030": 1716812791.77,
+        "raw_negative_line_items_pp0030": 570,
+        "clean_districts_gl": 1892,
+        "clean_districts_with_pp0030": 1841,
+        "clean_pim_pp0030": 2389131152.0,
+        "clean_dev_pp0030": 1716812791.77,
+        "clean_negative_district_pp0030": 0
+      }
+    ],
+    "orphan_ubigeos_vs_dim": []
+  },
+  "sidpol": {
+    "source": "SIDPOL_Peru_2018_2026.xlsx [Temp5.2]",
+    "elapsed_sec": 19.81,
+    "raw_rows_temp5_2": 251447,
+    "ubigeos_padded_from_5_digits": 92704,
+    "dropped_outside_2022_2026": 106654,
+    "rows_in_2022_2026": 144793,
+    "dropped_non_extorsion_rows": 131631,
+    "extorsion_monthly_rows_2022_2026": 13162,
+    "aggregated_district_year_rows": 8090,
+    "orphan_ubigeos_vs_dim": 0,
+    "by_year": [
+      {
+        "anio": 2022,
+        "distritos_con_reporte": 1686,
+        "total_extorsion": 16350,
+        "mes_corte": 12
+      },
+      {
+        "anio": 2023,
+        "distritos_con_reporte": 1707,
+        "total_extorsion": 22681,
+        "mes_corte": 12
+      },
+      {
+        "anio": 2024,
+        "distritos_con_reporte": 1703,
+        "total_extorsion": 22370,
+        "mes_corte": 12
+      },
+      {
+        "anio": 2025,
+        "distritos_con_reporte": 1684,
+        "total_extorsion": 26769,
+        "mes_corte": 12
+      },
+      {
+        "anio": 2026,
+        "distritos_con_reporte": 1310,
+        "total_extorsion": 3891,
+        "mes_corte": 3
+      }
+    ]
+  },
+  "sunat": {
+    "source": "padron_reducido_ruc.txt",
+    "elapsed_sec": 20.36,
+    "raw_rows": 18544701,
+    "activo_habido_rows": 13250179,
+    "dropped_inactive_or_non_habido": 5294522,
+    "activo_habido_with_valid_ubigeo": 884673,
+    "dropped_activo_habido_masked_ubigeo": 12365506,
+    "orphan_ubigeos_dropped": [
+      {
+        "ubigeo": "160109",
+        "ruc_total": 30,
+        "ruc_pj20": 29
+      },
+      {
+        "ubigeo": "160114",
+        "ruc_total": 9,
+        "ruc_pj20": 9
+      },
+      {
+        "ubigeo": "160203",
+        "ruc_total": 1,
+        "ruc_pj20": 1
+      },
+      {
+        "ubigeo": "160204",
+        "ruc_total": 1,
+        "ruc_pj20": 1
+      },
+      {
+        "ubigeo": "160111",
+        "ruc_total": 1,
+        "ruc_pj20": 1
+      }
+    ],
+    "orphan_ruc_dropped_total": 42,
+    "clean_districts": 1891,
+    "clean_ruc_total": 884631,
+    "clean_ruc_pj20": 877991,
+    "clean_ruc_pn10": 4860
+  },
+  "renamu": {
+    "elapsed_sec": 13.35,
+    "yearly": [
+      {
+        "anio": 2022,
+        "file": "Base_RENAMU_2022_f.csv",
+        "rows": 1874,
+        "orphan_ubigeos": 0,
+        "vfi_non_informant_or_null": 0,
+        "null_serenos_total": 0,
+        "null_camaras_operativas": 0,
+        "municipalidades_con_serenazgo": 1198,
+        "total_serenos": 34548,
+        "total_camaras_operativas": 12182,
+        "municipalidades_con_codisec": 1679,
+        "has_P72B_direct": true
+      },
+      {
+        "anio": 2023,
+        "file": "Base-Datos_2023_f.csv",
+        "rows": 1891,
+        "orphan_ubigeos": 0,
+        "vfi_non_informant_or_null": 0,
+        "null_serenos_total": 0,
+        "null_camaras_operativas": 0,
+        "municipalidades_con_serenazgo": 1209,
+        "total_serenos": 37006,
+        "total_camaras_operativas": 14722,
+        "municipalidades_con_codisec": 1505,
+        "has_P72B_direct": true
+      },
+      {
+        "anio": 2024,
+        "file": "Base-Datos_2024_f.csv",
+        "rows": 1891,
+        "orphan_ubigeos": 0,
+        "vfi_non_informant_or_null": 0,
+        "null_serenos_total": 0,
+        "null_camaras_operativas": 0,
+        "municipalidades_con_serenazgo": 1244,
+        "total_serenos": 39591,
+        "total_camaras_operativas": 16491,
+        "municipalidades_con_codisec": 1758,
+        "has_P72B_direct": false
+      },
+      {
+        "anio": 2025,
+        "file": "Base-Datos_2025_f_.csv",
+        "rows": 1891,
+        "orphan_ubigeos": 0,
+        "vfi_non_informant_or_null": 0,
+        "null_serenos_total": 0,
+        "null_camaras_operativas": 0,
+        "municipalidades_con_serenazgo": 1265,
+        "total_serenos": 42333,
+        "total_camaras_operativas": 19737,
+        "municipalidades_con_codisec": 1764,
+        "has_P72B_direct": false
+      }
+    ]
+  },
+  "mart": {
+    "elapsed_sec": 0.23,
+    "tables": {
+      "dim_ubigeo": {
+        "rows": 1892,
+        "parquet": "dim_ubigeo.parquet",
+        "size_kb": 28.56
+      },
+      "poblacion_distrital": {
+        "rows": 9460,
+        "parquet": "poblacion_distrital.parquet",
+        "size_kb": 31.97
+      },
+      "mef_gasto_distrital": {
+        "rows": 9456,
+        "parquet": "mef_gasto_distrital.parquet",
+        "size_kb": 470.19
+      },
+      "sidpol_extorsion_distrital": {
+        "rows": 8090,
+        "parquet": "sidpol_extorsion_distrital.parquet",
+        "size_kb": 40.95
+      },
+      "sunat_contribuyentes_distrital": {
+        "rows": 1891,
+        "parquet": "sunat_contribuyentes_distrital.parquet",
+        "size_kb": 10.56
+      },
+      "renamu_seguridad_distrital": {
+        "rows": 7547,
+        "parquet": "renamu_seguridad_distrital.parquet",
+        "size_kb": 56.44
+      },
+      "mart_monitor_extorsion": {
+        "rows": 9460,
+        "parquet": "mart_monitor_extorsion.parquet",
+        "size_kb": 630.96
+      },
+      "estacionalidad_mensual_dpto": {
+        "rows": 1450,
+        "parquet": "estacionalidad_mensual_dpto.parquet",
+        "size_kb": 19.19
+      }
+    }
+  },
+  "storage": {
+    "raw_total_bytes": 59545237505,
+    "raw_total_gb_bin": 55.46,
+    "raw_total_gb_dec": 59.55,
+    "duckdb_size_kb": 3596.0,
+    "duckdb_size_mb_bin": 3.51,
+    "duckdb_size_mb_dec": 3.68,
+    "parquet_count": 9,
+    "parquet_total_mb_bin": 1.46,
+    "mart_parquet_kb": 630.96
+  }
+}

@@ -1,0 +1,992 @@
+{
+  "generated_at": "2026-11-26T21:21:29",
+  "elapsed_sec": 0.72,
+  "packaging": {
+    "tables": [
+      {
+        "table": "dim_ubigeo",
+        "rows": 1892,
+        "num_columns": 9,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "departamento_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de departamento de 2 dígitos (primeros 2 caracteres de ubigeo)"
+          },
+          {
+            "name": "provincia_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de provincia de 2 dígitos (posiciones 3–4 de ubigeo)"
+          },
+          {
+            "name": "distrito_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de distrito de 2 dígitos (posiciones 5–6 de ubigeo)"
+          },
+          {
+            "name": "es_capital_provincial",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "Bandera booleana TRUE cuando el distrito es sede de municipalidad provincial (distrito_ubigeo = '01' o tipo_municipalidad = 1)"
+          },
+          {
+            "name": "departamento_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del departamento según INEI"
+          },
+          {
+            "name": "provincia_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial de la provincia según INEI"
+          },
+          {
+            "name": "distrito_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del distrito limpio (sin marcadores de notas al pie)"
+          },
+          {
+            "name": "distrito_nombre_raw",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre original recibido en el Excel INEI antes de limpieza"
+          }
+        ]
+      },
+      {
+        "table": "poblacion_distrital",
+        "rows": 9460,
+        "num_columns": 4,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "poblacion",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Población total proyectada al 30 de junio por el INEI (NULL antes de creación legal)"
+          },
+          {
+            "name": "nota_creacion_inei",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nota oficial del INEI cuando el distrito fue creado posteriormente"
+          }
+        ]
+      },
+      {
+        "table": "mef_gasto_distrital",
+        "rows": 9456,
+        "num_columns": 17,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "es_anio_parcial",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "Bandera booleana TRUE cuando el año está incompleto (2026)"
+          },
+          {
+            "name": "mes_corte_mef",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Último mes de ejecución reportado en MEF (12 en 2022–2025; 10 en 2026)"
+          },
+          {
+            "name": "filas_gl_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cantidad de registros SIAF/MEF del Gobierno Local en el año"
+          },
+          {
+            "name": "filas_gl_pp0030",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cantidad de registros SIAF/MEF del Gobierno Local en el PP 0030"
+          },
+          {
+            "name": "pia_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional de Apertura total del Gobierno Local (S/)"
+          },
+          {
+            "name": "pim_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional Modificado total del Gobierno Local (S/)"
+          },
+          {
+            "name": "devengado_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado total del Gobierno Local (S/)"
+          },
+          {
+            "name": "pia_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional de Apertura en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "pim_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional Modificado en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "certificado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto certificado en PP 0030 (S/)"
+          },
+          {
+            "name": "comprometido_anual_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto comprometido anual en PP 0030 (S/)"
+          },
+          {
+            "name": "devengado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "girado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto girado en PP 0030 (S/)"
+          },
+          {
+            "name": "pct_ejecucion_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Avance de ejecución presupuestal PP 0030 = 100 * devengado_pp0030 / pim_pp0030"
+          },
+          {
+            "name": "pct_pim_pp0030_sobre_total",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Peso del PP 0030 sobre el presupuesto total del distrito (%)"
+          }
+        ]
+      },
+      {
+        "table": "sidpol_extorsion_distrital",
+        "rows": 8090,
+        "num_columns": 9,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "es_anio_parcial",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "Bandera booleana TRUE cuando el año está incompleto (2026)"
+          },
+          {
+            "name": "mes_corte_sidpol",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Último mes reportado en SIDPOL para ese año (12 en 2022–2025; 3 en 2026)"
+          },
+          {
+            "name": "denuncias_extorsion",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Número de denuncias policiales por modalidad Extorsión (SIDPOL Temp5.2)"
+          },
+          {
+            "name": "meses_con_denuncia_extorsion",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Cantidad de meses con al menos una denuncia de extorsión en el año"
+          },
+          {
+            "name": "denuncias_totales_temp5_2",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de denuncias del distrito en SIDPOL Temp5.2 (todas las modalidades)"
+          },
+          {
+            "name": "pct_extorsion_en_temp5_2",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Porcentaje de extorsión sobre el total de modalidades en Temp5.2"
+          },
+          {
+            "name": "dist_emergencia_sidpol",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador distrital de estado de emergencia registrado en SIDPOL (0/1)"
+          }
+        ]
+      },
+      {
+        "table": "sunat_contribuyentes_distrital",
+        "rows": 1891,
+        "num_columns": 5,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "ruc_activos_habidos_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de contribuyentes ACTIVO+HABIDO con UBIGEO válido en el distrito"
+          },
+          {
+            "name": "ruc_personas_juridicas_20",
+            "type": "HUGEINT",
+            "nullable": "YES",
+            "description": "Empresas jurídicas (RUC 20*) activas y habidas en el distrito"
+          },
+          {
+            "name": "ruc_personas_naturales_10",
+            "type": "HUGEINT",
+            "nullable": "YES",
+            "description": "Personas naturales (RUC 10*) con UBIGEO público (parcial por enmascaramiento SUNAT)"
+          },
+          {
+            "name": "ruc_otros_prefijos",
+            "type": "HUGEINT",
+            "nullable": "YES",
+            "description": "Contribuyentes activos+habidos con otros prefijos de RUC (15*, 17*, etc.)"
+          }
+        ]
+      },
+      {
+        "table": "renamu_seguridad_distrital",
+        "rows": 7547,
+        "num_columns": 20,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "tipo_municipalidad",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Tipo de municipalidad RENAMU (1=Provincial, 2=Distrital)"
+          },
+          {
+            "name": "vfi_renamu",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de municipalidad informante en RENAMU"
+          },
+          {
+            "name": "tiene_serenazgo",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de servicio de serenazgo activo al 31 de marzo (1=Sí, 0=No)"
+          },
+          {
+            "name": "serenos_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de efectivos de serenazgo municipales (RENAMU)"
+          },
+          {
+            "name": "serenos_hombres",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo hombres"
+          },
+          {
+            "name": "serenos_mujeres",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo mujeres"
+          },
+          {
+            "name": "autos_camionetas_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de autos/camionetas de serenazgo"
+          },
+          {
+            "name": "autos_camionetas_operativos",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Autos y camionetas de serenazgo operativos"
+          },
+          {
+            "name": "motos_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de motocicletas de serenazgo"
+          },
+          {
+            "name": "motos_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Motocicletas de serenazgo operativas"
+          },
+          {
+            "name": "camaras_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de cámaras de videovigilancia municipales"
+          },
+          {
+            "name": "camaras_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia operativas"
+          },
+          {
+            "name": "camaras_inoperativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia inoperativas"
+          },
+          {
+            "name": "centrales_video_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Centrales de control de videovigilancia operativas"
+          },
+          {
+            "name": "patrullaje_integrado_pnp",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador homologado de patrullaje integrado Serenazgo–PNP (1=Sí, 0=No)"
+          },
+          {
+            "name": "sectores_patrullaje_pnp",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Número de sectores con patrullaje integrado con la PNP"
+          },
+          {
+            "name": "tiene_codisec",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de Comité Distrital/Provincial de Seguridad Ciudadana conformado"
+          },
+          {
+            "name": "tiene_plan_seguridad",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de Plan de Seguridad Ciudadana formulado"
+          }
+        ]
+      },
+      {
+        "table": "mart_monitor_extorsion",
+        "rows": 9460,
+        "num_columns": 52,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "es_anio_parcial",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "Bandera booleana TRUE cuando el año está incompleto (2026)"
+          },
+          {
+            "name": "departamento_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de departamento de 2 dígitos (primeros 2 caracteres de ubigeo)"
+          },
+          {
+            "name": "provincia_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de provincia de 2 dígitos (posiciones 3–4 de ubigeo)"
+          },
+          {
+            "name": "es_capital_provincial",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "Bandera booleana TRUE cuando el distrito es sede de municipalidad provincial (distrito_ubigeo = '01' o tipo_municipalidad = 1)"
+          },
+          {
+            "name": "departamento_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del departamento según INEI"
+          },
+          {
+            "name": "provincia_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial de la provincia según INEI"
+          },
+          {
+            "name": "distrito_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del distrito limpio (sin marcadores de notas al pie)"
+          },
+          {
+            "name": "poblacion",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Población total proyectada al 30 de junio por el INEI (NULL antes de creación legal)"
+          },
+          {
+            "name": "nota_creacion_inei",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nota oficial del INEI cuando el distrito fue creado posteriormente"
+          },
+          {
+            "name": "denuncias_extorsion",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Número de denuncias policiales por modalidad Extorsión (SIDPOL Temp5.2)"
+          },
+          {
+            "name": "meses_con_denuncia_extorsion",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Cantidad de meses con al menos una denuncia de extorsión en el año"
+          },
+          {
+            "name": "denuncias_totales_temp5_2",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de denuncias del distrito en SIDPOL Temp5.2 (todas las modalidades)"
+          },
+          {
+            "name": "mes_corte_sidpol",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Último mes reportado en SIDPOL para ese año (12 en 2022–2025; 3 en 2026)"
+          },
+          {
+            "name": "dist_emergencia_sidpol",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador distrital de estado de emergencia registrado en SIDPOL (0/1)"
+          },
+          {
+            "name": "tiene_registro_sidpol",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "TRUE si el distrito registró al menos una fila en SIDPOL Temp5.2 ese año"
+          },
+          {
+            "name": "tiene_registro_mef_gl",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "TRUE si el distrito tiene ejecución presupuestal como Gobierno Local en MEF"
+          },
+          {
+            "name": "tiene_pp0030_mef",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "TRUE si el distrito registró partidas en el Programa Presupuestal 0030"
+          },
+          {
+            "name": "mes_corte_mef",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Último mes de ejecución reportado en MEF (12 en 2022–2025; 10 en 2026)"
+          },
+          {
+            "name": "pia_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional de Apertura total del Gobierno Local (S/)"
+          },
+          {
+            "name": "pim_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional Modificado total del Gobierno Local (S/)"
+          },
+          {
+            "name": "devengado_total_gl",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado total del Gobierno Local (S/)"
+          },
+          {
+            "name": "pia_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional de Apertura en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "pim_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto Institucional Modificado en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "certificado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto certificado en PP 0030 (S/)"
+          },
+          {
+            "name": "devengado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "girado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto girado en PP 0030 (S/)"
+          },
+          {
+            "name": "pct_ejecucion_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Avance de ejecución presupuestal PP 0030 = 100 * devengado_pp0030 / pim_pp0030"
+          },
+          {
+            "name": "pct_pim_pp0030_sobre_total",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Peso del PP 0030 sobre el presupuesto total del distrito (%)"
+          },
+          {
+            "name": "tiene_registro_renamu",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "TRUE si existe encuesta RENAMU (disponible 2022–2025; FALSE en 2026)"
+          },
+          {
+            "name": "tipo_municipalidad",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Tipo de municipalidad RENAMU (1=Provincial, 2=Distrital)"
+          },
+          {
+            "name": "vfi_renamu",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de municipalidad informante en RENAMU"
+          },
+          {
+            "name": "tiene_serenazgo",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de servicio de serenazgo activo al 31 de marzo (1=Sí, 0=No)"
+          },
+          {
+            "name": "serenos_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de efectivos de serenazgo municipales (RENAMU)"
+          },
+          {
+            "name": "autos_camionetas_operativos",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Autos y camionetas de serenazgo operativos"
+          },
+          {
+            "name": "motos_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Motocicletas de serenazgo operativas"
+          },
+          {
+            "name": "camaras_total",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de cámaras de videovigilancia municipales"
+          },
+          {
+            "name": "camaras_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia operativas"
+          },
+          {
+            "name": "camaras_inoperativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia inoperativas"
+          },
+          {
+            "name": "centrales_video_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Centrales de control de videovigilancia operativas"
+          },
+          {
+            "name": "patrullaje_integrado_pnp",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador homologado de patrullaje integrado Serenazgo–PNP (1=Sí, 0=No)"
+          },
+          {
+            "name": "tiene_codisec",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de Comité Distrital/Provincial de Seguridad Ciudadana conformado"
+          },
+          {
+            "name": "tiene_plan_seguridad",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Indicador de Plan de Seguridad Ciudadana formulado"
+          },
+          {
+            "name": "sunat_ruc_activos_habidos_ubigeo",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Contribuyentes SUNAT ACTIVO+HABIDO con UBIGEO válido (corte 23/11/2026)"
+          },
+          {
+            "name": "sunat_empresas_juridicas_20",
+            "type": "HUGEINT",
+            "nullable": "YES",
+            "description": "Empresas jurídicas SUNAT (RUC 20*) activas y habidas (corte 23/11/2026)"
+          },
+          {
+            "name": "tasa_extorsion_x100k",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Denuncias de extorsión por cada 100,000 habitantes"
+          },
+          {
+            "name": "pim_pp0030_per_capita",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Presupuesto modificado PP 0030 por habitante (S/ / hab)"
+          },
+          {
+            "name": "devengado_pp0030_per_capita",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado PP 0030 por habitante (S/ / hab)"
+          },
+          {
+            "name": "serenos_x10k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "camaras_op_x10k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "empresas_juridicas_x1k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Empresas jurídicas (RUC 20*) por cada 1,000 habitantes"
+          }
+        ]
+      },
+      {
+        "table": "estacionalidad_mensual_dpto",
+        "rows": 1450,
+        "num_columns": 7,
+        "columns": [
+          {
+            "name": "departamento_ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código de departamento de 2 dígitos (primeros 2 caracteres de ubigeo)"
+          },
+          {
+            "name": "departamento_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del departamento según INEI"
+          },
+          {
+            "name": "anio",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Año calendario de referencia (2022–2026; 2026 es año parcial)"
+          },
+          {
+            "name": "mes",
+            "type": "INTEGER",
+            "nullable": "YES",
+            "description": "Mes calendario (1–12)"
+          },
+          {
+            "name": "denuncias_extorsion",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Número de denuncias policiales por modalidad Extorsión (SIDPOL Temp5.2)"
+          },
+          {
+            "name": "devengado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Gasto devengado en PP 0030 Seguridad Ciudadana (S/)"
+          },
+          {
+            "name": "certificado_pp0030",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Monto certificado en PP 0030 (S/)"
+          }
+        ]
+      },
+      {
+        "table": "distritos_priorizados_riesgo",
+        "rows": 1892,
+        "num_columns": 26,
+        "columns": [
+          {
+            "name": "ubigeo",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Código geográfico distrital INEI de 6 dígitos con ceros a la izquierda (CHAR(6))"
+          },
+          {
+            "name": "departamento_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del departamento según INEI"
+          },
+          {
+            "name": "provincia_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial de la provincia según INEI"
+          },
+          {
+            "name": "distrito_nombre",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Nombre oficial del distrito limpio (sin marcadores de notas al pie)"
+          },
+          {
+            "name": "poblacion_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "denuncias_extorsion_2022",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "denuncias_extorsion_2025",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "delta_denuncias_2022_2025",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "tasa_extorsion_x100k_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "sunat_empresas_juridicas_20",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Empresas jurídicas SUNAT (RUC 20*) activas y habidas (corte 23/11/2026)"
+          },
+          {
+            "name": "empresas_juridicas_x1k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Empresas jurídicas (RUC 20*) por cada 1,000 habitantes"
+          },
+          {
+            "name": "pim_pp0030_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "devengado_pp0030_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "pct_ejecucion_pp0030_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "devengado_pp0030_per_capita_2025",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "tiene_registro_renamu",
+            "type": "BOOLEAN",
+            "nullable": "YES",
+            "description": "TRUE si existe encuesta RENAMU (disponible 2022–2025; FALSE en 2026)"
+          },
+          {
+            "name": "serenos_total",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Total de efectivos de serenazgo municipales (RENAMU)"
+          },
+          {
+            "name": "serenos_x10k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "camaras_operativas",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia operativas"
+          },
+          {
+            "name": "camaras_op_x10k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "indice_exposicion_riesgo",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "indice_capacidad_respuesta",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "indice_brecha_prioridad",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "categoria_prioridad",
+            "type": "VARCHAR",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "denuncias_extorsion_2026_m3",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          },
+          {
+            "name": "pct_ejecucion_pp0030_2026_m10",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Variable analítica del modelo"
+          }
+        ]
+      }
+    ],
+    "analitico_csv": {
+      "path": "monitor_extorsion_analitico_v1.csv",
+      "rows": 9460,
+      "size_kb": 2329.32,
+      "encoding": "UTF-8-SIG",
+      "has_utf8_bom": true
+    }
+  },
+  "backup": {
+    "backup_zip": "monitor_extorsion_respaldo_v1.zip",
+    "backup_size_mb": 3.44,
+    "packed_files": 18,
+    "counts_match": true,
+    "sums_match": true,
+    "orphan_fk_count": 0,
+    "recovery_status": "VERIFICADA"
+  },
+  "storage": {
+    "raw_total_bytes": 59545237505,
+    "raw_total_gb_bin": 55.46,
+    "raw_total_gb_dec": 59.55,
+    "duckdb_size_kb": 3852.0,
+    "duckdb_size_mb_bin": 3.76,
+    "duckdb_size_mb_dec": 3.94,
+    "parquet_count": 9,
+    "parquet_total_mb_bin": 1.46,
+    "mart_parquet_kb": 630.96
+  }
+}
