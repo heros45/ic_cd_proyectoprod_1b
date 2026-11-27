@@ -153,6 +153,7 @@ def main() -> None:
     y26 = next(r for r in eda_audit["yearly_evolution"] if r["anio"] == 2026)
     growth_pct = round(100.0 * (y25["denuncias"] - y22["denuncias"]) / y22["denuncias"], 2) if y22["denuncias"] else 0.0
     urban_gap = eda_audit["urban_gap_2025"]
+    op_cap = eda_audit["operational_capacity_2025"]
     sun_corr = eda_audit["sunat_correlation_2025"]
     sun_audit = etl_audit["sunat"]
     cat_crit = next(c for c in mod_audit["category_summary"] if c["categoria_prioridad"] == "Critico - Alta Brecha")
@@ -189,6 +190,7 @@ def main() -> None:
         "macroregion_2025": eda_audit["macroregion_2025"],
         "pp0030_share_2025": eda_audit["pp0030_share_2025"],
         "urban_gap_2025": urban_gap,
+        "operational_capacity_2025": eda_audit["operational_capacity_2025"],
         "department_2025": eda_audit["department_2025"],
         "findings_matrix": eda_audit["findings_matrix"],
         "category_summary": mod_audit["category_summary"],
@@ -222,22 +224,25 @@ def main() -> None:
             },
             {
                 "id": "C3",
-                "title": "Doble brecha: subejecución vs. déficit estructural",
+                "title": "Doble brecha: subejecución y déficit operativo municipal",
                 "detail": (
                     f"El modelo identifica {cat_crit['n_distritos']:,} distritos en 'Critico - Alta Brecha' "
                     f"({cat_crit['denuncias_2025']:,} denuncias en 2025, {cat_crit['poblacion_2025']/1e6:.2f}M hab.) "
                     f"y {cat_alto['n_distritos']:,} en 'Riesgo Alto con Capacidad Activa' ({cat_alto['denuncias_2025']:,} denuncias). "
-                    f"En varios distritos críticos el problema combina déficit de inversión y baja ejecución del PIM{low_exec_txt}."
+                    f"Con infraestructura exclusivamente municipal (RENAMU 2025: {op_cap['national_totals']['serenos_total']:,} serenos, "
+                    f"{op_cap['national_totals']['patrullas_operativas']:,} patrullas operativas y {op_cap['national_totals']['camaras_operativas']:,} cámaras activas), "
+                    f"{op_cap['urban_zero_deficits']['camaras_zero']} de {op_cap['urban_n']} ciudades (>=20k hab.) carecen de cámaras activas "
+                    f"y varias zonas críticas arrastran baja ejecución del PIM{low_exec_txt}."
                 ),
             },
             {
                 "id": "C4",
                 "title": "Cifra negra y límites de cobertura en fuentes públicas",
                 "detail": (
-                    f"SIDPOL captura únicamente denuncias formales (existe subregistro por temor a represalias) y el Padrón Reducido "
-                    f"público de SUNAT enmascara el UBIGEO del 99.96% de personas naturales (RUC 10*), por lo que la exposición "
-                    f"comercial se mide con empresas jurídicas activas y habidas (RUC 20*: {sun_audit['clean_ruc_pj20']:,} registros en "
-                    f"{sun_audit['clean_districts']:,} distritos; Spearman rho = {sun_corr['spearman_rho']:.2f})."
+                    f"SIDPOL captura únicamente denuncias formales (existe subregistro por temor a represalias); SUNAT enmascara "
+                    f"el UBIGEO del 99.96% de personas naturales (RUC 10*, usándose RUC 20*: {sun_audit['clean_ruc_pj20']:,} empresas en "
+                    f"{sun_audit['clean_districts']:,} distritos); y el Censo Nacional de Comisarías PNP público solo existe hasta 2017 "
+                    f"(hoy es registro interno del Mininter), acotando el análisis operativo a capacidades municipales RENAMU."
                 ),
             },
         ],
@@ -254,8 +259,8 @@ def main() -> None:
                 "action": "Destrabar procesos de contratación y ejecución del PIM ya asignado antes de solicitar ampliaciones, focalizando patrullaje integrado con la PNP en zonas comerciales.",
             },
             {
-                "target": "CODISEC y Observatorio de Seguridad Ciudadana",
-                "action": "Usar ENAPRES solo como contexto departamental/urbano de cifra negra (sin imputar al nivel distrital por diseño muestral), cruzar el Censo de Comisarías PNP y monitorear trimestralmente el avance parcial 2026.",
+                "target": "CODISEC, Observatorio y Acceso a Datos PNP",
+                "action": "Usar ENAPRES solo como contexto departamental/urbano de cifra negra (no distrital), focalizar cierre de brechas municipales (serenos, patrullas operativas y cámaras activas x100k hab.) y gestionar acceso interinstitucional al registro interno de comisarías PNP del Mininter (dado que el censo público solo llegó hasta 2017).",
             },
         ],
     }

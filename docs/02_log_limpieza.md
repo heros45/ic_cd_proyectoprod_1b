@@ -1,7 +1,7 @@
 # Registro Paso a Paso y Justificación de Limpieza de Datos (Fase 2)
 
 - **Proyecto:** Monitor Cívico de Riesgo Extorsivo
-- **Fecha de ejecución ETL:** 2026-11-26T21:20:50
+- **Fecha de ejecución ETL:** 2026-11-27T11:54:40
 - **Motor y arquitectura:** DuckDB 2.0.1 (procesamiento out-of-core con límite de 4 GB RAM) + Python / pandas / openpyxl
 - **Base de datos limpia:** `data/clean/monitor_extorsion.duckdb` y archivos `.parquet` (compresión ZSTD)
 
@@ -93,17 +93,17 @@
 
 ## 7. Paso 6 — Integración en Tabla Analítica (`mart_monitor_extorsion`) y Exportación
 
-Se construyó un panel balanceado mediante producto cartesiano `dim_ubigeo (1,892) × años (2022–2026)` = **9,460 registros**, integrando mediante `LEFT JOIN` todas las fuentes limpias y derivando tasas comparables entre distritos de distinto tamaño poblacional (`tasa_extorsion_x100k`, `pim_pp0030_per_capita`, `devengado_pp0030_per_capita`, `serenos_x10k_hab`, `camaras_op_x10k_hab`, `empresas_juridicas_x1k_hab`). Adicionalmente se construyó `estacionalidad_mensual_dpto` (25 departamentos × meses `1..12` para `2022–2026*`) uniendo denuncias mensuales de SIDPOL y ejecución mensual de MEF (`MES_EJE 1..12`, preservando `NULL` fuera del mes de corte 2026).
+Se construyó un panel balanceado mediante producto cartesiano `dim_ubigeo (1,892) × años (2022–2026)` = **9,460 registros**, integrando mediante `LEFT JOIN` todas las fuentes limpias y derivando tasas comparables entre distritos de distinto tamaño poblacional (`tasa_extorsion_x100k`, `pim_pp0030_per_capita`, `devengado_pp0030_per_capita`, `serenos_x10k_hab`, `camaras_op_x10k_hab`, `serenos_x100k_hab`, `patrullas_op_x100k_hab`, `camaras_op_x100k_hab`, `empresas_juridicas_x1k_hab`). Adicionalmente se construyó `estacionalidad_mensual_dpto` (25 departamentos × meses `1..12` para `2022–2026*`) uniendo denuncias mensuales de SIDPOL y ejecución mensual de MEF (`MES_EJE 1..12`, preservando `NULL` fuera del mes de corte 2026).
 
 | Tabla limpia (DuckDB & Parquet) | Filas | Archivo Parquet | Tamaño (KB) |
 | --- | --- | --- | --- |
 | dim_ubigeo | 1,892 | dim_ubigeo.parquet | 28.56 |
 | poblacion_distrital | 9,460 | poblacion_distrital.parquet | 31.97 |
-| mef_gasto_distrital | 9,456 | mef_gasto_distrital.parquet | 470.19 |
+| mef_gasto_distrital | 9,456 | mef_gasto_distrital.parquet | 471.24 |
 | sidpol_extorsion_distrital | 8,090 | sidpol_extorsion_distrital.parquet | 40.95 |
 | sunat_contribuyentes_distrital | 1,891 | sunat_contribuyentes_distrital.parquet | 10.56 |
-| renamu_seguridad_distrital | 7,547 | renamu_seguridad_distrital.parquet | 56.44 |
-| mart_monitor_extorsion | 9,460 | mart_monitor_extorsion.parquet | 630.96 |
+| renamu_seguridad_distrital | 7,547 | renamu_seguridad_distrital.parquet | 56.65 |
+| mart_monitor_extorsion | 9,460 | mart_monitor_extorsion.parquet | 695.33 |
 | estacionalidad_mensual_dpto | 1,450 | estacionalidad_mensual_dpto.parquet | 19.19 |
 
 ## 8. Balance de Reducción de Volumen (Datos Crudos vs. Base Limpia)
@@ -111,10 +111,10 @@ Se construyó un panel balanceado mediante producto cartesiano `dim_ubigeo (1,89
 | Etapa / Artefacto | Tamaño exacto | Observación |
 | --- | --- | --- |
 | Fuentes crudas (`fuente_datos/`) | 55.46 GiB (59.55 GB) | Texto plano CSV/TXT sin compresión + Excel + diccionarios PDF (~53.3M filas MEF + 18.5M RUC SUNAT) |
-| Base analítica `monitor_extorsion.duckdb` | 3.51 MiB (3.68 MB / 3,596.00 KB) | Base columnar DuckDB con tablas limpias indexadas y listas para SQL |
-| Tabla final `mart_monitor_extorsion.parquet` | 630.96 KB (total 8 Parquet: 1.46 MiB) | 9,460 filas (1,892 distritos × 5 años) en formato binario columnar ZSTD |
+| Base analítica `monitor_extorsion.duckdb` | 3.76 MiB (3.94 MB / 3,852.00 KB) | Base columnar DuckDB con tablas limpias indexadas y listas para SQL |
+| Tabla final `mart_monitor_extorsion.parquet` | 695.33 KB (total 8 Parquet: 1.52 MiB) | 9,460 filas (1,892 distritos × 5 años) en formato binario columnar ZSTD |
 
-**¿Por qué se pasa de 59.55 GB crudos a 3.51 MiB (`3.68 MB`) sin perder información del dominio?**
+**¿Por qué se pasa de 59.55 GB crudos a 3.76 MiB (`3.94 MB`) sin perder información del dominio?**
 
 1. **Agregación de granularidad (de transacciones a panel distrito–año):** Los 5 CSV del MEF (`53.3 millones` de filas) detallan mes, ejecutora, meta, finalidad, fuente y específica de gasto; al consolidarse por `(ubigeo, anio)` para Gobiernos Locales se condensan en `9,456` filas manteniendo un cuadre monetario exacto de **S/ 0.00 de diferencia**. Igualmente, SUNAT pasa de `18.5 millones` de contribuyentes individuales a `1,891` conteos distritales.
 2. **Descarte de duplicados redundantes y registros fuera del alcance:** `comparativo_gastos_2022_2026.csv` (`8.75 GB`) no se carga en la base final (solo sirvió para auditoría); se filtran `24.58 millones` de filas MEF de Gobierno Nacional (`E`) y Regional (`R`), contribuyentes SUNAT inactivos/sin UBIGEO, y registros SIDPOL de `2018–2021` o delitos distintos a extorsión.

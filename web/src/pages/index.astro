@@ -26,6 +26,7 @@ const totalCleanCsvMb = (resumen.clean_datasets.reduce((s, d) => s + d.size_kb, 
 const totalDistritos = resumen.coverage_2025.total_distritos || 1892;
 const pctDistAfectados25 = ((y25.distritos_con_extorsion / totalDistritos) * 100).toFixed(1);
 const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
+const opCap = resumen.operational_capacity_2025;
 ---
 
 <BaseLayout title="Monitor Cívico de Riesgo Extorsivo · Perú 2022–2026">
@@ -383,11 +384,12 @@ const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
                   Color = cuello de botella · Haz clic en una barra o punto para inspeccionar su ficha completa.
                 </p>
               </div>
-              <div class="seg-group" role="group" aria-label="Vista del explorador">
+              <div class="seg-group seg-group-wrap" role="group" aria-label="Vista del explorador">
                 <button class="seg-btn active" data-explorer-view="ranking">Ranking Gerencial</button>
                 <button class="seg-btn" data-explorer-view="delta">Mejora vs. Empeora</button>
                 <button class="seg-btn" data-explorer-view="quadrant">Cuadrante Brecha</button>
                 <button class="seg-btn" data-explorer-view="sunat">SUNAT vs. Extorsión</button>
+                <button class="seg-btn" data-explorer-view="capacidad">Capacidad vs. PP 0030</button>
               </div>
             </div>
             <div class="timeline-player" aria-label="Reproductor de evolución anual 2022–2026*">
@@ -438,9 +440,9 @@ const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
             <div id="detail-prescription" class="prescription-box"></div>
 
             <div>
-              <span class="section-kicker" style="margin-bottom:2px;">Evolución anual del distrito (2022–2026*)</span>
+              <span class="section-kicker" style="margin-bottom:2px;">Evolución anual del distrito: Extorsión, PP 0030 y RENAMU (2022–2026*)</span>
               <p class="card-sub" style="margin-bottom:8px;font-size:11.5px;">
-                Clic en un año para cambiar el corte de toda la sección · 2026* parcial (ene–mar).
+                Denuncias exclusivas de extorsión (SIDPOL) · clic en un año para cambiar el corte · pasa el cursor por cada dato · 2026* parcial (ene–mar).
               </p>
               <div id="district-annual-summary" class="annual-summary-wrap"></div>
             </div>
@@ -468,7 +470,7 @@ const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
                 <th class="sortable-th" data-sort-col="distrito">Distrito /<br/>UBIGEO <span class="sort-ind">↕</span></th>
                 <th class="sortable-th" data-sort-col="dpto">Dpto. <span class="sort-ind">↕</span></th>
                 <th class="sortable-th" data-sort-col="diag">Diagnóstico<br/>gerencial <span class="sort-ind">↕</span></th>
-                <th id="th-den" class="sortable-th is-sorted" data-sort-col="den" data-sort-dir="desc" style="text-align:right">Denuncias<br/>(2025) <span class="sort-ind">↓</span></th>
+                <th id="th-den" class="sortable-th is-sorted" data-sort-col="den" data-sort-dir="desc" style="text-align:right">Den. extorsión<br/>(2025) <span class="sort-ind">↓</span></th>
                 <th class="sortable-th" data-sort-col="tasa" style="text-align:right">Tasa<br/>x100k <span class="sort-ind">↕</span></th>
                 <th class="sortable-th" data-sort-col="emp" style="text-align:right">Empresas<br/>RUC20/1k <span class="sort-ind">↕</span></th>
                 <th id="th-pim-gl" class="sortable-th" data-sort-col="pim_gl" style="text-align:right">PIM Total<br/>Distrito <span class="sort-ind">↕</span></th>
@@ -586,10 +588,10 @@ const distSinDen25 = totalDistritos - y25.distritos_con_extorsion;
           </article>
 
           <article class="card">
-            <span class="section-kicker">Qué falta probar o mejorar</span>
-            <h3 class="card-title">Hoja de ruta (Semanas 14–16)</h3>
+            <span class="section-kicker">Capacidad operativa acotada a municipios</span>
+            <h3 class="card-title">RENAMU municipal y límite PNP</h3>
             <p style="margin:8px 0 0;color:var(--text-secondary);font-size:13.5px;">
-              1) Incorporar <strong>ENAPRES</strong> solo como contexto departamental de cifra negra (no tiene representatividad en los 1,892 distritos); 2) cruzar el <strong>Censo de Comisarías PNP</strong> para completar capacidad policial (el mapa interactivo ya incluye polígonos distritales por departamento en los 25 dptos.).
+              Con datos municipales RENAMU 2025 (<strong>{opCap.national_totals.serenos_total.toLocaleString("es-PE")}</strong> serenos, <strong>{opCap.national_totals.patrullas_operativas.toLocaleString("es-PE")}</strong> patrullas y <strong>{opCap.national_totals.camaras_operativas.toLocaleString("es-PE")}</strong> cámaras activas), <strong>{opCap.urban_zero_deficits.camaras_zero}</strong> de {opCap.urban_n} ciudades carecen de cámaras activas. El Censo Nacional de Comisarías PNP público solo llegó hasta 2017 (hoy es registro interno del Mininter), y <strong>ENAPRES</strong> queda solo como contexto departamental.
             </p>
           </article>
         </div>

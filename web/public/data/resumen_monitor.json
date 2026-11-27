@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-26T21:21:30",
+  "generated_at": "2026-11-27T12:49:23",
   "validation_status": "PASS",
   "max_abs_diff_soles": 0.0,
   "storage": {
     "raw_total_bytes": 59545237505,
     "raw_total_gb_bin": 55.46,
     "raw_total_gb_dec": 59.55,
-    "duckdb_size_kb": 3852.0,
-    "duckdb_size_mb_bin": 3.76,
-    "duckdb_size_mb_dec": 3.94,
+    "duckdb_size_kb": 4364.0,
+    "duckdb_size_mb_bin": 4.26,
+    "duckdb_size_mb_dec": 4.47,
     "parquet_count": 9,
-    "parquet_total_mb_bin": 1.46,
-    "mart_parquet_kb": 630.96
+    "parquet_total_mb_bin": 1.56,
+    "mart_parquet_kb": 695.33
   },
   "sunat_audit": {
     "clean_districts": 1891,
@@ -29,6 +29,7 @@
       "devengado_pp0030": 1263379589.74,
       "pct_ejecucion_global": 82.8,
       "serenos_total": 34548,
+      "patrullas_operativas": 6306,
       "camaras_operativas": 12182
     },
     {
@@ -40,6 +41,7 @@
       "devengado_pp0030": 1467282203.21,
       "pct_ejecucion_global": 84.25,
       "serenos_total": 37006,
+      "patrullas_operativas": 6173,
       "camaras_operativas": 14722
     },
     {
@@ -51,6 +53,7 @@
       "devengado_pp0030": 1820948382.04,
       "pct_ejecucion_global": 88.75,
       "serenos_total": 39591,
+      "patrullas_operativas": 6852,
       "camaras_operativas": 16491
     },
     {
@@ -62,6 +65,7 @@
       "devengado_pp0030": 2013206522.09,
       "pct_ejecucion_global": 91.86,
       "serenos_total": 42333,
+      "patrullas_operativas": 7940,
       "camaras_operativas": 19737
     },
     {
@@ -73,6 +77,7 @@
       "devengado_pp0030": 1716812791.77,
       "pct_ejecucion_global": 71.86,
       "serenos_total": null,
+      "patrullas_operativas": null,
       "camaras_operativas": null
     }
   ],
@@ -9328,33 +9333,48 @@
       "n_outliers_upper": 168
     },
     {
-      "variable": "serenos_x10k_hab",
-      "label": "Serenos x10k hab (RENAMU)",
+      "variable": "serenos_x100k_hab",
+      "label": "Serenos x100k hab (RENAMU)",
       "count": 1891,
-      "mean": 12.0,
-      "median": 7.1,
+      "mean": 119.96,
+      "median": 71.0,
       "min": 0.0,
-      "max": 418.57,
-      "std": 21.28,
+      "max": 4185.69,
+      "std": 212.8,
       "q1": 0.0,
-      "q3": 15.06,
-      "iqr": 15.06,
-      "iqr_upper_fence": 37.66,
+      "q3": 150.64,
+      "iqr": 150.64,
+      "iqr_upper_fence": 376.6,
       "n_outliers_upper": 120
     },
     {
-      "variable": "camaras_op_x10k_hab",
-      "label": "Cámaras operativas x10k hab (RENAMU)",
+      "variable": "patrullas_op_x100k_hab",
+      "label": "Patrullas op. x100k hab (RENAMU)",
       "count": 1891,
-      "mean": 6.53,
+      "mean": 55.1,
+      "median": 17.19,
+      "min": 0.0,
+      "max": 1526.72,
+      "std": 119.33,
+      "q1": 0.0,
+      "q3": 54.32,
+      "iqr": 54.32,
+      "iqr_upper_fence": 135.8,
+      "n_outliers_upper": 195
+    },
+    {
+      "variable": "camaras_op_x100k_hab",
+      "label": "Cámaras activas x100k hab (RENAMU)",
+      "count": 1891,
+      "mean": 65.29,
       "median": 0.0,
       "min": 0.0,
-      "max": 489.36,
-      "std": 23.14,
+      "max": 4893.62,
+      "std": 231.45,
       "q1": 0.0,
-      "q3": 4.46,
-      "iqr": 4.46,
-      "iqr_upper_fence": 11.16,
+      "q3": 44.64,
+      "iqr": 44.64,
+      "iqr_upper_fence": 111.6,
       "n_outliers_upper": 279
     },
     {
@@ -9526,6 +9546,38 @@
     "high_risk_low_spend": 55,
     "median_tasa_x100k": 44.03,
     "median_devengado_per_capita": 38.19
+  },
+  "operational_capacity_2025": {
+    "national_totals": {
+      "serenos_total": 42333,
+      "autos_camionetas_operativos": 3301,
+      "motos_operativas": 4639,
+      "patrullas_operativas": 7940,
+      "camaras_operativas": 19737,
+      "centrales_video_operativas": 602
+    },
+    "urban_n": 295,
+    "urban_zero_deficits": {
+      "serenos_zero": 7,
+      "patrullas_zero": 8,
+      "camaras_zero": 73,
+      "centrales_video_zero": 86
+    },
+    "urban_high_rate_medians": {
+      "serenos_x100k_hab": 102.14,
+      "patrullas_op_x100k_hab": 17.16,
+      "camaras_op_x100k_hab": 41.72
+    },
+    "urban_low_rate_medians": {
+      "serenos_x100k_hab": 80.34,
+      "patrullas_op_x100k_hab": 14.07,
+      "camaras_op_x100k_hab": 27.68
+    },
+    "urban_spearman_vs_tasa": {
+      "serenos_x100k_hab": 0.2427,
+      "patrullas_op_x100k_hab": 0.1679,
+      "camaras_op_x100k_hab": 0.1142
+    }
   },
   "department_2025": [
     {
@@ -9824,20 +9876,20 @@
   ],
   "category_summary": [
     {
-      "categoria_prioridad": "Riesgo Alto con Capacidad Activa",
-      "n_distritos": 75,
-      "pct_distritos": 3.96,
-      "denuncias_2025": 14799,
-      "poblacion_2025": 9878361,
-      "brecha_promedio": 46.12
+      "categoria_prioridad": "Critico - Alta Brecha",
+      "n_distritos": 56,
+      "pct_distritos": 2.96,
+      "denuncias_2025": 11782,
+      "poblacion_2025": 7842448,
+      "brecha_promedio": 60.16
     },
     {
-      "categoria_prioridad": "Critico - Alta Brecha",
-      "n_distritos": 42,
-      "pct_distritos": 2.22,
-      "denuncias_2025": 6923,
-      "poblacion_2025": 5353966,
-      "brecha_promedio": 59.08
+      "categoria_prioridad": "Riesgo Alto con Capacidad Activa",
+      "n_distritos": 61,
+      "pct_distritos": 3.22,
+      "denuncias_2025": 9940,
+      "poblacion_2025": 7389879,
+      "brecha_promedio": 46.09
     },
     {
       "categoria_prioridad": "Seguimiento Focalizado",
@@ -9845,7 +9897,7 @@
       "pct_distritos": 10.68,
       "denuncias_2025": 4140,
       "poblacion_2025": 8635800,
-      "brecha_promedio": 30.82
+      "brecha_promedio": 32.03
     },
     {
       "categoria_prioridad": "Bajo Riesgo Relativo",
@@ -9853,7 +9905,7 @@
       "pct_distritos": 83.09,
       "denuncias_2025": 907,
       "poblacion_2025": 10478915,
-      "brecha_promedio": -13.55
+      "brecha_promedio": -13.26
     },
     {
       "categoria_prioridad": "Requiere Revision",
@@ -9865,34 +9917,6 @@
     }
   ],
   "top5_urbano_mayor_brecha": [
-    {
-      "ubigeo": "130205",
-      "departamento_nombre": "LA LIBERTAD",
-      "provincia_nombre": "ASCOPE",
-      "distrito_nombre": "PAIJAN",
-      "poblacion_2025": 30960.0,
-      "denuncias_extorsion_2022": 60,
-      "denuncias_extorsion_2025": 93,
-      "delta_denuncias_2022_2025": 33,
-      "tasa_extorsion_x100k_2025": 300.3876,
-      "sunat_empresas_juridicas_20": 339.0,
-      "empresas_juridicas_x1k_hab": 10.9496,
-      "pim_pp0030_2025": 687107.0,
-      "devengado_pp0030_2025": 621761.18,
-      "pct_ejecucion_pp0030_2025": 90.4897,
-      "devengado_pp0030_per_capita_2025": 20.0827,
-      "tiene_registro_renamu": true,
-      "serenos_total": 16.0,
-      "serenos_x10k_hab": 5.168,
-      "camaras_operativas": 0.0,
-      "camaras_op_x10k_hab": 0.0,
-      "indice_exposicion_riesgo": 90.98,
-      "indice_capacidad_respuesta": 29.84,
-      "indice_brecha_prioridad": 71.58,
-      "categoria_prioridad": "Critico - Alta Brecha",
-      "denuncias_extorsion_2026_m3": 20,
-      "pct_ejecucion_pp0030_2026_m10": 54.4474
-    },
     {
       "ubigeo": "130105",
       "departamento_nombre": "LA LIBERTAD",
@@ -9912,14 +9936,50 @@
       "tiene_registro_renamu": true,
       "serenos_total": 81.0,
       "serenos_x10k_hab": 3.249,
+      "serenos_x100k_hab": 32.4897,
+      "patrullas_operativas": 22.0,
+      "patrullas_op_x100k_hab": 8.8244,
       "camaras_operativas": 57.0,
       "camaras_op_x10k_hab": 2.2863,
+      "camaras_op_x100k_hab": 22.8631,
       "indice_exposicion_riesgo": 93.39,
-      "indice_capacidad_respuesta": 34.31,
-      "indice_brecha_prioridad": 71.09,
+      "indice_capacidad_respuesta": 31.61,
+      "indice_brecha_prioridad": 72.84,
       "categoria_prioridad": "Critico - Alta Brecha",
       "denuncias_extorsion_2026_m3": 99,
       "pct_ejecucion_pp0030_2026_m10": 73.0014
+    },
+    {
+      "ubigeo": "130205",
+      "departamento_nombre": "LA LIBERTAD",
+      "provincia_nombre": "ASCOPE",
+      "distrito_nombre": "PAIJAN",
+      "poblacion_2025": 30960.0,
+      "denuncias_extorsion_2022": 60,
+      "denuncias_extorsion_2025": 93,
+      "delta_denuncias_2022_2025": 33,
+      "tasa_extorsion_x100k_2025": 300.3876,
+      "sunat_empresas_juridicas_20": 339.0,
+      "empresas_juridicas_x1k_hab": 10.9496,
+      "pim_pp0030_2025": 687107.0,
+      "devengado_pp0030_2025": 621761.18,
+      "pct_ejecucion_pp0030_2025": 90.4897,
+      "devengado_pp0030_per_capita_2025": 20.0827,
+      "tiene_registro_renamu": true,
+      "serenos_total": 16.0,
+      "serenos_x10k_hab": 5.168,
+      "serenos_x100k_hab": 51.6796,
+      "patrullas_operativas": 5.0,
+      "patrullas_op_x100k_hab": 16.1499,
+      "camaras_operativas": 0.0,
+      "camaras_op_x10k_hab": 0.0,
+      "camaras_op_x100k_hab": 0.0,
+      "indice_exposicion_riesgo": 90.98,
+      "indice_capacidad_respuesta": 28.79,
+      "indice_brecha_prioridad": 72.27,
+      "categoria_prioridad": "Critico - Alta Brecha",
+      "denuncias_extorsion_2026_m3": 20,
+      "pct_ejecucion_pp0030_2026_m10": 54.4474
     },
     {
       "ubigeo": "130103",
@@ -9940,11 +10000,15 @@
       "tiene_registro_renamu": true,
       "serenos_total": 6.0,
       "serenos_x10k_hab": 0.9187,
+      "serenos_x100k_hab": 9.187,
+      "patrullas_operativas": 2.0,
+      "patrullas_op_x100k_hab": 3.0623,
       "camaras_operativas": 12.0,
       "camaras_op_x10k_hab": 1.8374,
+      "camaras_op_x100k_hab": 18.3739,
       "indice_exposicion_riesgo": 91.89,
-      "indice_capacidad_respuesta": 33.91,
-      "indice_brecha_prioridad": 69.85,
+      "indice_capacidad_respuesta": 31.37,
+      "indice_brecha_prioridad": 71.5,
       "categoria_prioridad": "Critico - Alta Brecha",
       "denuncias_extorsion_2026_m3": 10,
       "pct_ejecucion_pp0030_2026_m10": 77.9149
@@ -9968,11 +10032,15 @@
       "tiene_registro_renamu": true,
       "serenos_total": 64.0,
       "serenos_x10k_hab": 5.2886,
+      "serenos_x100k_hab": 52.8856,
+      "patrullas_operativas": 10.0,
+      "patrullas_op_x100k_hab": 8.2634,
       "camaras_operativas": 10.0,
       "camaras_op_x10k_hab": 0.8263,
+      "camaras_op_x100k_hab": 8.2634,
       "indice_exposicion_riesgo": 95.7,
-      "indice_capacidad_respuesta": 41.85,
-      "indice_brecha_prioridad": 68.5,
+      "indice_capacidad_respuesta": 38.37,
+      "indice_brecha_prioridad": 70.76,
       "categoria_prioridad": "Critico - Alta Brecha",
       "denuncias_extorsion_2026_m3": 24,
       "pct_ejecucion_pp0030_2026_m10": 16.4986
@@ -9996,11 +10064,15 @@
       "tiene_registro_renamu": true,
       "serenos_total": 68.0,
       "serenos_x10k_hab": 5.0649,
+      "serenos_x100k_hab": 50.6488,
+      "patrullas_operativas": 10.0,
+      "patrullas_op_x100k_hab": 7.4483,
       "camaras_operativas": 65.0,
       "camaras_op_x10k_hab": 4.8414,
+      "camaras_op_x100k_hab": 48.4142,
       "indice_exposicion_riesgo": 95.15,
-      "indice_capacidad_respuesta": 41.83,
-      "indice_brecha_prioridad": 67.96,
+      "indice_capacidad_respuesta": 38.29,
+      "indice_brecha_prioridad": 70.26,
       "categoria_prioridad": "Critico - Alta Brecha",
       "denuncias_extorsion_2026_m3": 45,
       "pct_ejecucion_pp0030_2026_m10": 36.153
@@ -10012,8 +10084,8 @@
       "file": "distritos_priorizados_riesgo.csv",
       "rel_url": "data/distritos_priorizados_riesgo.csv",
       "rows": 1892,
-      "cols": 26,
-      "size_kb": 317.86,
+      "cols": 30,
+      "size_kb": 360.42,
       "origin": "Modelo Fase 6",
       "description": "Priorización distrital 2025, índices de brecha y alerta temprana 2026"
     },
@@ -10022,8 +10094,8 @@
       "file": "monitor_extorsion_analitico_v1.csv",
       "rel_url": "data/monitor_extorsion_analitico_v1.csv",
       "rows": 9460,
-      "cols": 52,
-      "size_kb": 2329.32,
+      "cols": 56,
+      "size_kb": 2487.53,
       "origin": "Mart Fase 2/4",
       "description": "Panel analítico integrado completo (1,892 distritos × 5 años)"
     },
@@ -10096,10 +10168,11 @@
       "empresas_juridicas_x1k_hab": 0.1
     },
     "capacity": {
-      "devengado_pp0030_per_capita": 0.45,
+      "devengado_pp0030_per_capita": 0.4,
       "pct_ejecucion_pp0030": 0.15,
-      "serenos_x10k_hab": 0.25,
-      "camaras_op_x10k_hab": 0.15
+      "serenos_x100k_hab": 0.2,
+      "patrullas_op_x100k_hab": 0.1,
+      "camaras_op_x100k_hab": 0.15
     },
     "thresholds": {
       "high_risk": 75.0,
@@ -10132,27 +10205,27 @@
     },
     {
       "id": "C3",
-      "title": "Doble brecha: subejecución vs. déficit estructural",
-      "detail": "El modelo identifica 42 distritos en 'Critico - Alta Brecha' (6,923 denuncias en 2025, 5.35M hab.) y 75 en 'Riesgo Alto con Capacidad Activa' (14,799 denuncias). En varios distritos críticos el problema combina déficit de inversión y baja ejecución del PIM (ej. LA ESPERANZA 83.41%, TUPAC AMARU INCA 57.80%, CHICLAYO 82.46%)."
+      "title": "Doble brecha: subejecución y déficit operativo municipal",
+      "detail": "El modelo identifica 56 distritos en 'Critico - Alta Brecha' (11,782 denuncias en 2025, 7.84M hab.) y 61 en 'Riesgo Alto con Capacidad Activa' (9,940 denuncias). Con infraestructura exclusivamente municipal (RENAMU 2025: 42,333 serenos, 7,940 patrullas operativas y 19,737 cámaras activas), 73 de 295 ciudades (>=20k hab.) carecen de cámaras activas y varias zonas críticas arrastran baja ejecución del PIM (ej. LA ESPERANZA 83.41%, CHICLAYO 82.46%, TRUJILLO 76.35%)."
     },
     {
       "id": "C4",
       "title": "Cifra negra y límites de cobertura en fuentes públicas",
-      "detail": "SIDPOL captura únicamente denuncias formales (existe subregistro por temor a represalias) y el Padrón Reducido público de SUNAT enmascara el UBIGEO del 99.96% de personas naturales (RUC 10*), por lo que la exposición comercial se mide con empresas jurídicas activas y habidas (RUC 20*: 877,991 registros en 1,891 distritos; Spearman rho = 0.70)."
+      "detail": "SIDPOL captura únicamente denuncias formales (existe subregistro por temor a represalias); SUNAT enmascara el UBIGEO del 99.96% de personas naturales (RUC 10*, usándose RUC 20*: 877,991 empresas en 1,891 distritos); y el Censo Nacional de Comisarías PNP público solo existe hasta 2017 (hoy es registro interno del Mininter), acotando el análisis operativo a capacidades municipales RENAMU."
     }
   ],
   "recommendations": [
     {
       "target": "MEF y Gobiernos Locales en Critico - Alta Brecha",
-      "action": "Priorizar reasignación presupuestal del PP 0030 y asistencia técnica en los distritos urbanos de mayor brecha riesgo–capacidad (PAIJAN, LA ESPERANZA, FLORENCIA DE MORA, TUMBES, EL PORVENIR, TUPAC AMARU INCA)."
+      "action": "Priorizar reasignación presupuestal del PP 0030 y asistencia técnica en los distritos urbanos de mayor brecha riesgo–capacidad (LA ESPERANZA, PAIJAN, FLORENCIA DE MORA, TUMBES, EL PORVENIR, CHICLAYO)."
     },
     {
       "target": "Municipalidades con alta exposición y ejecución < 85%",
       "action": "Destrabar procesos de contratación y ejecución del PIM ya asignado antes de solicitar ampliaciones, focalizando patrullaje integrado con la PNP en zonas comerciales."
     },
     {
-      "target": "CODISEC y Observatorio de Seguridad Ciudadana",
-      "action": "Usar ENAPRES solo como contexto departamental/urbano de cifra negra (sin imputar al nivel distrital por diseño muestral), cruzar el Censo de Comisarías PNP y monitorear trimestralmente el avance parcial 2026."
+      "target": "CODISEC, Observatorio y Acceso a Datos PNP",
+      "action": "Usar ENAPRES solo como contexto departamental/urbano de cifra negra (no distrital), focalizar cierre de brechas municipales (serenos, patrullas operativas y cámaras activas x100k hab.) y gestionar acceso interinstitucional al registro interno de comisarías PNP del Mininter (dado que el censo público solo llegó hasta 2017)."
     }
   ]
 }

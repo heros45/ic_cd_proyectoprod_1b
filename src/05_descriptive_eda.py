@@ -222,7 +222,7 @@ def write_eda_markdown(summary: dict[str, Any], out_path: Path) -> None:
     add(md_table(
         [
             "Año", "Estado corte", "Denuncias Extorsión", "Distritos afectados (>0)",
-            "PIM PP 0030 (S/)", "Devengado PP 0030 (S/)", "% Ejecución", "Serenos (RENAMU)", "Cámaras op.",
+            "PIM PP 0030 (S/)", "Devengado PP 0030 (S/)", "% Ejecución", "Serenos (RENAMU)", "Patrullas op.", "Cámaras op.",
         ],
         [
             [
@@ -234,6 +234,7 @@ def write_eda_markdown(summary: dict[str, Any], out_path: Path) -> None:
                 fmt_num(r["devengado_pp0030"]),
                 f"{r['pct_ejecucion_global']:.2f}%",
                 fmt_num(r["serenos_total"]) if r["serenos_total"] is not None else "N/D (2026)",
+                fmt_num(r["patrullas_operativas"]) if r["patrullas_operativas"] is not None else "N/D (2026)",
                 fmt_num(r["camaras_operativas"]) if r["camaras_operativas"] is not None else "N/D (2026)",
             ]
             for r in summary["yearly_evolution"]
@@ -331,6 +332,26 @@ def write_eda_markdown(summary: dict[str, Any], out_path: Path) -> None:
         f"(ponderado nacional **{pp['national_weighted_pct']:.2f}%**); en urbanos >=20k hab.: mediana **{pp['urban_median_pct']:.2f}%** "
         f"(ponderado **{pp['urban_weighted_pct']:.2f}%**)."
     )
+    op = summary["operational_capacity_2025"]
+    add("")
+    add("### 3.2 Capacidad Operativa Municipal por 100,000 hab. (RENAMU 2025 — sin datos PNP posteriores a 2017)")
+    add("")
+    add(
+        f"Al no existir datos públicos recientes del Censo Nacional de Comisarías PNP (publicado solo hasta 2017 y hoy interno del Mininter), "
+        f"la capacidad operativa se mide exclusivamente con infraestructura municipal RENAMU 2025: **{fmt_num(op['national_totals']['serenos_total'])} serenos**, "
+        f"**{fmt_num(op['national_totals']['patrullas_operativas'])} patrullas operativas** (`{fmt_num(op['national_totals']['autos_camionetas_operativos'])}` autos/camionetas + `{fmt_num(op['national_totals']['motos_operativas'])}` motos), "
+        f"**{fmt_num(op['national_totals']['camaras_operativas'])} cámaras activas** y **{fmt_num(op['national_totals']['centrales_video_operativas'])} centrales de videovigilancia operativas** "
+        f"(con `{fmt_num(op['urban_zero_deficits']['centrales_video_zero'])}` de `{op['urban_n']}` ciudades con `0` centrales operativas)."
+    )
+    add("")
+    add(md_table(
+        ["Indicador municipal x100k hab. (Urbanos >=20k, N=295)", "Mediana alta tasa (>=med)", "Mediana baja tasa (<med)", "Spearman vs. tasa extorsión", "Ciudades con 0 unidades"],
+        [
+            ["Serenos x100k hab.", fmt_num(op["urban_high_rate_medians"]["serenos_x100k_hab"]), fmt_num(op["urban_low_rate_medians"]["serenos_x100k_hab"]), f"{op['urban_spearman_vs_tasa']['serenos_x100k_hab']:.4f}", fmt_num(op["urban_zero_deficits"]["serenos_zero"])],
+            ["Patrullas op. (autos+motos) x100k hab.", fmt_num(op["urban_high_rate_medians"]["patrullas_op_x100k_hab"]), fmt_num(op["urban_low_rate_medians"]["patrullas_op_x100k_hab"]), f"{op['urban_spearman_vs_tasa']['patrullas_op_x100k_hab']:.4f}", fmt_num(op["urban_zero_deficits"]["patrullas_zero"])],
+            ["Cámaras activas x100k hab.", fmt_num(op["urban_high_rate_medians"]["camaras_op_x100k_hab"]), fmt_num(op["urban_low_rate_medians"]["camaras_op_x100k_hab"]), f"{op['urban_spearman_vs_tasa']['camaras_op_x100k_hab']:.4f}", fmt_num(op["urban_zero_deficits"]["camaras_zero"])],
+        ],
+    ))
     add("")
     add("![Ranking departamental 2025](figures/fig03_ranking_departamental_2025.png)")
     add("")
@@ -355,12 +376,13 @@ def write_eda_markdown(summary: dict[str, Any], out_path: Path) -> None:
     add("### 4.2 Por tasa por 100,000 hab. (distritos urbanos >=20,000 hab., 2025)")
     add("")
     add(md_table(
-        ["UBIGEO", "Distrito", "Departamento", "Población", "Denuncias", "Tasa x100k", "Devengado/hab (S/)", "Serenos x10k hab"],
+        ["UBIGEO", "Distrito", "Departamento", "Población", "Denuncias", "Tasa x100k", "Dev/hab (S/)", "Serenos x100k", "Patrullas x100k", "Cámaras x100k"],
         [
             [
                 r["ubigeo"], r["distrito_nombre"], r["departamento_nombre"], fmt_num(int(r["poblacion"])),
                 fmt_num(int(r["denuncias_extorsion"])), fmt_num(r["tasa_extorsion_x100k"]),
-                fmt_num(r["devengado_pp0030_per_capita"]), fmt_num(r["serenos_x10k_hab"]),
+                fmt_num(r["devengado_pp0030_per_capita"]), fmt_num(r["serenos_x100k_hab"]),
+                fmt_num(r["patrullas_op_x100k_hab"]), fmt_num(r["camaras_op_x100k_hab"]),
             ]
             for r in summary["top15_rate_2025"]
         ],
@@ -401,6 +423,7 @@ def main() -> None:
                 "devengado_pp0030": round(dev, 2),
                 "pct_ejecucion_global": round(100.0 * dev / pim, 2) if pim > 0 else 0.0,
                 "serenos_total": int(grp["serenos_total"].sum()) if has_ren else None,
+                "patrullas_operativas": int(grp["patrullas_operativas"].sum()) if has_ren else None,
                 "camaras_operativas": int(grp["camaras_operativas"].sum()) if has_ren else None,
             }
         )
@@ -415,8 +438,9 @@ def main() -> None:
         ("devengado_pp0030", "Devengado PP 0030 (S/)"),
         ("pct_ejecucion_pp0030", "% Ejecución PP 0030"),
         ("devengado_pp0030_per_capita", "Devengado PP 0030 per cápita (S/)"),
-        ("serenos_x10k_hab", "Serenos x10k hab (RENAMU)"),
-        ("camaras_op_x10k_hab", "Cámaras operativas x10k hab (RENAMU)"),
+        ("serenos_x100k_hab", "Serenos x100k hab (RENAMU)"),
+        ("patrullas_op_x100k_hab", "Patrullas op. x100k hab (RENAMU)"),
+        ("camaras_op_x100k_hab", "Cámaras activas x100k hab (RENAMU)"),
     ]
     desc_table = descriptive_stats_table(closed_df, desc_cols_multi)
 
@@ -552,7 +576,7 @@ def main() -> None:
     top15_rate = (
         df25[df25["poblacion"] >= 20000]
         .nlargest(15, "tasa_extorsion_x100k")[
-            ["ubigeo", "distrito_nombre", "departamento_nombre", "poblacion", "denuncias_extorsion", "tasa_extorsion_x100k", "devengado_pp0030_per_capita", "serenos_x10k_hab"]
+            ["ubigeo", "distrito_nombre", "departamento_nombre", "poblacion", "denuncias_extorsion", "tasa_extorsion_x100k", "devengado_pp0030_per_capita", "serenos_x100k_hab", "patrullas_op_x100k_hab", "camaras_op_x100k_hab"]
         ]
         .to_dict(orient="records")
     )
@@ -580,6 +604,42 @@ def main() -> None:
         "high_risk_low_spend": high_risk_low_spend,
         "median_tasa_x100k": med_tasa_urb,
         "median_devengado_per_capita": med_dev_urb,
+    }
+
+    # 6b. Capacidad operativa municipal RENAMU 2025 por 100,000 hab. (serenos, patrullas y cámaras activas)
+    urb_hi = urb25[urb25["tasa_extorsion_x100k"] >= urb25["tasa_extorsion_x100k"].median()]
+    urb_lo = urb25[urb25["tasa_extorsion_x100k"] < urb25["tasa_extorsion_x100k"].median()]
+    operational_capacity_2025 = {
+        "national_totals": {
+            "serenos_total": int(df25["serenos_total"].fillna(0).sum()),
+            "autos_camionetas_operativos": int(df25["autos_camionetas_operativos"].fillna(0).sum()),
+            "motos_operativas": int(df25["motos_operativas"].fillna(0).sum()),
+            "patrullas_operativas": int(df25["patrullas_operativas"].fillna(0).sum()),
+            "camaras_operativas": int(df25["camaras_operativas"].fillna(0).sum()),
+            "centrales_video_operativas": int(df25["centrales_video_operativas"].fillna(0).sum()),
+        },
+        "urban_n": int(len(urb25)),
+        "urban_zero_deficits": {
+            "serenos_zero": int((urb25["serenos_total"] == 0).sum()),
+            "patrullas_zero": int((urb25["patrullas_operativas"] == 0).sum()),
+            "camaras_zero": int((urb25["camaras_operativas"] == 0).sum()),
+            "centrales_video_zero": int((urb25["centrales_video_operativas"] == 0).sum()),
+        },
+        "urban_high_rate_medians": {
+            "serenos_x100k_hab": round(float(urb_hi["serenos_x100k_hab"].median()), 2),
+            "patrullas_op_x100k_hab": round(float(urb_hi["patrullas_op_x100k_hab"].median()), 2),
+            "camaras_op_x100k_hab": round(float(urb_hi["camaras_op_x100k_hab"].median()), 2),
+        },
+        "urban_low_rate_medians": {
+            "serenos_x100k_hab": round(float(urb_lo["serenos_x100k_hab"].median()), 2),
+            "patrullas_op_x100k_hab": round(float(urb_lo["patrullas_op_x100k_hab"].median()), 2),
+            "camaras_op_x100k_hab": round(float(urb_lo["camaras_op_x100k_hab"].median()), 2),
+        },
+        "urban_spearman_vs_tasa": {
+            "serenos_x100k_hab": round(float(urb25["serenos_x100k_hab"].corr(urb25["tasa_extorsion_x100k"], method="spearman")), 4),
+            "patrullas_op_x100k_hab": round(float(urb25["patrullas_op_x100k_hab"].corr(urb25["tasa_extorsion_x100k"], method="spearman")), 4),
+            "camaras_op_x100k_hab": round(float(urb25["camaras_op_x100k_hab"].corr(urb25["tasa_extorsion_x100k"], method="spearman")), 4),
+        },
     }
 
     findings = [
@@ -612,6 +672,7 @@ def main() -> None:
         "macroregion_2025": macroregion_2025,
         "pp0030_share_2025": pp0030_share_2025,
         "urban_gap_2025": urban_gap_2025,
+        "operational_capacity_2025": operational_capacity_2025,
         "department_2025": dpto_2025.to_dict(orient="records"),
         "top15_volume_2025": top15_vol,
         "top15_rate_2025": top15_rate,

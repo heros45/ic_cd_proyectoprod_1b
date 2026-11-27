@@ -1,8 +1,8 @@
 # Reporte de Validación de Confiabilidad de Datos (Fase 3)
 
 - **Proyecto:** Monitor Cívico de Riesgo Extorsivo
-- **Fecha de validación:** 2026-11-26T21:21:22
-- **Estado global de la suite:** **PASS** (tiempo de ejecución: 31.22 s)
+- **Fecha de validación:** 2026-11-27T12:49:15
+- **Estado global de la suite:** **PASS** (tiempo de ejecución: 28.4 s)
 
 ## 1. Resumen Ejecutivo de Pruebas
 
@@ -85,11 +85,16 @@ Comparación directa entre la suma de los 5 archivos CSV crudos del MEF (`2022-G
 | denuncias_extorsion <= denuncias_totales_temp5_2 | 0 | PASS |
 | serenos_total >= 0 (cuando existe RENAMU) | 0 | PASS |
 | camaras_operativas >= 0 (cuando existe RENAMU) | 0 | PASS |
+| patrullas_operativas >= 0 (cuando existe RENAMU) | 0 | PASS |
+| autos_camionetas_operativos >= 0 (cuando existe RENAMU) | 0 | PASS |
+| motos_operativas >= 0 (cuando existe RENAMU) | 0 | PASS |
 
 ### 5.2 Alertas informativas del dominio (sin fallo crítico)
 
 - Casos con `devengado_pp0030 > pim_pp0030`: **0**
 - Casos RENAMU con `camaras_operativas > camaras_total`: **0**
+- Casos RENAMU con `autos_camionetas_operativos > autos_camionetas_total`: **0**
+- Casos RENAMU con `motos_operativas > motos_total`: **0**
 - Celdas con `poblacion IS NULL` (distritos creados después del año de referencia, 0 errores): **4**
   - `130112` (ALTO TRUJILLO, 2022): `Distrito creado en 2022`
   - `160405` (SANTA ROSA DE LORETO, 2022): `Distrito creado en 2025`

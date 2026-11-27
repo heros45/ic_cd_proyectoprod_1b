@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26T21:21:29",
-  "elapsed_sec": 0.72,
+  "generated_at": "2026-11-27T12:49:23",
+  "elapsed_sec": 0.56,
   "packaging": {
     "tables": [
       {
@@ -432,7 +432,7 @@
       {
         "table": "mart_monitor_extorsion",
         "rows": 9460,
-        "num_columns": 52,
+        "num_columns": 56,
         "columns": [
           {
             "name": "ubigeo",
@@ -681,6 +681,12 @@
             "description": "Centrales de control de videovigilancia operativas"
           },
           {
+            "name": "patrullas_operativas",
+            "type": "BIGINT",
+            "nullable": "YES",
+            "description": "Total de patrullas operativas municipales (autos/camionetas + motos operativas, RENAMU)"
+          },
+          {
             "name": "patrullaje_integrado_pnp",
             "type": "INTEGER",
             "nullable": "YES",
@@ -739,6 +745,24 @@
             "type": "DOUBLE",
             "nullable": "YES",
             "description": "Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "serenos_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo municipales por cada 100,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "patrullas_op_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Patrullas municipales operativas (autos + motos) por cada 100,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "camaras_op_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia activas por cada 100,000 habitantes (2022–2025)"
           },
           {
             "name": "empresas_juridicas_x1k_hab",
@@ -800,7 +824,7 @@
       {
         "table": "distritos_priorizados_riesgo",
         "rows": 1892,
-        "num_columns": 26,
+        "num_columns": 30,
         "columns": [
           {
             "name": "ubigeo",
@@ -911,6 +935,24 @@
             "description": "Efectivos de serenazgo por cada 10,000 habitantes (2022–2025)"
           },
           {
+            "name": "serenos_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Efectivos de serenazgo municipales por cada 100,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "patrullas_operativas",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Total de patrullas operativas municipales (autos/camionetas + motos operativas, RENAMU)"
+          },
+          {
+            "name": "patrullas_op_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Patrullas municipales operativas (autos + motos) por cada 100,000 habitantes (2022–2025)"
+          },
+          {
             "name": "camaras_operativas",
             "type": "DOUBLE",
             "nullable": "YES",
@@ -921,6 +963,12 @@
             "type": "DOUBLE",
             "nullable": "YES",
             "description": "Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025)"
+          },
+          {
+            "name": "camaras_op_x100k_hab",
+            "type": "DOUBLE",
+            "nullable": "YES",
+            "description": "Cámaras de videovigilancia activas por cada 100,000 habitantes (2022–2025)"
           },
           {
             "name": "indice_exposicion_riesgo",
@@ -964,14 +1012,14 @@
     "analitico_csv": {
       "path": "monitor_extorsion_analitico_v1.csv",
       "rows": 9460,
-      "size_kb": 2329.32,
+      "size_kb": 2487.53,
       "encoding": "UTF-8-SIG",
       "has_utf8_bom": true
     }
   },
   "backup": {
     "backup_zip": "monitor_extorsion_respaldo_v1.zip",
-    "backup_size_mb": 3.44,
+    "backup_size_mb": 3.77,
     "packed_files": 18,
     "counts_match": true,
     "sums_match": true,
@@ -982,11 +1030,11 @@
     "raw_total_bytes": 59545237505,
     "raw_total_gb_bin": 55.46,
     "raw_total_gb_dec": 59.55,
-    "duckdb_size_kb": 3852.0,
-    "duckdb_size_mb_bin": 3.76,
-    "duckdb_size_mb_dec": 3.94,
+    "duckdb_size_kb": 4364.0,
+    "duckdb_size_mb_bin": 4.26,
+    "duckdb_size_mb_dec": 4.47,
     "parquet_count": 9,
-    "parquet_total_mb_bin": 1.46,
-    "mart_parquet_kb": 630.96
+    "parquet_total_mb_bin": 1.56,
+    "mart_parquet_kb": 695.33
   }
 }

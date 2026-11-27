@@ -24,8 +24,12 @@ interface DistrictPriority {
   tiene_registro_renamu: boolean;
   serenos_total: number | null;
   serenos_x10k_hab: number | null;
+  serenos_x100k_hab: number | null;
+  patrullas_operativas: number | null;
+  patrullas_op_x100k_hab: number | null;
   camaras_operativas: number | null;
   camaras_op_x10k_hab: number | null;
+  camaras_op_x100k_hab: number | null;
   indice_exposicion_riesgo: number;
   indice_capacidad_respuesta: number;
   indice_brecha_prioridad: number | null;
@@ -52,8 +56,14 @@ interface PanelRow {
   pim_pp0030_per_capita: number | null;
   devengado_pp0030_per_capita: number | null;
   tiene_registro_renamu: boolean;
+  serenos_total: number | null;
   serenos_x10k_hab: number | null;
+  serenos_x100k_hab: number | null;
+  patrullas_operativas: number | null;
+  patrullas_op_x100k_hab: number | null;
+  camaras_operativas: number | null;
   camaras_op_x10k_hab: number | null;
+  camaras_op_x100k_hab: number | null;
   sunat_empresas_juridicas_20: number;
   empresas_juridicas_x1k_hab: number | null;
 }
@@ -78,10 +88,18 @@ interface ExplorerRow {
   pct_ejecucion: number | null;
   pim_per_capita: number | null;
   devengado_per_capita: number | null;
+  serenos_total: number | null;
   serenos_x10k_hab: number | null;
+  serenos_x100k_hab: number | null;
+  patrullas_operativas: number | null;
+  patrullas_op_x100k_hab: number | null;
+  camaras_operativas: number | null;
   camaras_op_x10k_hab: number | null;
+  camaras_op_x100k_hab: number | null;
   sunat_empresas_juridicas_20: number;
   empresas_juridicas_x1k_hab: number | null;
+  tiene_registro_renamu: boolean;
+  indice_operativo_municipal: number;
   indice_exposicion_riesgo: number;
   indice_capacidad_respuesta: number;
   indice_brecha_prioridad: number | null;
@@ -359,8 +377,12 @@ function parsePriorityCsv(csvText: string): DistrictPriority[] {
       tiene_registro_renamu: toBool(r.tiene_registro_renamu),
       serenos_total: toNum(r.serenos_total),
       serenos_x10k_hab: toNum(r.serenos_x10k_hab),
+      serenos_x100k_hab: toNum(r.serenos_x100k_hab),
+      patrullas_operativas: toNum(r.patrullas_operativas),
+      patrullas_op_x100k_hab: toNum(r.patrullas_op_x100k_hab),
       camaras_operativas: toNum(r.camaras_operativas),
       camaras_op_x10k_hab: toNum(r.camaras_op_x10k_hab),
+      camaras_op_x100k_hab: toNum(r.camaras_op_x100k_hab),
       indice_exposicion_riesgo: toNum(r.indice_exposicion_riesgo) ?? 0,
       indice_capacidad_respuesta: toNum(r.indice_capacidad_respuesta) ?? 0,
       indice_brecha_prioridad: toNum(r.indice_brecha_prioridad),
@@ -493,8 +515,14 @@ async function bootstrap() {
         d.poblacion_2025 && d.poblacion_2025 > 0 ? d.pim_pp0030_2025 / d.poblacion_2025 : null,
       devengado_pp0030_per_capita: d.devengado_pp0030_per_capita_2025,
       tiene_registro_renamu: d.tiene_registro_renamu,
+      serenos_total: d.serenos_total,
       serenos_x10k_hab: d.serenos_x10k_hab,
+      serenos_x100k_hab: d.serenos_x100k_hab,
+      patrullas_operativas: d.patrullas_operativas,
+      patrullas_op_x100k_hab: d.patrullas_op_x100k_hab,
+      camaras_operativas: d.camaras_operativas,
       camaras_op_x10k_hab: d.camaras_op_x10k_hab,
+      camaras_op_x100k_hab: d.camaras_op_x100k_hab,
       sunat_empresas_juridicas_20: d.sunat_empresas_juridicas_20,
       empresas_juridicas_x1k_hab: d.empresas_juridicas_x1k_hab,
     }))
@@ -547,7 +575,7 @@ async function bootstrap() {
   };
 
   let explorerYear = 2025;
-  let explorerView: "ranking" | "delta" | "quadrant" | "sunat" = "ranking";
+  let explorerView: "ranking" | "delta" | "quadrant" | "sunat" | "capacidad" = "ranking";
   let lastRenderedExplorerView: string | null = null;
   let lastExplorerFilterSig = "";
   let selectedUbigeo = "";
@@ -569,9 +597,26 @@ async function bootstrap() {
   const tbody = document.getElementById("districts-tbody") as HTMLElement;
   const countEl = document.getElementById("filtered-count") as HTMLElement;
 
-  const datasetCache = new Map<number, { rows: ExplorerRow[]; urbanMedianDev: number; urbanMedianTasa: number }>();
+  const datasetCache = new Map<
+    number,
+    {
+      rows: ExplorerRow[];
+      urbanMedianDev: number;
+      urbanMedianTasa: number;
+      urbanMedianSer: number;
+      urbanMedianPat: number;
+      urbanMedianCam: number;
+    }
+  >();
 
-  function buildExplorerDataset(yr: number): { rows: ExplorerRow[]; urbanMedianDev: number; urbanMedianTasa: number } {
+  function buildExplorerDataset(yr: number): {
+    rows: ExplorerRow[];
+    urbanMedianDev: number;
+    urbanMedianTasa: number;
+    urbanMedianSer: number;
+    urbanMedianPat: number;
+    urbanMedianCam: number;
+  } {
     const cached = datasetCache.get(yr);
     if (cached && districtsByYear.has(yr)) return cached;
 
@@ -600,10 +645,13 @@ async function bootstrap() {
     const pDevHab = pctRankSeries(panelRows.map((p) => p.devengado_pp0030_per_capita));
     const pEjec = pctRankSeries(panelRows.map((p) => p.pct_ejecucion_pp0030));
     const pSer = pctRankSeries(
-      panelRows.map((p) => (yr === 2026 ? prioLookup.get(p.ubigeo)?.serenos_x10k_hab ?? p.serenos_x10k_hab : p.serenos_x10k_hab))
+      panelRows.map((p) => (yr === 2026 ? prioLookup.get(p.ubigeo)?.serenos_x100k_hab ?? p.serenos_x100k_hab : p.serenos_x100k_hab))
+    );
+    const pPat = pctRankSeries(
+      panelRows.map((p) => (yr === 2026 ? prioLookup.get(p.ubigeo)?.patrullas_op_x100k_hab ?? p.patrullas_op_x100k_hab : p.patrullas_op_x100k_hab))
     );
     const pCam = pctRankSeries(
-      panelRows.map((p) => (yr === 2026 ? prioLookup.get(p.ubigeo)?.camaras_op_x10k_hab ?? p.camaras_op_x10k_hab : p.camaras_op_x10k_hab))
+      panelRows.map((p) => (yr === 2026 ? prioLookup.get(p.ubigeo)?.camaras_op_x100k_hab ?? p.camaras_op_x100k_hab : p.camaras_op_x100k_hab))
     );
 
     const rows: ExplorerRow[] = panelRows.map((p, idx) => {
@@ -613,7 +661,8 @@ async function bootstrap() {
         yr === 2022
           ? Number(((0.5 / 0.85) * pTasa[idx] + (0.25 / 0.85) * pDen[idx] + (0.1 / 0.85) * pEmp[idx]).toFixed(2))
           : Number((0.5 * pTasa[idx] + 0.25 * pDen[idx] + 0.15 * pCrec[idx] + 0.1 * pEmp[idx]).toFixed(2));
-      const capCalc = Number((0.45 * pDevHab[idx] + 0.15 * pEjec[idx] + 0.25 * pSer[idx] + 0.15 * pCam[idx]).toFixed(2));
+      const capCalc = Number((0.4 * pDevHab[idx] + 0.15 * pEjec[idx] + 0.2 * pSer[idx] + 0.1 * pPat[idx] + 0.15 * pCam[idx]).toFixed(2));
+      const opCalc = Number((((0.2 * pSer[idx] + 0.1 * pPat[idx] + 0.15 * pCam[idx]) / 0.45)).toFixed(2));
       const hasRen = yr === 2026 ? Boolean(ref25?.tiene_registro_renamu) : p.tiene_registro_renamu;
       const gapCalc = classifyDistrictGap(expoCalc, capCalc, p.poblacion, hasRen);
 
@@ -638,10 +687,18 @@ async function bootstrap() {
         pim_per_capita:
           p.pim_pp0030_per_capita ?? (p.poblacion && p.poblacion > 0 ? p.pim_pp0030 / p.poblacion : null),
         devengado_per_capita: p.devengado_pp0030_per_capita,
-        serenos_x10k_hab: p.serenos_x10k_hab,
-        camaras_op_x10k_hab: p.camaras_op_x10k_hab,
+        serenos_total: yr === 2026 ? ref25?.serenos_total ?? p.serenos_total : p.serenos_total,
+        serenos_x10k_hab: yr === 2026 ? ref25?.serenos_x10k_hab ?? p.serenos_x10k_hab : p.serenos_x10k_hab,
+        serenos_x100k_hab: yr === 2026 ? ref25?.serenos_x100k_hab ?? p.serenos_x100k_hab : p.serenos_x100k_hab,
+        patrullas_operativas: yr === 2026 ? ref25?.patrullas_operativas ?? p.patrullas_operativas : p.patrullas_operativas,
+        patrullas_op_x100k_hab: yr === 2026 ? ref25?.patrullas_op_x100k_hab ?? p.patrullas_op_x100k_hab : p.patrullas_op_x100k_hab,
+        camaras_operativas: yr === 2026 ? ref25?.camaras_operativas ?? p.camaras_operativas : p.camaras_operativas,
+        camaras_op_x10k_hab: yr === 2026 ? ref25?.camaras_op_x10k_hab ?? p.camaras_op_x10k_hab : p.camaras_op_x10k_hab,
+        camaras_op_x100k_hab: yr === 2026 ? ref25?.camaras_op_x100k_hab ?? p.camaras_op_x100k_hab : p.camaras_op_x100k_hab,
         sunat_empresas_juridicas_20: p.sunat_empresas_juridicas_20,
         empresas_juridicas_x1k_hab: p.empresas_juridicas_x1k_hab,
+        tiene_registro_renamu: hasRen,
+        indice_operativo_municipal: opCalc,
         indice_exposicion_riesgo: useExact25 ? ref25.indice_exposicion_riesgo : expoCalc,
         indice_capacidad_respuesta: useExact25 ? ref25.indice_capacidad_respuesta : capCalc,
         indice_brecha_prioridad: useExact25 ? ref25.indice_brecha_prioridad : gapCalc.brecha,
@@ -656,11 +713,23 @@ async function bootstrap() {
     const urbTasa = rows
       .filter((r) => (r.poblacion ?? 0) >= 20000 && r.tasa_x100k !== null)
       .map((r) => r.tasa_x100k as number);
+    const urbSer = rows
+      .filter((r) => (r.poblacion ?? 0) >= 20000 && r.serenos_x100k_hab !== null)
+      .map((r) => r.serenos_x100k_hab as number);
+    const urbPat = rows
+      .filter((r) => (r.poblacion ?? 0) >= 20000 && r.patrullas_op_x100k_hab !== null)
+      .map((r) => r.patrullas_op_x100k_hab as number);
+    const urbCam = rows
+      .filter((r) => (r.poblacion ?? 0) >= 20000 && r.camaras_op_x100k_hab !== null)
+      .map((r) => r.camaras_op_x100k_hab as number);
 
     const out = {
       rows,
       urbanMedianDev: computeMedian(urbDev),
       urbanMedianTasa: computeMedian(urbTasa),
+      urbanMedianSer: computeMedian(urbSer),
+      urbanMedianPat: computeMedian(urbPat),
+      urbanMedianCam: computeMedian(urbCam),
     };
     if (districtsByYear.has(yr)) datasetCache.set(yr, out);
     return out;
@@ -1944,7 +2013,8 @@ async function bootstrap() {
       fontWeight: 500,
       color: "#4b5563",
     };
-    const currentFilterSig = `${selDpto.value}|${selProv?.value || "ALL"}|${selCat.value}|${selDiag.value}|${selSize.value}|${selSort.value}|${inpSearch.value.trim()}|${districtsByYear.size}`;
+    const isAnimatingRace = playTimer !== null || pendingPlay;
+    const currentFilterSig = `${selDpto.value}|${selProv?.value || "ALL"}|${selCat.value}|${selDiag.value}|${selSize.value}|${selSort.value}|${inpSearch.value.trim()}|${districtsByYear.size}|${isAnimatingRace ? 1 : 0}`;
     const notMerge = lastRenderedExplorerView !== explorerView || lastExplorerFilterSig !== currentFilterSig;
     lastRenderedExplorerView = explorerView;
     lastExplorerFilterSig = currentFilterSig;
@@ -1952,6 +2022,7 @@ async function bootstrap() {
     if (explorerView === "ranking") {
       const sortBy = selSort.value;
       const isBarRaceDesc = sortBy !== "EJEC_ASC";
+      const useRealtimeSort = isBarRaceDesc && isAnimatingRace;
 
       const metricGetter = (d: ExplorerRow): number => {
         if (sortBy === "TASA_DESC") return d.tasa_x100k ?? 0;
@@ -2001,8 +2072,8 @@ async function bootstrap() {
       const allRowMap = new Map(currentDataset.rows.map((d) => [d.ubigeo, d]));
 
       let renderRows: ExplorerRow[] = [];
-      if (isBarRaceDesc) {
-        // Pool estable de candidatos Top 20 en cualquier año para que barra + etiqueta se deslicen como video (Bar Chart Race)
+      if (useRealtimeSort) {
+        // Pool estable de candidatos Top 20 en cualquier año para que barra + etiqueta se deslicen como video durante Play
         const poolMap = new Map<string, ExplorerRow>();
         for (const yr of [2022, 2023, 2024, 2025, 2026]) {
           if (!districtsByYear.has(yr)) continue;
@@ -2015,28 +2086,33 @@ async function bootstrap() {
           for (const r of filtered.slice(0, 20)) poolMap.set(r.ubigeo, r);
         }
         renderRows = Array.from(poolMap.values()).sort((a, b) => a.ubigeo.localeCompare(b.ubigeo));
+      } else if (isBarRaceDesc) {
+        renderRows = [...filtered].slice(0, 15);
       } else {
         renderRows = [...filtered].slice(0, 15).reverse();
       }
 
       quadChart.setOption(
         {
-          animationDuration: isBarRaceDesc ? 350 : 650,
+          animationDuration: useRealtimeSort ? 350 : 650,
           animationDurationUpdate: 1650,
-          animationEasingUpdate: isBarRaceDesc ? "linear" : "cubicInOut",
+          animationEasingUpdate: useRealtimeSort ? "linear" : "cubicInOut",
           tooltip: {
-            trigger: "axis",
+            trigger: useRealtimeSort ? "item" : "axis",
             axisPointer: { type: "shadow" },
-            formatter: (params: any[]) => {
-              const d: ExplorerRow = params[0]?.data?.raw;
+            formatter: (params: any) => {
+              const item = Array.isArray(params) ? params[0] : params;
+              const d: ExplorerRow | undefined = item?.data?.raw;
               if (!d) return "";
               const diag = getManagerialDiagnosis(d, currentDataset.urbanMedianDev, currentDataset.urbanMedianTasa);
+              const opLabel = explorerYear === 2026 ? "RENAMU 25" : yrLabel;
               return `<strong>${escapeHtml(d.distrito_nombre)}</strong> (${escapeHtml(d.departamento_nombre)} · ${yrLabel})<br/>
                 Diagnóstico: <b style="color:${diag.color}">${escapeHtml(diag.label)}</b><br/>
                 Denuncias: <b>${fmtInt(d.denuncias)}</b> (${fmtDec(d.tasa_x100k, 1)} x100k)<br/>
                 Empresas SUNAT RUC 20*: <b>${fmtInt(d.sunat_empresas_juridicas_20)}</b> (${fmtDec(d.empresas_juridicas_x1k_hab, 1)}/1k hab.)<br/>
-                PIM: <b>${fmtMillions(d.pim_pp0030)}</b> · Ejecutado: <b>${fmtMillions(d.devengado_pp0030)}</b> (<b>${fmtDec(d.pct_ejecucion, 1)}%</b>)<br/>
-                Gasto/hab: <b>S/ ${fmtDec(d.devengado_per_capita, 1)}</b>`;
+                PIM: <b>${fmtMillions(d.pim_pp0030)}</b> · Ejecutado: <b>${fmtMillions(d.devengado_pp0030)}</b> (<b>${fmtDec(d.pct_ejecucion, 1)}%</b> · S/ ${fmtDec(d.devengado_per_capita, 1)}/hab)<br/>
+                Capacidad (${opLabel}): <b>${fmtInt(d.serenos_total)}</b> ser. · <b>${fmtInt(d.patrullas_operativas)}</b> patr. · <b>${fmtInt(d.camaras_operativas)}</b> cám. (${fmtDec(d.serenos_x100k_hab, 0)}/${fmtDec(d.patrullas_op_x100k_hab, 0)}/${fmtDec(d.camaras_op_x100k_hab, 0)} ×100k)<br/>
+                <span style="color:#64748b;font-size:11px;">Clic para ver evolución anual 2022–2026* y comparativa en la ficha</span>`;
             },
           },
           grid: { top: 22, left: 152, right: 148, bottom: 38 },
@@ -2050,7 +2126,7 @@ async function bootstrap() {
           yAxis: {
             type: "category",
             inverse: isBarRaceDesc,
-            max: isBarRaceDesc ? Math.min(14, Math.max(0, renderRows.length - 1)) : undefined,
+            max: useRealtimeSort ? Math.min(14, Math.max(0, renderRows.length - 1)) : undefined,
             data: renderRows.map((d) => `${d.distrito_nombre} (${d.departamento_nombre.slice(0, 3)})`),
             axisLabel: { fontSize: 11, width: 142, overflow: "truncate" },
             animationDuration: 350,
@@ -2073,7 +2149,7 @@ async function bootstrap() {
             {
               id: "ranking-bar",
               type: "bar",
-              realtimeSort: isBarRaceDesc,
+              realtimeSort: useRealtimeSort,
               barMaxWidth: 20,
               label: {
                 show: true,
@@ -2151,7 +2227,11 @@ async function bootstrap() {
       if (deltaPoolMap.size === 0) {
         for (const r of filtered.slice(0, 14)) deltaPoolMap.set(r.ubigeo, r);
       }
-      const deltaPool = Array.from(deltaPoolMap.values()).sort((a, b) => a.ubigeo.localeCompare(b.ubigeo));
+      const deltaPool = Array.from(deltaPoolMap.values()).sort((a, b) =>
+        isAnimatingRace
+          ? a.ubigeo.localeCompare(b.ubigeo)
+          : getDeltaVal(b) - getDeltaVal(a) || a.ubigeo.localeCompare(b.ubigeo)
+      );
       const filteredMap = new Map(filtered.map((d) => [d.ubigeo, d]));
       const allRowMap = new Map(currentDataset.rows.map((d) => [d.ubigeo, d]));
 
@@ -2191,17 +2271,21 @@ async function bootstrap() {
           animationDurationUpdate: 1650,
           animationEasingUpdate: "linear",
           tooltip: {
-            trigger: "axis",
+            trigger: isAnimatingRace ? "item" : "axis",
             axisPointer: { type: "shadow" },
-            formatter: (params: any[]) => {
-              const d: ExplorerRow = params[0]?.data?.raw;
+            formatter: (params: any) => {
+              const item = Array.isArray(params) ? params[0] : params;
+              const d: ExplorerRow | undefined = item?.data?.raw;
               if (!d) return "";
               const dv = getDeltaVal(d);
               const sign = dv > 0 ? "+" : "";
               const endDen = isPartial2026 ? d.denuncias_2025 : d.denuncias;
+              const opLabel = explorerYear === 2026 ? "RENAMU 25" : yrLabel;
               return `<strong>${escapeHtml(d.distrito_nombre)}</strong> (${escapeHtml(d.departamento_nombre)})<br/>
                 2022 → ${targetYearLabel}: <b>${fmtInt(d.denuncias_2022)} → ${fmtInt(endDen)}</b> (<b>${sign}${fmtInt(dv)}</b>)<br/>
-                Ejecución ${yrLabel}: <b>${fmtDec(d.pct_ejecucion, 1)}%</b> · S/ <b>${fmtDec(d.devengado_per_capita, 1)}/hab.</b>`;
+                Ejecución ${yrLabel}: <b>${fmtDec(d.pct_ejecucion, 1)}%</b> · S/ <b>${fmtDec(d.devengado_per_capita, 1)}/hab.</b><br/>
+                Capacidad (${opLabel}): <b>${fmtInt(d.serenos_total)}</b> ser. · <b>${fmtInt(d.patrullas_operativas)}</b> patr. · <b>${fmtInt(d.camaras_operativas)}</b> cám.<br/>
+                <span style="color:#64748b;font-size:11px;">Clic para ver evolución anual 2022–2026* en la ficha</span>`;
             },
           },
           grid: { top: 30, left: 156, right: 68, bottom: 76 },
@@ -2274,7 +2358,7 @@ async function bootstrap() {
             {
               id: "delta-bar",
               type: "bar",
-              realtimeSort: true,
+              realtimeSort: isAnimatingRace,
               barMaxWidth: 18,
               label: {
                 show: true,
@@ -2621,6 +2705,17 @@ async function bootstrap() {
                 font: '600 11.5px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif',
               },
             },
+            {
+              type: "text",
+              left: "center",
+              bottom: 4,
+              silent: true,
+              style: {
+                text: "Lectura: área = empresas RUC 20* (corte único 23/11/2026) · color = tasa extorsión del año (densidad 2022–2024 usa población fija 2025)",
+                fill: "#5f5e5a",
+                font: '500 11px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif',
+              },
+            },
           ],
           series: [
             {
@@ -2630,7 +2725,7 @@ async function bootstrap() {
               top: 36,
               left: 6,
               right: 6,
-              bottom: 6,
+              bottom: 28,
               roam: false,
               nodeClick: "zoomToNode",
               leafDepth: 1,
@@ -2707,6 +2802,209 @@ async function bootstrap() {
       return;
     }
 
+    if (explorerView === "capacidad") {
+      const capYearNote = explorerYear === 2026 ? "2026* · RENAMU ref. 2025" : String(explorerYear);
+      const valid = filtered.filter((d) => d.devengado_per_capita !== null && (d.poblacion ?? 0) > 0);
+      const devs = valid.map((d) => d.devengado_per_capita as number).sort((a, b) => a - b);
+      const ops = valid.filter((d) => d.tiene_registro_renamu).map((d) => d.indice_operativo_municipal).sort((a, b) => a - b);
+      const refDev = currentDataset.urbanMedianDev > 0 ? currentDataset.urbanMedianDev : computeMedian(devs);
+      const refOp = computeMedian(ops);
+      const p95Dev = devs.length > 0 ? devs[Math.min(devs.length - 1, Math.floor((devs.length - 1) * 0.95))] : refDev * 2;
+      const xEndInit = niceAxisMax(Math.max(refDev * 3, p95Dev * 1.15, 60));
+      const xMaxAll = devs.length > 0 ? niceAxisMax(devs[devs.length - 1] * 1.08) : xEndInit;
+
+      const getCapGroup = (d: ExplorerRow): string => {
+        if (!d.tiene_registro_renamu) return "Sin registro RENAMU";
+        if ((d.serenos_total ?? 0) <= 0 || (d.patrullas_operativas ?? 0) <= 0) {
+          return "Déficit operativo (0 ser. o 0 patr.)";
+        }
+        if ((d.camaras_operativas ?? 0) <= 0) {
+          return "Sin cámaras activas (0 cám.)";
+        }
+        return "Equipado (ser. + patr. + cám.)";
+      };
+
+      const CAP_GROUPS = [
+        { name: "Equipado (ser. + patr. + cám.)", color: "#0f766e" },
+        { name: "Sin cámaras activas (0 cám.)", color: "#d97706" },
+        { name: "Déficit operativo (0 ser. o 0 patr.)", color: "#c0392b" },
+        { name: "Sin registro RENAMU", color: "#6b7280" },
+      ];
+      const activeGroups = CAP_GROUPS.filter((g) => valid.some((d) => getCapGroup(d) === g.name));
+      const groupsToRender = activeGroups.length > 0 ? activeGroups : CAP_GROUPS;
+      const focusedCap = selectedUbigeo ? valid.find((d) => d.ubigeo === selectedUbigeo) || null : null;
+
+      if (titleEl) titleEl.textContent = `Capacidad Operativa Municipal vs. Gasto PP 0030 (${capYearNote})`;
+      if (subEl) {
+        subEl.textContent = `Base: ${scopeInfo} · Tamaño = denuncias · Arriba-izq = alto equipo con poco gasto · Abajo-der = alto gasto con bajo equipo o sin cámaras (desliza abajo para ver extremos).`;
+      }
+
+      quadChart.setOption(
+        {
+          animationDuration: 550,
+          animationDurationUpdate: 1200,
+          animationEasingUpdate: "cubicInOut",
+          tooltip: {
+            trigger: "item",
+            formatter: (params: any) => {
+              const d: ExplorerRow | undefined = params?.data?.raw;
+              if (!d) return "";
+              const opTag = explorerYear === 2026 ? "RENAMU 25" : yrLabel;
+              return `<strong>${escapeHtml(d.distrito_nombre)}</strong> (${escapeHtml(d.departamento_nombre)} · ${yrLabel})<br/>
+                Estado operativo: <b>${escapeHtml(getCapGroup(d))}</b><br/>
+                Devengado PP 0030/hab.: <b>S/ ${fmtDec(d.devengado_per_capita, 2)}</b> (${fmtDec(d.pct_ejecucion, 1)}% ejec.)<br/>
+                Índice operativo (${opTag}): <b>${fmtDec(d.indice_operativo_municipal, 1)} / 100</b><br/>
+                Dotación: <b>${fmtInt(d.serenos_total)}</b> ser. (${fmtDec(d.serenos_x100k_hab, 1)}/100k) · <b>${fmtInt(d.patrullas_operativas)}</b> patr. (${fmtDec(d.patrullas_op_x100k_hab, 1)}/100k) · <b>${fmtInt(d.camaras_operativas)}</b> cám. (${fmtDec(d.camaras_op_x100k_hab, 1)}/100k)<br/>
+                Denuncias ${yrLabel}: <b>${fmtInt(d.denuncias)}</b> (${fmtDec(d.tasa_x100k, 1)} x100k)<br/>
+                <span style="color:#64748b;font-size:11px;">Clic para ver barras vs. mediana y evolución anual en la ficha</span>`;
+            },
+          },
+          legend: {
+            data: groupsToRender.map((g) => g.name),
+            bottom: 26,
+            left: "center",
+            itemGap: 10,
+            itemWidth: 11,
+            itemHeight: 11,
+            textStyle: { fontSize: 10.5 },
+          },
+          dataZoom: [
+            { type: "inside", xAxisIndex: 0, filterMode: "none" },
+            {
+              type: "slider",
+              xAxisIndex: 0,
+              filterMode: "none",
+              height: 18,
+              bottom: 58,
+              startValue: 0,
+              endValue: Math.min(xMaxAll, xEndInit),
+              labelFormatter: (v: number) => `S/ ${Math.round(v)}`,
+            },
+          ],
+          grid: { top: 34, left: 74, right: 26, bottom: 152 },
+          xAxis: {
+            type: "value",
+            name: "Devengado PP 0030 por habitante (S/ / hab.)",
+            nameLocation: "middle",
+            nameGap: 26,
+            nameTextStyle: AXIS_NAME_STYLE,
+            min: 0,
+            max: xMaxAll,
+            axisLabel: { fontSize: 11, formatter: (v: number) => `S/ ${v}` },
+            splitLine: { lineStyle: { color: "#efefef" } },
+          },
+          yAxis: {
+            type: "value",
+            name: "Dotación operativa (0–100 · ×100k)",
+            nameLocation: "middle",
+            nameRotate: 90,
+            nameGap: 46,
+            nameTextStyle: AXIS_NAME_STYLE,
+            min: 0,
+            max: 100,
+            axisLabel: { fontSize: 11 },
+            splitLine: { lineStyle: { color: "#efefef" } },
+          },
+          graphic: [
+            {
+              type: "text",
+              right: 26,
+              bottom: 160,
+              silent: true,
+              style: {
+                text: yrWatermark,
+                fill: "rgba(17, 24, 39, 0.08)",
+                font: "700 42px system-ui, sans-serif",
+              },
+            },
+            {
+              type: "text",
+              left: "center",
+              bottom: 4,
+              silent: true,
+              style: {
+                text: "Lectura: Arriba-izq. = más equipo municipal con menos S/ PP 0030 · Abajo-der. = alto gasto/hab. con menos equipo o 0 cámaras (desliza abajo para ver extremos)",
+                fill: "#5f5e5a",
+                font: '500 11px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif',
+              },
+            },
+          ],
+          series: [
+            ...groupsToRender.map((grp, idx) => ({
+              id: `cap-${grp.name}`,
+              name: grp.name,
+              type: "scatter",
+              symbolSize: (val: number[]) => Math.max(7, Math.min(22, Math.sqrt(val[2] || 1) * 1.15)),
+              itemStyle: { color: grp.color, opacity: 0.78 },
+              data: valid
+                .filter((d) => getCapGroup(d) === grp.name)
+                .map((d) => ({
+                  name: d.ubigeo,
+                  value: [Number((d.devengado_per_capita ?? 0).toFixed(2)), d.indice_operativo_municipal, d.denuncias],
+                  raw: d,
+                })),
+              markLine:
+                idx === 0
+                  ? {
+                      silent: true,
+                      symbol: "none",
+                      lineStyle: { type: "dashed", color: "#64748b", width: 1.3 },
+                      label: { fontSize: 10, color: "#475569" },
+                      data: [
+                        { xAxis: Number(refDev.toFixed(1)), name: `Med. S/ ${fmtDec(refDev, 0)}` },
+                        { yAxis: Number(refOp.toFixed(1)), name: `Med. op. ${fmtDec(refOp, 0)}` },
+                      ],
+                    }
+                  : undefined,
+            })),
+            {
+              id: "cap-focus-ring",
+              name: "Foco",
+              type: "effectScatter",
+              coordinateSystem: "cartesian2d",
+              z: 20,
+              symbolSize: (val: number[]) => Math.max(16, Math.min(28, Math.sqrt(val[2] || 1) * 1.15 + 9)),
+              rippleEffect: { scale: 2.3, brushType: "stroke", period: 3.2 },
+              itemStyle: {
+                color: "rgba(19, 102, 214, 0.14)",
+                borderColor: "#1366d6",
+                borderWidth: 2.8,
+              },
+              label: {
+                show: true,
+                position: "top",
+                distance: 6,
+                formatter: focusedCap ? focusedCap.distrito_nombre : "",
+                backgroundColor: "#0f172a",
+                color: "#ffffff",
+                borderColor: "#1366d6",
+                borderWidth: 1,
+                borderRadius: 4,
+                padding: [3, 7],
+                fontSize: 11,
+                fontWeight: 600,
+              },
+              data: focusedCap
+                ? [
+                    {
+                      name: focusedCap.ubigeo,
+                      value: [
+                        Number((focusedCap.devengado_per_capita ?? 0).toFixed(2)),
+                        focusedCap.indice_operativo_municipal,
+                        focusedCap.denuncias,
+                      ],
+                      raw: focusedCap,
+                    },
+                  ]
+                : [],
+            },
+          ],
+        },
+        notMerge
+      );
+      return;
+    }
+
     // Vista Cuadrante Brecha (dinámica 2022..2025 y proyección 2026* con RENAMU 2025)
     const quadYearNote = explorerYear === 2026 ? "2026* · RENAMU ref. 2025" : String(explorerYear);
     if (titleEl) titleEl.textContent = `Mapa de Cuadrantes: Riesgo Extorsivo vs. Capacidad Municipal (${quadYearNote})`;
@@ -2739,23 +3037,25 @@ async function bootstrap() {
             const d: ExplorerRow | undefined = params?.data?.raw;
             if (!d) return "";
             const diag = getManagerialDiagnosis(d, currentDataset.urbanMedianDev, currentDataset.urbanMedianTasa);
+            const opTag = explorerYear === 2026 ? "RENAMU 25" : yrLabel;
             return `<strong>${escapeHtml(d.distrito_nombre)}</strong> (${escapeHtml(d.departamento_nombre)} · ${yrLabel})<br/>
               Diagnóstico: <b>${escapeHtml(diag.label)}</b><br/>
               Exposición ${yrLabel}: <b>${fmtDec(d.indice_exposicion_riesgo, 1)}</b> · Capacidad: <b>${fmtDec(d.indice_capacidad_respuesta, 1)}</b><br/>
-              Denuncias ${yrLabel}: <b>${fmtInt(d.denuncias)}</b> · Ejecución: <b>${fmtDec(d.pct_ejecucion, 1)}%</b><br/>
-              Devengado/hab: <b>S/ ${fmtDec(d.devengado_per_capita, 2)}</b>`;
+              Denuncias ${yrLabel}: <b>${fmtInt(d.denuncias)}</b> · Ejecución: <b>${fmtDec(d.pct_ejecucion, 1)}%</b> · Dev/hab: <b>S/ ${fmtDec(d.devengado_per_capita, 1)}</b><br/>
+              Capacidad (${opTag}): <b>${fmtInt(d.serenos_total)}</b> ser. · <b>${fmtInt(d.patrullas_operativas)}</b> patr. · <b>${fmtInt(d.camaras_operativas)}</b> cám. (${fmtDec(d.serenos_x100k_hab, 0)}/${fmtDec(d.patrullas_op_x100k_hab, 0)}/${fmtDec(d.camaras_op_x100k_hab, 0)} ×100k)<br/>
+              <span style="color:#64748b;font-size:11px;">Clic para ver barras vs. mediana y evolución anual en la ficha</span>`;
           },
         },
         legend: {
           data: catsToRender,
-          bottom: 4,
+          bottom: 26,
           left: "center",
           itemGap: 12,
           itemWidth: 12,
           itemHeight: 12,
           textStyle: { fontSize: 11 },
         },
-        grid: { top: 34, left: 74, right: 26, bottom: 112 },
+        grid: { top: 34, left: 74, right: 26, bottom: 132 },
         xAxis: {
           type: "value",
           name: "Capacidad Municipal (0–100 · percentil nacional)",
@@ -2797,16 +3097,27 @@ async function bootstrap() {
           {
             type: "text",
             left: 82,
-            bottom: 122,
+            bottom: 142,
             silent: true,
             style: { text: "SEGUIMIENTO / BAJO RIESGO\n(Sin capacidad activa)", fill: "#1f6c9f", fontSize: 10.5, fontWeight: 600 },
           },
           {
             type: "text",
             right: 32,
-            bottom: 122,
+            bottom: 142,
             silent: true,
             style: { text: "CAPACIDAD CONSOLIDADA /\nCONTROL PREVENTIVO", fill: "#2e7d32", fontSize: 10.5, fontWeight: 600, textAlign: "right" },
+          },
+          {
+            type: "text",
+            left: "center",
+            bottom: 4,
+            silent: true,
+            style: {
+              text: "Lectura: tamaño = denuncias · Arriba-izq. (rojo): alta extorsión y poca capacidad municipal · Arriba-der. (morado): tiene fondos pero mantiene delito alto",
+              fill: "#5f5e5a",
+              font: '500 11px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif',
+            },
           },
           {
             type: "text",
@@ -2926,17 +3237,60 @@ async function bootstrap() {
         ? `${fmtMillions(d.pim_total_gl)} (${fmtDec(d.pct_pim_pp0030_sobre_total, 1)}% es PP 0030)`
         : "Cargando...";
 
+    const opTag = explorerYear === 2026 ? "RENAMU 25" : `RENAMU ${yrLabel}`;
+    const opBarsHtml = [
+      { label: "Serenos", total: d.serenos_total, rate: d.serenos_x100k_hab, med: currentDataset.urbanMedianSer },
+      { label: "Patrullas op.", total: d.patrullas_operativas, rate: d.patrullas_op_x100k_hab, med: currentDataset.urbanMedianPat },
+      { label: "Cámaras activas", total: d.camaras_operativas, rate: d.camaras_op_x100k_hab, med: currentDataset.urbanMedianCam },
+    ]
+      .map((item) => {
+        const val = item.rate ?? 0;
+        const med = item.med > 0 ? item.med : 1;
+        const widthPct = item.rate === null ? 0 : Math.min(100, (val / (med * 2)) * 100);
+        const hasVal = item.total !== null && item.total > 0;
+        const toneClass = !d.tiene_registro_renamu || item.rate === null ? "is-zero" : !hasVal ? "is-zero" : val >= med ? "is-ok" : "is-low";
+        const ratioTxt =
+          !d.tiene_registro_renamu || item.rate === null
+            ? "Sin RENAMU"
+            : !hasVal
+            ? "0 (Déficit)"
+            : `${val >= med ? "+" : ""}${fmtDec(((val - med) / med) * 100, 0)}% vs med.`;
+        const eachTxt =
+          hasVal && d.poblacion && d.poblacion > 0 && item.total
+            ? ` · 1 c/${fmtInt(Math.round(d.poblacion / item.total))} hab.`
+            : "";
+        return `<div class="op-bench-row">
+          <div class="op-bench-head">
+            <span class="op-bench-name">${item.label}</span>
+            <span class="op-bench-val"><strong>${fmtInt(item.total)}</strong> (${fmtDec(item.rate, 1)}/100k${eachTxt})</span>
+          </div>
+          <div class="op-bench-track" data-tip="Barra comparativa del distrito vs. la mediana nacional de las 295 ciudades urbanas (≥20,000 hab.): la marca negra central representa 100% de esa mediana (${fmtDec(item.med, 1)} / 100k hab.).">
+            <div class="op-bench-fill ${toneClass}" style="width:${widthPct.toFixed(1)}%"></div>
+            <span class="op-bench-tick" aria-hidden="true"></span>
+          </div>
+          <div class="op-bench-meta">
+            <span>Med. nacional ciudades ≥20k: ${fmtDec(item.med, 1)}/100k</span>
+            <span class="op-bench-badge ${toneClass}">${ratioTxt}</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+
     metricsEl.innerHTML = `
-      <div class="mini-stat"><span>Denuncias ${yrLabel} (Var. 22→25)</span><strong>${fmtInt(d.denuncias)} (${var2225})</strong></div>
-      <div class="mini-stat"><span>Intensidad ${yrLabel} (${dptoTasaTxt})</span><strong>${fmtDec(d.tasa_x100k, 1)} / 100k hab.</strong></div>
+      <div class="mini-stat"><span>Den. extorsión ${yrLabel} (Var. 22→25)</span><strong>${fmtInt(d.denuncias)} (${var2225})</strong></div>
+      <div class="mini-stat"><span>Tasa extorsión ${yrLabel} (${dptoTasaTxt})</span><strong>${fmtDec(d.tasa_x100k, 1)} / 100k hab.</strong></div>
       <div class="mini-stat"><span>Presupuesto Total Distrito (PIM GL)</span><strong>${glTxt}</strong></div>
       <div class="mini-stat"><span>PP 0030 Seguridad: PIM → Devengado</span><strong>${fmtMillions(d.pim_pp0030)} → ${fmtMillions(d.devengado_pp0030)} (${ejecTxt})</strong></div>
       <div class="mini-stat"><span>S/ PP 0030/hab.: PIM → Dev. (${dptoGastoTxt})</span><strong>S/ ${fmtDec(d.pim_per_capita, 1)} → S/ ${fmtDec(d.devengado_per_capita, 1)}</strong></div>
-      <div class="mini-stat"><span>Empresas SUNAT RUC 20* / Serenos (10k)</span><strong>${fmtInt(d.sunat_empresas_juridicas_20)} (${fmtDec(d.empresas_juridicas_x1k_hab, 1)}/1k) · ${fmtDec(d.serenos_x10k_hab, 1)} ser.</strong></div>
+      <div class="mini-stat"><span>Empresas SUNAT RUC 20*</span><strong>${fmtInt(d.sunat_empresas_juridicas_20)} (${fmtDec(d.empresas_juridicas_x1k_hab, 1)} / 1k hab.)</strong></div>
+      <div class="mini-stat mini-stat-wide">
+        <span>Capacidad municipal (${opTag}) vs. mediana nacional urbana (≥20k hab. · marca central)</span>
+        <div class="op-bench-list">${opBarsHtml}</div>
+      </div>
     `;
     prescEl.innerHTML = `<strong>Lectura gerencial (CODISEC / MEF):</strong> ${escapeHtml(buildPrescription(d, diag, currentDataset.urbanMedianDev))}`;
 
-    // Resumen tabular anual 2022–2026* en reemplazo del minigráfico
+    // Resumen tabular anual 2022–2026* con evolución operativa RENAMU y tooltips por celda
     if (summaryEl) {
       const series = (panelByUbigeo?.get(ubigeo) || []).sort((a, b) => a.anio - b.anio);
       if (series.length === 0) {
@@ -2947,8 +3301,10 @@ async function bootstrap() {
             const isActive = s.anio === explorerYear;
             const prevFull = idx > 0 ? series[idx - 1] : null;
             let varBadge = `<span class="annual-delta-flat">Año base</span>`;
+            let denTip = `${fmtInt(s.denuncias_extorsion)} denuncias por extorsión (SIDPOL, no otros delitos) en ${s.anio} (año base inicial de la serie 2022–2026*, sin año previo para comparar).`;
             if (s.es_anio_parcial) {
               varBadge = `<span class="annual-delta-flat">ene–mar</span>`;
+              denTip = `${fmtInt(s.denuncias_extorsion)} denuncias por extorsión (SIDPOL) registradas solo entre enero y marzo de 2026* (corte parcial; no comparable como cierre anual contra 12 meses de 2025).`;
             } else if (prevFull) {
               const diff = s.denuncias_extorsion - prevFull.denuncias_extorsion;
               if (prevFull.denuncias_extorsion > 0) {
@@ -2956,22 +3312,45 @@ async function bootstrap() {
                 const cls = diff > 0 ? "annual-delta-up" : diff < 0 ? "annual-delta-down" : "annual-delta-flat";
                 const sign = pct > 0 ? "+" : "";
                 varBadge = `<span class="${cls}">${sign}${fmtDec(pct, 0)}%</span>`;
+                denTip = `${fmtInt(s.denuncias_extorsion)} denuncias por extorsión (SIDPOL, no otros delitos) en ${s.anio}. La etiqueta ${sign}${fmtDec(pct, 1)}% mide el cambio vs. ${prevFull.anio} (${fmtInt(prevFull.denuncias_extorsion)} → ${fmtInt(s.denuncias_extorsion)}: ${diff > 0 ? "+" : ""}${fmtInt(diff)} casos).`;
               } else {
                 const cls = diff > 0 ? "annual-delta-up" : "annual-delta-flat";
                 varBadge = `<span class="${cls}">${diff > 0 ? `+${fmtInt(diff)}` : "0"}</span>`;
+                denTip = `${fmtInt(s.denuncias_extorsion)} denuncias por extorsión (SIDPOL) en ${s.anio} vs. 0 casos en ${prevFull.anio} (${diff > 0 ? `+${fmtInt(diff)} casos nuevos` : "sin cambio"}).`;
               }
             }
+
             const dptoYr = (dptoByYear.get(s.anio) || []).find((x) => x.departamento_nombre === d.departamento_nombre);
             const dptoTasaRef = dptoYr ? `<span class="annual-delta-flat">dpto. ${fmtDec(dptoYr.tasa_extorsion_x100k, 1)}</span>` : "";
+            const tasaTip = `${fmtDec(s.tasa_extorsion_x100k, 2)} denuncias de extorsión por 100,000 hab. en ${s.anio}${s.es_anio_parcial ? " (parcial ene–mar)" : ""} sobre ${fmtInt(s.poblacion)} vecinos.${dptoYr ? ` Promedio de referencia del departamento ${d.departamento_nombre} en ${s.anio}: ${fmtDec(dptoYr.tasa_extorsion_x100k, 1)} x100k.` : ""}`;
+
             const ejecStr =
               s.pct_ejecucion_pp0030 !== null
                 ? `${fmtDec(s.pct_ejecucion_pp0030, 0)}% · S/ ${fmtDec(s.devengado_pp0030_per_capita, 1)}/h`
                 : "Sin PIM";
-            return `<tr data-yr="${s.anio}" class="${isActive ? "is-active-yr" : ""}" title="Ver corte ${s.anio}${s.es_anio_parcial ? "*" : ""}">
-              <td><span class="annual-yr-badge">${isActive ? '<span class="annual-yr-dot"></span>' : ""}${s.anio}${s.es_anio_parcial ? "*" : ""}</span></td>
-              <td class="num"><strong>${fmtInt(s.denuncias_extorsion)}</strong> ${varBadge}</td>
-              <td class="num">${fmtDec(s.tasa_extorsion_x100k, 1)} ${dptoTasaRef}</td>
-              <td class="num">${ejecStr}</td>
+            const ejecTip =
+              s.pct_ejecucion_pp0030 !== null
+                ? `PP 0030 Seguridad ${s.anio}${s.es_anio_parcial ? "* (ene–oct)" : ""}: PIM ${fmtMillions(s.pim_pp0030)} · Devengado ${fmtMillions(s.devengado_pp0030)} (${fmtDec(s.pct_ejecucion_pp0030, 1)}% ejecutado) = S/ ${fmtDec(s.devengado_pp0030_per_capita, 2)} por habitante.`
+                : `En ${s.anio}, el municipio no registró presupuesto asignado (PIM = S/ 0) en el Programa Presupuestal 0030.`;
+
+            const opCell = s.es_anio_parcial
+              ? `<span class="annual-delta-flat">Ref. 2025</span>`
+              : s.tiene_registro_renamu
+              ? `${fmtInt(s.serenos_total)}·${fmtInt(s.patrullas_operativas)}·${fmtInt(s.camaras_operativas)}`
+              : `<span class="annual-delta-flat">Sin RENAMU</span>`;
+            const opTip = s.es_anio_parcial
+              ? "RENAMU 2026 aún no se publica (NULL en datos). Para calcular el índice 2026* se usa temporalmente RENAMU 2025."
+              : s.tiene_registro_renamu
+              ? `RENAMU ${s.anio}: ${fmtInt(s.serenos_total)} serenos (${fmtDec(s.serenos_x100k_hab, 1)}/100k) · ${fmtInt(s.patrullas_operativas)} patrullas op. (${fmtDec(s.patrullas_op_x100k_hab, 1)}/100k) · ${fmtInt(s.camaras_operativas)} cámaras activas (${fmtDec(s.camaras_op_x100k_hab, 1)}/100k).`
+              : `Sin registro RENAMU disponible en ${s.anio}.`;
+            const yrTip = `Clic para cambiar todo el Explorador al corte ${s.anio}${s.es_anio_parcial ? "* (ene–mar)" : ""} · Población: ${fmtInt(s.poblacion)} hab.`;
+
+            return `<tr data-yr="${s.anio}" class="${isActive ? "is-active-yr" : ""}">
+              <td data-tip="${escapeHtml(yrTip)}"><span class="annual-yr-badge">${isActive ? '<span class="annual-yr-dot"></span>' : ""}${s.anio}${s.es_anio_parcial ? "*" : ""}</span></td>
+              <td class="num" data-tip="${escapeHtml(denTip)}"><strong>${fmtInt(s.denuncias_extorsion)}</strong> ${varBadge}</td>
+              <td class="num" data-tip="${escapeHtml(tasaTip)}">${fmtDec(s.tasa_extorsion_x100k, 1)} ${dptoTasaRef}</td>
+              <td class="num" data-tip="${escapeHtml(ejecTip)}">${ejecStr}</td>
+              <td class="num" data-tip="${escapeHtml(opTip)}">${opCell}</td>
             </tr>`;
           })
           .join("");
@@ -2980,9 +3359,10 @@ async function bootstrap() {
           <thead>
             <tr>
               <th>Año</th>
-              <th class="num">Denuncias</th>
-              <th class="num">Tasa x100k</th>
-              <th class="num">Ejec. PP 0030</th>
+              <th class="num" data-tip="Denuncias policiales exclusivas por extorsión (SIDPOL; no incluye otros delitos) y variación % frente al año previo del distrito.">Den. extorsión</th>
+              <th class="num" data-tip="Tasa distrital de extorsión por 100,000 hab. comparada contra el promedio del departamento en ese mismo año.">Tasa x100k</th>
+              <th class="num" data-tip="% del PIM ejecutado en Seguridad Ciudadana (PP 0030) y gasto devengado en soles por habitante.">Ejec. PP 0030</th>
+              <th class="num" data-tip="Infraestructura municipal RENAMU: Serenos · Patrullas operativas (autos+motos) · Cámaras activas.">Ser·Patr·Cám</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -3105,7 +3485,7 @@ async function bootstrap() {
     const thDen = document.getElementById("th-den");
     if (thDen) {
       const ind = thDen.querySelector(".sort-ind")?.textContent || "↕";
-      thDen.innerHTML = `Denuncias<br/>(${yrLabel}) <span class="sort-ind">${ind}</span>`;
+      thDen.innerHTML = `Den. extorsión<br/>(${yrLabel}) <span class="sort-ind">${ind}</span>`;
     }
     updateTableSortHeaders();
 
@@ -3381,7 +3761,7 @@ async function bootstrap() {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-explorer-view]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      explorerView = (btn.dataset.explorerView as "ranking" | "delta" | "quadrant" | "sunat") || "ranking";
+      explorerView = (btn.dataset.explorerView as "ranking" | "delta" | "quadrant" | "sunat" | "capacidad") || "ranking";
       renderExplorerChart(getFilteredAndSorted());
     });
   });
@@ -3403,6 +3783,42 @@ async function bootstrap() {
     if (!tr) return;
     const yr = Number(tr.dataset.yr);
     if (yr >= 2022 && yr <= 2026) setExplorerYear(yr);
+  });
+
+  // Tooltip instantáneo al pasar el mouse por las celdas de evolución anual y barras comparativas
+  let tipPopover = document.getElementById("annual-tip-popover") as HTMLElement | null;
+  if (!tipPopover) {
+    tipPopover = document.createElement("div");
+    tipPopover.id = "annual-tip-popover";
+    tipPopover.className = "annual-tip-popover";
+    document.body.appendChild(tipPopover);
+  }
+  const detailMetricsEl = document.getElementById("detail-metrics");
+  const positionTipPopover = (clientX: number, clientY: number) => {
+    if (!tipPopover) return;
+    const pad = 12;
+    const w = tipPopover.offsetWidth || 260;
+    const h = tipPopover.offsetHeight || 60;
+    const left = Math.min(window.innerWidth - w - pad, Math.max(pad, clientX + 12));
+    const top = clientY + 14 + h > window.innerHeight ? Math.max(pad, clientY - h - 10) : clientY + 14;
+    tipPopover.style.left = `${left}px`;
+    tipPopover.style.top = `${top}px`;
+  };
+  [summaryEl, detailMetricsEl].forEach((container) => {
+    container?.addEventListener("mousemove", (ev) => {
+      const target = (ev.target as HTMLElement)?.closest("[data-tip]") as HTMLElement | null;
+      const tipText = target?.getAttribute("data-tip") || "";
+      if (!tipPopover || !tipText) {
+        tipPopover?.classList.remove("is-open");
+        return;
+      }
+      tipPopover.textContent = tipText;
+      tipPopover.classList.add("is-open");
+      positionTipPopover(ev.clientX, ev.clientY);
+    });
+    container?.addEventListener("mouseleave", () => {
+      tipPopover?.classList.remove("is-open");
+    });
   });
   [selSort, selDiag, selDpto, selProv, selCat, selSize].forEach((el) =>
     el?.addEventListener("change", () => {
@@ -3519,8 +3935,14 @@ async function bootstrap() {
           pim_pp0030_per_capita: toNum(r.pim_pp0030_per_capita),
           devengado_pp0030_per_capita: toNum(r.devengado_pp0030_per_capita),
           tiene_registro_renamu: toBool(r.tiene_registro_renamu),
+          serenos_total: toNum(r.serenos_total),
           serenos_x10k_hab: toNum(r.serenos_x10k_hab),
+          serenos_x100k_hab: toNum(r.serenos_x100k_hab),
+          patrullas_operativas: toNum(r.patrullas_operativas),
+          patrullas_op_x100k_hab: toNum(r.patrullas_op_x100k_hab),
+          camaras_operativas: toNum(r.camaras_operativas),
           camaras_op_x10k_hab: toNum(r.camaras_op_x10k_hab),
+          camaras_op_x100k_hab: toNum(r.camaras_op_x100k_hab),
           sunat_empresas_juridicas_20: toNum(r.sunat_empresas_juridicas_20) ?? 0,
           empresas_juridicas_x1k_hab: toNum(r.empresas_juridicas_x1k_hab),
         };

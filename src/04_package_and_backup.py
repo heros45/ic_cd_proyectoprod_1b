@@ -95,6 +95,7 @@ COLUMN_DESCRIPTIONS: dict[str, str] = {
     "camaras_operativas": "Cámaras de videovigilancia operativas",
     "camaras_inoperativas": "Cámaras de videovigilancia inoperativas",
     "centrales_video_operativas": "Centrales de control de videovigilancia operativas",
+    "patrullas_operativas": "Total de patrullas operativas municipales (autos/camionetas + motos operativas, RENAMU)",
     "patrullaje_integrado_pnp": "Indicador homologado de patrullaje integrado Serenazgo–PNP (1=Sí, 0=No)",
     "sectores_patrullaje_pnp": "Número de sectores con patrullaje integrado con la PNP",
     "tiene_codisec": "Indicador de Comité Distrital/Provincial de Seguridad Ciudadana conformado",
@@ -110,6 +111,9 @@ COLUMN_DESCRIPTIONS: dict[str, str] = {
     "devengado_pp0030_per_capita": "Gasto devengado PP 0030 por habitante (S/ / hab)",
     "serenos_x10k_hab": "Efectivos de serenazgo por cada 10,000 habitantes (2022–2025)",
     "camaras_op_x10k_hab": "Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025)",
+    "serenos_x100k_hab": "Efectivos de serenazgo municipales por cada 100,000 habitantes (2022–2025)",
+    "patrullas_op_x100k_hab": "Patrullas municipales operativas (autos + motos) por cada 100,000 habitantes (2022–2025)",
+    "camaras_op_x100k_hab": "Cámaras de videovigilancia activas por cada 100,000 habitantes (2022–2025)",
     "empresas_juridicas_x1k_hab": "Empresas jurídicas (RUC 20*) por cada 1,000 habitantes",
 }
 

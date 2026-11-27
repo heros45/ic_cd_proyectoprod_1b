@@ -1,19 +1,19 @@
 # Análisis Descriptivo Inicial — Patrones y Brechas Territoriales (Fase 5)
 
 - **Proyecto:** Monitor Cívico de Riesgo Extorsivo
-- **Fecha de ejecución:** 2026-11-26T21:21:28
+- **Fecha de ejecución:** 2026-11-27T12:49:22
 - **Fuente analizada:** `data/clean/mart_monitor_extorsion.parquet` (`9,460` registros distrito–año)
 - **Regla metodológica temporal:** Las medidas estadísticas agregadas de sección 2 se calculan sobre los **4 años cerrados (2022–2025, `7,568` filas)** para no distorsionar los promedios con `2026` (año parcial: SIDPOL ene–mar, MEF ene–oct).
 
 ## 1. Evolución Temporal Nacional (2022–2026)
 
-| Año | Estado corte | Denuncias Extorsión | Distritos afectados (>0) | PIM PP 0030 (S/) | Devengado PP 0030 (S/) | % Ejecución | Serenos (RENAMU) | Cámaras op. |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2022 | Año cerrado | 16,350 | 528 | 1,525,851,696.00 | 1,263,379,589.74 | 82.80% | 34,548 | 12,182 |
-| 2023 | Año cerrado | 22,681 | 651 | 1,741,530,408.00 | 1,467,282,203.21 | 84.25% | 37,006 | 14,722 |
-| 2024 | Año cerrado | 22,370 | 609 | 2,051,842,116.00 | 1,820,948,382.04 | 88.75% | 39,591 | 16,491 |
-| 2025 | Año cerrado | 26,769 | 660 | 2,191,637,681.00 | 2,013,206,522.09 | 91.86% | 42,333 | 19,737 |
-| 2026 | Parcial (MEF m10 / SIDPOL m3) | 3,891 | 361 | 2,389,131,152.00 | 1,716,812,791.77 | 71.86% | N/D (2026) | N/D (2026) |
+| Año | Estado corte | Denuncias Extorsión | Distritos afectados (>0) | PIM PP 0030 (S/) | Devengado PP 0030 (S/) | % Ejecución | Serenos (RENAMU) | Patrullas op. | Cámaras op. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022 | Año cerrado | 16,350 | 528 | 1,525,851,696.00 | 1,263,379,589.74 | 82.80% | 34,548 | 6,306 | 12,182 |
+| 2023 | Año cerrado | 22,681 | 651 | 1,741,530,408.00 | 1,467,282,203.21 | 84.25% | 37,006 | 6,173 | 14,722 |
+| 2024 | Año cerrado | 22,370 | 609 | 2,051,842,116.00 | 1,820,948,382.04 | 88.75% | 39,591 | 6,852 | 16,491 |
+| 2025 | Año cerrado | 26,769 | 660 | 2,191,637,681.00 | 2,013,206,522.09 | 91.86% | 42,333 | 7,940 | 19,737 |
+| 2026 | Parcial (MEF m10 / SIDPOL m3) | 3,891 | 361 | 2,389,131,152.00 | 1,716,812,791.77 | 71.86% | N/D (2026) | N/D (2026) | N/D (2026) |
 
 ![Evolución temporal 2022-2026](figures/fig01_evolucion_temporal_2022_2026.png)
 
@@ -29,8 +29,9 @@
 | Devengado PP 0030 (S/) | 7,568 | 867,444.07 | 57,918.74 | 0.00 | 86,128,814.18 | 3,755,451.02 | 8,499.14 | 329,758.52 | 321,259.38 | 811,647.60 | 1,102 |
 | % Ejecución PP 0030 | 6,915 | 85.82 | 94.67 | 0.00 | 100.00 | 22.32 | 83.73 | 99.43 | 15.70 | 122.97 | 0 |
 | Devengado PP 0030 per cápita (S/) | 7,564 | 38.60 | 16.61 | 0.00 | 1,687.12 | 82.53 | 4.19 | 39.33 | 35.14 | 92.04 | 681 |
-| Serenos x10k hab (RENAMU) | 7,547 | 11.89 | 6.65 | 0.00 | 592.11 | 23.35 | 0.00 | 14.37 | 14.37 | 35.93 | 520 |
-| Cámaras operativas x10k hab (RENAMU) | 7,547 | 4.47 | 0.00 | 0.00 | 489.36 | 16.83 | 0.00 | 1.54 | 1.54 | 3.86 | 1,545 |
+| Serenos x100k hab (RENAMU) | 7,547 | 118.86 | 66.50 | 0.00 | 5,921.05 | 233.50 | 0.00 | 143.72 | 143.72 | 359.31 | 520 |
+| Patrullas op. x100k hab (RENAMU) | 7,547 | 43.61 | 11.24 | 0.00 | 1,913.88 | 100.85 | 0.00 | 42.94 | 42.94 | 107.34 | 812 |
+| Cámaras activas x100k hab (RENAMU) | 7,547 | 44.69 | 0.00 | 0.00 | 4,893.62 | 168.25 | 0.00 | 15.43 | 15.43 | 38.58 | 1,545 |
 
 ### 2.2 Corte anual cerrado 2025 (`N = 1,892` distritos — incluye SUNAT corte único)
 
@@ -42,8 +43,9 @@
 | Devengado PP 0030 (S/) | 1,892 | 1,064,062.64 | 65,519.80 | 0.00 | 86,128,814.18 | 4,481,281.95 | 10,493.75 | 373,880.75 | 363,387.00 | 918,961.24 | 273 |
 | % Ejecución PP 0030 | 1,776 | 86.68 | 94.67 | 0.00 | 100.00 | 21.28 | 85.62 | 99.14 | 13.52 | 119.43 | 0 |
 | Devengado PP 0030 per cápita (S/) | 1,892 | 44.18 | 19.05 | 0.00 | 1,627.50 | 94.68 | 5.29 | 45.18 | 39.89 | 105.02 | 168 |
-| Serenos x10k hab (RENAMU) | 1,891 | 12.00 | 7.10 | 0.00 | 418.57 | 21.28 | 0.00 | 15.06 | 15.06 | 37.66 | 120 |
-| Cámaras operativas x10k hab (RENAMU) | 1,891 | 6.53 | 0.00 | 0.00 | 489.36 | 23.14 | 0.00 | 4.46 | 4.46 | 11.16 | 279 |
+| Serenos x100k hab (RENAMU) | 1,891 | 119.96 | 71.00 | 0.00 | 4,185.69 | 212.80 | 0.00 | 150.64 | 150.64 | 376.60 | 120 |
+| Patrullas op. x100k hab (RENAMU) | 1,891 | 55.10 | 17.19 | 0.00 | 1,526.72 | 119.33 | 0.00 | 54.32 | 54.32 | 135.80 | 195 |
+| Cámaras activas x100k hab (RENAMU) | 1,891 | 65.29 | 0.00 | 0.00 | 4,893.62 | 231.45 | 0.00 | 44.64 | 44.64 | 111.60 | 279 |
 | Empresas jurídicas RUC20 x1k hab | 1,892 | 12.35 | 8.44 | 0.00 | 321.53 | 15.99 | 5.12 | 14.14 | 9.02 | 27.66 | 139 |
 
 *(Nota: Los atípicos detectados vía `Q3 + 1.5*IQR` se documentan sin eliminarse porque corresponden a fenómenos reales concentrados en distritos urbanos críticos y jurisdicciones de alto presupuesto por canon. `empresas_juridicas_x1k_hab` se reporta únicamente en el corte 2025 para no repetir 4 veces la fotografía única de SUNAT).*
@@ -93,6 +95,16 @@
 - **Correlación SUNAT en distritos urbanos (`>= 20,000` hab., `N = 295`):** volúmenes `Spearman rho = 0.6427` (`Pearson r = 0.6622`); tasas per cápita `Spearman rho = 0.2265` (`Pearson r = 0.1009`).
 - **Peso del PP 0030 sobre el PIM total municipal (2025):** mediana nacional **0.80%** (ponderado nacional **4.09%**); en urbanos >=20k hab.: mediana **4.39%** (ponderado **6.03%**).
 
+### 3.2 Capacidad Operativa Municipal por 100,000 hab. (RENAMU 2025 — sin datos PNP posteriores a 2017)
+
+Al no existir datos públicos recientes del Censo Nacional de Comisarías PNP (publicado solo hasta 2017 y hoy interno del Mininter), la capacidad operativa se mide exclusivamente con infraestructura municipal RENAMU 2025: **42,333 serenos**, **7,940 patrullas operativas** (`3,301` autos/camionetas + `4,639` motos), **19,737 cámaras activas** y **602 centrales de videovigilancia operativas** (con `86` de `295` ciudades con `0` centrales operativas).
+
+| Indicador municipal x100k hab. (Urbanos >=20k, N=295) | Mediana alta tasa (>=med) | Mediana baja tasa (<med) | Spearman vs. tasa extorsión | Ciudades con 0 unidades |
+| --- | --- | --- | --- | --- |
+| Serenos x100k hab. | 102.14 | 80.34 | 0.2427 | 7 |
+| Patrullas op. (autos+motos) x100k hab. | 17.16 | 14.07 | 0.1679 | 8 |
+| Cámaras activas x100k hab. | 41.72 | 27.68 | 0.1142 | 73 |
+
 ![Ranking departamental 2025](figures/fig03_ranking_departamental_2025.png)
 
 ## 4. Top 15 Distritos Críticos en 2025 (Volumen y Tasa en >=20,000 hab.)
@@ -119,23 +131,23 @@
 
 ### 4.2 Por tasa por 100,000 hab. (distritos urbanos >=20,000 hab., 2025)
 
-| UBIGEO | Distrito | Departamento | Población | Denuncias | Tasa x100k | Devengado/hab (S/) | Serenos x10k hab |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 150101 | LIMA | LIMA | 265,503 | 1,589 | 598.49 | 258.68 | 37.25 |
-| 200601 | SULLANA | PIURA | 198,198 | 1,033 | 521.20 | 46.17 | 10.65 |
-| 130208 | CASA GRANDE | LA LIBERTAD | 29,984 | 139 | 463.58 | 255.19 | 6.00 |
-| 021808 | SANTA | ÁNCASH | 24,031 | 104 | 432.77 | 99.89 | 18.31 |
-| 130401 | CHEPEN | LA LIBERTAD | 50,115 | 215 | 429.01 | 45.18 | 7.98 |
-| 240301 | ZARUMILLA | TUMBES | 28,414 | 108 | 380.09 | 326.58 | 13.02 |
-| 131201 | VIRU | LA LIBERTAD | 61,934 | 223 | 360.06 | 114.26 | 10.49 |
-| 130702 | GUADALUPE | LA LIBERTAD | 46,402 | 166 | 357.74 | 25.25 | 8.62 |
-| 130101 | TRUJILLO | LA LIBERTAD | 359,982 | 1,277 | 354.74 | 33.55 | 20.56 |
-| 240101 | TUMBES | TUMBES | 121,016 | 383 | 316.49 | 37.22 | 5.29 |
-| 131202 | CHAO | LA LIBERTAD | 44,915 | 140 | 311.70 | 55.08 | 13.58 |
-| 130102 | EL PORVENIR | LA LIBERTAD | 134,258 | 413 | 307.62 | 36.17 | 5.06 |
-| 130704 | PACASMAYO | LA LIBERTAD | 34,340 | 104 | 302.85 | 30.76 | 9.61 |
-| 130205 | PAIJAN | LA LIBERTAD | 30,960 | 93 | 300.39 | 20.08 | 5.17 |
-| 130402 | PACANGA | LA LIBERTAD | 26,986 | 80 | 296.45 | 24.18 | 8.89 |
+| UBIGEO | Distrito | Departamento | Población | Denuncias | Tasa x100k | Dev/hab (S/) | Serenos x100k | Patrullas x100k | Cámaras x100k |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 150101 | LIMA | LIMA | 265,503 | 1,589 | 598.49 | 258.68 | 372.50 | 66.67 | 65.54 |
+| 200601 | SULLANA | PIURA | 198,198 | 1,033 | 521.20 | 46.17 | 106.46 | 10.60 | 18.67 |
+| 130208 | CASA GRANDE | LA LIBERTAD | 29,984 | 139 | 463.58 | 255.19 | 60.03 | 13.34 | 80.04 |
+| 021808 | SANTA | ÁNCASH | 24,031 | 104 | 432.77 | 99.89 | 183.10 | 12.48 | 0.00 |
+| 130401 | CHEPEN | LA LIBERTAD | 50,115 | 215 | 429.01 | 45.18 | 79.82 | 17.96 | 67.84 |
+| 240301 | ZARUMILLA | TUMBES | 28,414 | 108 | 380.09 | 326.58 | 130.22 | 42.23 | 0.00 |
+| 131201 | VIRU | LA LIBERTAD | 61,934 | 223 | 360.06 | 114.26 | 104.95 | 6.46 | 0.00 |
+| 130702 | GUADALUPE | LA LIBERTAD | 46,402 | 166 | 357.74 | 25.25 | 86.20 | 10.78 | 0.00 |
+| 130101 | TRUJILLO | LA LIBERTAD | 359,982 | 1,277 | 354.74 | 33.55 | 205.57 | 20.28 | 12.78 |
+| 240101 | TUMBES | TUMBES | 121,016 | 383 | 316.49 | 37.22 | 52.89 | 8.26 | 8.26 |
+| 131202 | CHAO | LA LIBERTAD | 44,915 | 140 | 311.70 | 55.08 | 135.81 | 46.76 | 13.36 |
+| 130102 | EL PORVENIR | LA LIBERTAD | 134,258 | 413 | 307.62 | 36.17 | 50.65 | 7.45 | 48.41 |
+| 130704 | PACASMAYO | LA LIBERTAD | 34,340 | 104 | 302.85 | 30.76 | 96.10 | 26.21 | 64.07 |
+| 130205 | PAIJAN | LA LIBERTAD | 30,960 | 93 | 300.39 | 20.08 | 51.68 | 16.15 | 0.00 |
+| 130402 | PACANGA | LA LIBERTAD | 26,986 | 80 | 296.45 | 24.18 | 88.94 | 18.53 | 0.00 |
 
 ![Dispersión riesgo vs gasto 2025](figures/fig04_riesgo_vs_gasto_distritos_2025.png)
 

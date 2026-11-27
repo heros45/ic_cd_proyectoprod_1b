@@ -49,10 +49,11 @@ RISK_WEIGHTS = {
     "empresas_juridicas_x1k_hab": 0.10,
 }
 CAPACITY_WEIGHTS = {
-    "devengado_pp0030_per_capita": 0.45,
+    "devengado_pp0030_per_capita": 0.40,
     "pct_ejecucion_pp0030": 0.15,
-    "serenos_x10k_hab": 0.25,
-    "camaras_op_x10k_hab": 0.15,
+    "serenos_x100k_hab": 0.20,
+    "patrullas_op_x100k_hab": 0.10,
+    "camaras_op_x100k_hab": 0.15,
 }
 THRESHOLDS = {
     "high_risk": 75.0,
@@ -182,14 +183,16 @@ def build_priority_table(df: pd.DataFrame) -> pd.DataFrame:
 
     m["pct_gasto_pp0030_hab"] = pct_rank_series(m["devengado_pp0030_per_capita"])
     m["pct_ejecucion_pp0030_rank"] = pct_rank_series(m["pct_ejecucion_pp0030"])
-    m["pct_serenos_hab"] = pct_rank_series(m["serenos_x10k_hab"])
-    m["pct_camaras_hab"] = pct_rank_series(m["camaras_op_x10k_hab"])
+    m["pct_serenos_hab"] = pct_rank_series(m["serenos_x100k_hab"])
+    m["pct_patrullas_hab"] = pct_rank_series(m["patrullas_op_x100k_hab"])
+    m["pct_camaras_hab"] = pct_rank_series(m["camaras_op_x100k_hab"])
 
     m["indice_capacidad_respuesta"] = (
         CAPACITY_WEIGHTS["devengado_pp0030_per_capita"] * m["pct_gasto_pp0030_hab"]
         + CAPACITY_WEIGHTS["pct_ejecucion_pp0030"] * m["pct_ejecucion_pp0030_rank"]
-        + CAPACITY_WEIGHTS["serenos_x10k_hab"] * m["pct_serenos_hab"]
-        + CAPACITY_WEIGHTS["camaras_op_x10k_hab"] * m["pct_camaras_hab"]
+        + CAPACITY_WEIGHTS["serenos_x100k_hab"] * m["pct_serenos_hab"]
+        + CAPACITY_WEIGHTS["patrullas_op_x100k_hab"] * m["pct_patrullas_hab"]
+        + CAPACITY_WEIGHTS["camaras_op_x100k_hab"] * m["pct_camaras_hab"]
     ).round(2)
 
     brechas: list[float | None] = []
@@ -226,8 +229,12 @@ def build_priority_table(df: pd.DataFrame) -> pd.DataFrame:
         "tiene_registro_renamu",
         "serenos_total",
         "serenos_x10k_hab",
+        "serenos_x100k_hab",
+        "patrullas_operativas",
+        "patrullas_op_x100k_hab",
         "camaras_operativas",
         "camaras_op_x10k_hab",
+        "camaras_op_x100k_hab",
         "indice_exposicion_riesgo",
         "indice_capacidad_respuesta",
         "indice_brecha_prioridad",
@@ -310,7 +317,7 @@ def write_phase6_md(audit: dict[str, Any], out_path: Path) -> None:
         [
             ["Enfoque metodológico", "Modelo compuesto multicriterio por rangos porcentuales (0–100) calculados **estrictamente sobre valores positivos (`s > 0`)**, evitando el sesgo por ~65% de ceros y manteniendo robustez frente a valores extremos (`outliers` IQR)."],
             ["Índice de Exposición (`0–100`)", f"`{int(rw['tasa_extorsion_x100k']*100)}%` tasa extorsión x100k (2025) + `{int(rw['denuncias_extorsion']*100)}%` volumen absoluto de denuncias (2025) + `{int(rw['crecimiento_2022_2025']*100)}%` crecimiento 2022→2025 + `{int(rw['empresas_juridicas_x1k_hab']*100)}%` densidad de empresas jurídicas RUC20 x1k hab."],
-            ["Índice de Capacidad (`0–100`)", f"`{int(cw['devengado_pp0030_per_capita']*100)}%` devengado PP 0030 per cápita + `{int(cw['pct_ejecucion_pp0030']*100)}%` % ejecución PP 0030 (peso acotado para no sobrepremiar ejecuciones de presupuestos ínfimos) + `{int(cw['serenos_x10k_hab']*100)}%` serenos x10k hab + `{int(cw['camaras_op_x10k_hab']*100)}%` cámaras operativas x10k hab (RENAMU 2025)."],
+            ["Índice de Capacidad (`0–100`)", f"`{int(cw['devengado_pp0030_per_capita']*100)}%` devengado PP 0030 per cápita + `{int(cw['pct_ejecucion_pp0030']*100)}%` % ejecución PP 0030 + `{int(cw['serenos_x100k_hab']*100)}%` serenos x100k hab + `{int(cw['patrullas_op_x100k_hab']*100)}%` patrullas op. (autos+motos) x100k hab + `{int(cw['camaras_op_x100k_hab']*100)}%` cámaras activas x100k hab (RENAMU 2025; sin datos PNP posteriores a 2017)."],
             ["Índice de Brecha", f"`indice_exposicion_riesgo - {th['gap_weight_capacity']:.2f} * indice_capacidad_respuesta` (positivo elevado indica alta exposición sin respaldo presupuestal/operativo equivalente)."],
             ["Regla de clasificación", f"`Critico - Alta Brecha` (exposición >={int(th['high_risk'])} y capacidad <{int(th['low_capacity'])}); `Riesgo Alto con Capacidad Activa` (exposición >={int(th['high_risk'])} y capacidad >={int(th['low_capacity'])}); `Seguimiento Focalizado` ({int(th['moderate_risk'])}–{int(th['high_risk'])}); `Bajo Riesgo Relativo` (<{int(th['moderate_risk'])}); `Requiere Revision` (falta población o RENAMU)."],
         ],
@@ -343,7 +350,7 @@ def write_phase6_md(audit: dict[str, Any], out_path: Path) -> None:
     add(md_table(
         [
             "UBIGEO", "Distrito", "Departamento", "Categoría", "Población 2025", "Denuncias 2025",
-            "Tasa x100k", "Dev/hab (S/)", "% Ejec. PP0030", "Serenos x10k",
+            "Tasa x100k", "Dev/hab (S/)", "% Ejec. PP0030", "Serenos x100k", "Patrullas x100k", "Cám. x100k",
             "Exposición", "Capacidad", "Brecha", "2026 m3",
         ],
         [
@@ -352,9 +359,9 @@ def write_phase6_md(audit: dict[str, Any], out_path: Path) -> None:
                 fmt_num(int(r["poblacion_2025"])), fmt_num(int(r["denuncias_extorsion_2025"])),
                 fmt_num(r["tasa_extorsion_x100k_2025"]), fmt_num(r["devengado_pp0030_per_capita_2025"]),
                 f"{fmt_num(r['pct_ejecucion_pp0030_2025'])}%" if pd.notna(r["pct_ejecucion_pp0030_2025"]) else "Sin PIM",
-                fmt_num(r["serenos_x10k_hab"]), fmt_num(r["indice_exposicion_riesgo"]),
-                fmt_num(r["indice_capacidad_respuesta"]), fmt_num(r["indice_brecha_prioridad"]),
-                fmt_num(int(r["denuncias_extorsion_2026_m3"])),
+                fmt_num(r["serenos_x100k_hab"]), fmt_num(r["patrullas_op_x100k_hab"]), fmt_num(r["camaras_op_x100k_hab"]),
+                fmt_num(r["indice_exposicion_riesgo"]), fmt_num(r["indice_capacidad_respuesta"]),
+                fmt_num(r["indice_brecha_prioridad"]), fmt_num(int(r["denuncias_extorsion_2026_m3"])),
             ]
             for r in audit["top20_urbano_mayor_brecha"]
         ],
@@ -383,7 +390,7 @@ def write_phase6_md(audit: dict[str, Any], out_path: Path) -> None:
     add(md_table(
         [
             "UBIGEO", "Distrito", "Departamento", "Población 2025", "Denuncias 2025",
-            "Tasa x100k", "Dev/hab (S/)", "% Ejec. PP0030", "Serenos x10k", "Brecha",
+            "Tasa x100k", "Dev/hab (S/)", "% Ejec. PP0030", "Serenos x100k", "Patrullas x100k", "Cám. x100k", "Brecha",
         ],
         [
             [
@@ -391,7 +398,8 @@ def write_phase6_md(audit: dict[str, Any], out_path: Path) -> None:
                 fmt_num(int(r["poblacion_2025"])), fmt_num(int(r["denuncias_extorsion_2025"])),
                 fmt_num(r["tasa_extorsion_x100k_2025"]), fmt_num(r["devengado_pp0030_per_capita_2025"]),
                 f"{fmt_num(r['pct_ejecucion_pp0030_2025'])}%" if pd.notna(r["pct_ejecucion_pp0030_2025"]) else "Sin PIM",
-                fmt_num(r["serenos_x10k_hab"]), fmt_num(r["indice_brecha_prioridad"]),
+                fmt_num(r["serenos_x100k_hab"]), fmt_num(r["patrullas_op_x100k_hab"]), fmt_num(r["camaras_op_x100k_hab"]),
+                fmt_num(r["indice_brecha_prioridad"]),
             ]
             for r in audit["top10_pequenos_alta_brecha"]
         ],

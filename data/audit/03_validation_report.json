@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26T21:21:22",
-  "elapsed_sec": 31.22,
+  "generated_at": "2026-11-27T12:49:15",
+  "elapsed_sec": 28.4,
   "overall_status": "PASS",
   "uniqueness": {
     "primary_keys": [
@@ -361,11 +361,28 @@
         "rule": "camaras_operativas >= 0 (cuando existe RENAMU)",
         "violations": 0,
         "status": "PASS"
+      },
+      {
+        "rule": "patrullas_operativas >= 0 (cuando existe RENAMU)",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "autos_camionetas_operativos >= 0 (cuando existe RENAMU)",
+        "violations": 0,
+        "status": "PASS"
+      },
+      {
+        "rule": "motos_operativas >= 0 (cuando existe RENAMU)",
+        "violations": 0,
+        "status": "PASS"
       }
     ],
     "warnings": {
       "devengado_gt_pim_pp0030_cases": 0,
       "renamu_camaras_operativas_gt_total_cases": 0,
+      "renamu_autos_operativos_gt_total_cases": 0,
+      "renamu_motos_operativas_gt_total_cases": 0,
       "population_null_new_districts": [
         {
           "ubigeo": "130112",

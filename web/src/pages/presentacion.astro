@@ -17,6 +17,7 @@ const critUrb2 = critUrb[1] ?? topUrb[1];
 const critRow = resumen.category_summary.find((c) => c.categoria_prioridad === "Critico - Alta Brecha")!;
 const altoRow = resumen.category_summary.find((c) => c.categoria_prioridad === "Riesgo Alto con Capacidad Activa")!;
 const urbanGap = resumen.urban_gap_2025;
+const opCap = resumen.operational_capacity_2025;
 const sunCorr = resumen.sunat_correlation_2025;
 const q1 = sunCorr.urban_quartiles.find((q) => q.quartile === "Q1")!;
 const q4 = sunCorr.urban_quartiles.find((q) => q.quartile === "Q4")!;
@@ -132,7 +133,7 @@ const SLIDES = [
               <div class="slide-box">
                 <h4>Objetivo General</h4>
                 <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">
-                  Elaborar y validar un monitor analítico interactivo que integre denuncias policiales (SIDPOL), población (INEI), capacidad de serenazgo (RENAMU), ejecución presupuestal (MEF PP 0030) y empresas formales (SUNAT), para identificar distritos con desbalance crítico y orientar la asignación presupuestal.
+                  Elaborar y validar un monitor analítico interactivo que integre denuncias policiales (SIDPOL), población (INEI), capacidad operativa municipal (RENAMU: serenos, patrullas y cámaras por 100k hab., al no haber Censo PNP público posterior a 2017), ejecución presupuestal (MEF PP 0030) y empresas formales (SUNAT), para priorizar distritos y orientar el gasto público.
                 </p>
               </div>
             </div>
@@ -295,8 +296,8 @@ const SLIDES = [
               <div class="slide-box">
                 <ul>
                   <li><strong>Brecha urbana comprobada:</strong> <strong>{urbanGap.high_risk_low_spend} de {urbanGap.total_urban}</strong> distritos urbanos (&ge;20k hab.) superan la mediana de extorsión con gasto PP 0030/hab bajo la mediana.</li>
+                  <li><strong>Capacidad municipal (RENAMU 2025):</strong> <strong>{opCap.national_totals.serenos_total.toLocaleString("es-PE")}</strong> serenos, <strong>{opCap.national_totals.patrullas_operativas.toLocaleString("es-PE")}</strong> patrullas y <strong>{opCap.national_totals.camaras_operativas.toLocaleString("es-PE")}</strong> cámaras activas; sin embargo, <strong>{opCap.urban_zero_deficits.camaras_zero} de {opCap.urban_n}</strong> ciudades tienen <strong>0</strong> cámaras activas.</li>
                   <li><strong>Contraste Norte vs. Sur (2025):</strong> el <strong>Sur</strong> invierte <strong>+{Number(pctSurSobreNorte).toFixed(2)}%</strong> más por vecino (<code>S/ {macroSur.devengado_pp0030_per_capita.toFixed(2)}</code> vs. <code>S/ {macroNorte.devengado_pp0030_per_capita.toFixed(2)}</code>) y registra una tasa <strong>{Number(ratioNorteSur).toFixed(2)}&times; menor</strong> (<code>{macroSur.tasa_extorsion_x100k.toFixed(2)}</code> vs. <code>{macroNorte.tasa_extorsion_x100k.toFixed(2)}</code> x100k).</li>
-                  <li><strong>Atípicos preservados (IQR):</strong> no se eliminaron porque representan focos críticos reales (Lima Cercado, SJL, Trujillo, Sullana).</li>
                 </ul>
               </div>
             </div>
@@ -321,7 +322,7 @@ const SLIDES = [
                   <h4>Modelo compuesto de brecha (0–100, percentiles sobre s &gt; 0)</h4>
                   <ul>
                     <li><strong>Exposición:</strong> {Math.round(rw.tasa_extorsion_x100k * 100)}% tasa + {Math.round(rw.denuncias_extorsion * 100)}% volumen + {Math.round(rw.crecimiento_2022_2025 * 100)}% crecimiento 22–25 + {Math.round(rw.empresas_juridicas_x1k_hab * 100)}% RUC 20*.</li>
-                    <li><strong>Capacidad:</strong> {Math.round(cw.devengado_pp0030_per_capita * 100)}% devengado/hab + {Math.round(cw.pct_ejecucion_pp0030 * 100)}% % ejec. + {Math.round(cw.serenos_x10k_hab * 100)}% serenos + {Math.round(cw.camaras_op_x10k_hab * 100)}% cámaras.</li>
+                    <li><strong>Capacidad municipal:</strong> {Math.round(cw.devengado_pp0030_per_capita * 100)}% devengado/hab + {Math.round(cw.pct_ejecucion_pp0030 * 100)}% % ejec. + {Math.round(cw.serenos_x100k_hab * 100)}% serenos x100k + {Math.round(cw.patrullas_op_x100k_hab * 100)}% patrullas x100k + {Math.round(cw.camaras_op_x100k_hab * 100)}% cámaras x100k.</li>
                     <li><strong>{critRow.n_distritos} distritos</strong> en <code>Critico - Alta Brecha</code>; <strong>{altoRow.n_distritos}</strong> en <code>Riesgo Alto con Capacidad Activa</code>.</li>
                   </ul>
                 </div>
@@ -346,8 +347,8 @@ const SLIDES = [
                 <h4>Guion de demostración paso a paso</h4>
                 <ul>
                   <li><strong>1. Mapa multianual y Estacionalidad Mensual:</strong> alternar año (<code>2022–2026*</code>) y métrica en el mapa, hacer clic en <strong>LA LIBERTAD</strong> para abrir sus polígonos distritales y mostrar en <em>Estacionalidad Mensual</em> las denuncias SIDPOL frente al devengado PP 0030 (<code>MES_EJE 1..12</code>).</li>
-                  <li><strong>2. Explorador Gerencial (&ge;20k hab.):</strong> mostrar en <em>Mejora vs. Empeora</em> y <em>Cuadrante Brecha</em> a <strong>{topUrb[0].distrito_nombre}</strong> y <strong>{topUrb[1].distrito_nombre}</strong> (<code>Critico - Alta Brecha</code>) frente a <strong>TRUJILLO</strong> (<code>76.35%</code> ejecución, <em>Problema de ejecución</em>).</li>
-                  <li><strong>3. Ficha y evolución anual 2022–2026*:</strong> revisar <code>PIM Total Distrito</code>, <code>% PP 0030</code>, <code>Diagnóstico gerencial</code> y la tabla de evolución anual <code>2022–2026*</code> con referencia departamental en la ficha lateral.</li>
+                  <li><strong>2. Explorador Gerencial (&ge;20k hab.):</strong> mostrar en <em>Mejora vs. Empeora</em> y <em>Cuadrante Brecha</em> a <strong>{topUrb[0].distrito_nombre}</strong>, <strong>{topUrb[1].distrito_nombre}</strong> y <strong>TRUJILLO</strong> (<code>76.35%</code> ejecución, <em>Problema de ejecución</em> en <code>Critico - Alta Brecha</code>).</li>
+                  <li><strong>3. Ficha y evolución anual 2022–2026*:</strong> revisar <code>PIM Total Distrito</code>, <code>% PP 0030</code>, capacidad municipal por 100k hab. (serenos, patrullas y cámaras activas) y evolución <code>2022–2026*</code>.</li>
                 </ul>
               </div>
               <div class="slide-box">
@@ -401,7 +402,7 @@ const SLIDES = [
                   </tr>
                   <tr>
                     <td><strong>Reglas de negocio y paridad DuckDB–Parquet</strong></td>
-                    <td>10 reglas críticas + conteo 8 Parquets</td>
+                    <td>13 reglas críticas + conteo 8 Parquets</td>
                     <td><span class="badge badge-bajo">PASS (0 violaciones)</span></td>
                   </tr>
                   <tr>
@@ -455,8 +456,8 @@ const SLIDES = [
               <div class="slide-box">
                 <h4>Logros y limitaciones asumidas</h4>
                 <ul>
-                  <li><strong>Logro central:</strong> pipeline trazable que integra {resumen.storage.raw_total_gb_dec} GB con cuadre S/ {resumen.max_abs_diff_soles.toFixed(2)}, mapas distritales y priorización de 1,892 distritos.</li>
-                  <li><strong>Limitación 1 (Cifra negra):</strong> SIDPOL solo mide delitos denunciados formalmente.</li>
+                  <li><strong>Logro central:</strong> pipeline trazable que integra {resumen.storage.raw_total_gb_dec} GB con cuadre S/ {resumen.max_abs_diff_soles.toFixed(2)}, capacidades municipales x100k hab. y priorización de 1,892 distritos.</li>
+                  <li><strong>Limitación 1 (Cifra negra y PNP):</strong> SIDPOL solo mide denuncias formales; el Censo de Comisarías PNP público solo llega a 2017 (hoy interno del Mininter), acotando el análisis operativo a municipios (RENAMU).</li>
                   <li><strong>Limitación 2 (SUNAT):</strong> <code>RUC 10*</code> enmascarado (99.96%); se usa <code>RUC 20*</code> sobre población fija 2025.</li>
                   <li><strong>Limitación 3 (Denominador pequeño):</strong> separar urbanos (&ge;20k) de rurales (&lt;20k).</li>
                 </ul>
@@ -465,7 +466,7 @@ const SLIDES = [
                 <h4>Mejoras futuras</h4>
                 <ul>
                   <li>Usar <strong>ENAPRES</strong> solo como referencia de contexto departamental (no tiene representatividad en ~1,892 distritos).</li>
-                  <li>Cruzar <strong>Censo Nacional de Comisarías</strong> (efectivos y patrulleros PNP por distrito).</li>
+                  <li>Gestionar acceso interinstitucional al registro interno del <strong>Mininter / PNP</strong> (efectivos y patrulleros policiales) para complementar RENAMU municipal.</li>
                   <li>Validar usabilidad de la vista distrital interactiva (ya implementada en los 25 dptos.) con un perfil municipal / CODISEC.</li>
                 </ul>
                 <div style="margin-top:12px;">
@@ -563,7 +564,7 @@ const SLIDES = [
         <details class="faq-item">
           <summary>9. ¿El índice de la Fase 6 es Machine Learning / IA? ¿Por qué percentiles ponderados?</summary>
           <div class="faq-answer">
-            <p>No es un modelo de IA predictiva de caja negra (tampoco exigido en el Módulo I), sino un <strong>índice compuesto determinista por percentiles sobre valores positivos (<code>s &gt; 0</code>)</strong> (<code>exposicion - 0.65 * capacidad</code>) verificado con 8/8 pruebas unitarias. Con {Math.round(cw.devengado_pp0030_per_capita * 100)}% devengado/hab y {Math.round(cw.pct_ejecucion_pp0030 * 100)}% ejecución en capacidad, evita sobrepremiar ejecuciones de presupuestos mínimos y permite auditar exactamente los <strong>{critRow.n_distritos} distritos</strong> en <code>Critico - Alta Brecha</code>.</p>
+            <p>No es un modelo de IA predictiva de caja negra (tampoco exigido en el Módulo I), sino un <strong>índice compuesto determinista por percentiles sobre valores positivos (<code>s &gt; 0</code>)</strong> (<code>exposicion - 0.65 * capacidad</code>) verificado con 8/8 pruebas unitarias. En capacidad municipal pondera {Math.round(cw.devengado_pp0030_per_capita * 100)}% devengado/hab, {Math.round(cw.pct_ejecucion_pp0030 * 100)}% ejecución, {Math.round(cw.serenos_x100k_hab * 100)}% serenos, {Math.round(cw.patrullas_op_x100k_hab * 100)}% patrullas op. y {Math.round(cw.camaras_op_x100k_hab * 100)}% cámaras activas por 100k hab., auditando exactamente los <strong>{critRow.n_distritos} distritos</strong> en <code>Critico - Alta Brecha</code>.</p>
           </div>
         </details>
 
@@ -578,7 +579,7 @@ const SLIDES = [
           <summary>11. ¿Por qué no se usaron ENAPRES ni ENAHO a nivel distrital, y cómo se trata la cifra negra?</summary>
           <div class="faq-answer">
             <p><strong>ENAPRES y ENAHO no tienen representatividad estadística para los ~1,892 distritos</strong> (solo a nivel departamental/urbano); imputar un dato de encuesta regional a cada distrito generaría falacia ecológica. Por eso la matriz distrital solo integra registros con cobertura distrital real (SIDPOL, MEF, Población INEI, RENAMU y SUNAT).</p>
-            <p>La <strong>cifra negra</strong> (subregistro de denuncias en SIDPOL) obliga a leer un <code>0</code> como ausencia de denuncia registrada, no necesariamente de delito; si se usa ENAPRES, debe quedar solo como <strong>dato de contexto departamental</strong>, mientras a nivel distrital la mejora válida es cruzar el <strong>Censo Nacional de Comisarías PNP</strong>.</p>
+            <p>La <strong>cifra negra</strong> (subregistro de denuncias en SIDPOL) obliga a leer un <code>0</code> como ausencia de denuncia registrada, no necesariamente de delito; si se usa ENAPRES, debe quedar solo como <strong>dato de contexto departamental</strong>. A nivel distrital se integró toda la capacidad municipal pública disponible (RENAMU: serenos, patrullas y cámaras), ya que el <strong>Censo Nacional de Comisarías PNP</strong> público solo llegó hasta 2017 y actualmente lo gestiona internamente el Mininter.</p>
           </div>
         </details>
 
@@ -610,23 +611,23 @@ const SLIDES = [
           <summary>15. ¿Cuáles son las principales limitaciones del proyecto?</summary>
           <div class="faq-answer">
             <p>1) <strong>Cifra negra:</strong> SIDPOL solo registra denuncias formales; un 0 no descarta delito oculto. 2) <strong>SUNAT <code>RUC 10*</code>:</strong> el 99.96% viene con UBIGEO enmascarado, por lo que usamos tejido jurídico <code>RUC 20*</code> sobre población fija 2025. 3) <strong>Cortes 2026* parciales:</strong> SIDPOL llega a marzo, MEF a octubre y sin RENAMU 2026.</p>
-            <p>4) <strong>Sin representatividad distrital en encuestas ni PBI/pobreza reciente:</strong> ENAPRES/ENAHO solo son departamentales/urbanas, INEI no publica PBI distrital y el Mapa de Pobreza Distrital es de 2018. 5) <strong>Sin capacidad policial PNP:</strong> RENAMU solo mide serenazgo municipal (en <code>es_capital_provincial</code> el gasto MEF refleja también alcance provincial). 6) <strong>Microdistritos (&lt;20k)</strong> sensibles en tasas y el caso <code>160405</code> en revisión.</p>
+            <p>4) <strong>Sin representatividad distrital en encuestas ni PBI/pobreza reciente:</strong> ENAPRES/ENAHO solo son departamentales/urbanas, INEI no publica PBI distrital y el Mapa de Pobreza Distrital es de 2018. 5) <strong>Solo capacidad municipal (sin datos PNP posteriores a 2017):</strong> RENAMU mide serenos, patrullas y cámaras municipales porque el Censo de Comisarías PNP público cerró en 2017 y ahora es registro interno del Mininter (además, en <code>es_capital_provincial</code> el gasto MEF refleja alcance provincial). 6) <strong>Microdistritos (&lt;20k)</strong> sensibles en tasas y el caso <code>160405</code> en revisión.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>16. ¿Los datos recopilados son suficientes para cumplir el objetivo planteado?</summary>
           <div class="faq-answer">
-            <p><strong>Sí, para el objetivo diagnóstico y presupuestal municipal del Módulo I:</strong> cubren el 100% de los <strong>1,892 distritos</strong> en ventana cerrada 2022–2025 (+ alerta 2026*) con datos reales oficiales de denuncias por extorsión, gasto devengado PP 0030, serenos/cámaras, población y empresas <code>RUC 20*</code>.</p>
-            <p>Eso permite identificar zonas críticas y distinguir fallas de ejecución, falta de presupuesto/hab. o gestión operativa. Para medir victimización no denunciada distrital o dotación policial PNP, sí requeriría fuentes complementarias en Fase II.</p>
+            <p><strong>Sí, para el objetivo acotado al diagnóstico territorial, presupuestal y operativo municipal:</strong> cubren el 100% de los <strong>1,892 distritos</strong> en ventana cerrada 2022–2025 (+ alerta 2026*) con denuncias por extorsión, gasto devengado PP 0030, serenos, patrullas operativas y cámaras activas municipales, población y empresas <code>RUC 20*</code>.</p>
+            <p>Eso permite identificar zonas críticas y distinguir fallas de ejecución, falta de presupuesto/hab. o déficit de serenazgo/cámaras. Medir victimización no denunciada distrital o dotación policial PNP requeriría acceso interno del Mininter (al no existir censo público de comisarías posterior a 2017).</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>17. ¿Cuál es el objetivo del proyecto, se cumplió o qué faltaría?</summary>
           <div class="faq-answer">
-            <p><strong>Objetivo general:</strong> elaborar y validar un monitor analítico interactivo que integre SIDPOL, INEI/RENAMU, MEF (PP 0030) y SUNAT para detectar distritos con desbalance crítico entre riesgo extorsivo e inversión pública y orientar la asignación presupuestal.</p>
-            <p><strong>¿Se cumplió? Sí:</strong> OE1 ({resumen.storage.raw_total_gb_dec} GB auditados), OE2 (0 huérfanos y cuadre MEF S/ {resumen.max_abs_diff_soles.toFixed(2)}), OE3 (DuckDB + Parquet + ZIP verificado) y OE4 (PMV Astro multianual con mapa distrital interactivo, ranking gerencial, informe, presentación y {resumen.clean_datasets.length} CSV abiertos). <strong>¿Qué falta?</strong> Incluir capturas de <code>npm run preview</code> en el informe, publicar en GitHub Pages, validar usabilidad con un perfil municipal/CODISEC y, a futuro, cruzar Comisarías PNP.</p>
+            <p><strong>Objetivo general:</strong> elaborar y validar un monitor analítico interactivo que integre SIDPOL, Población y RENAMU municipal (serenos, patrullas y cámaras activas x100k hab.), MEF (PP 0030) y SUNAT para detectar distritos con desbalance crítico y orientar la asignación presupuestal.</p>
+            <p><strong>¿Se cumplió? Sí:</strong> OE1 ({resumen.storage.raw_total_gb_dec} GB auditados), OE2 (0 huérfanos y cuadre MEF S/ {resumen.max_abs_diff_soles.toFixed(2)}), OE3 (DuckDB + Parquet + ZIP verificado) y OE4 (PMV Astro multianual con mapa distrital interactivo, capacidad municipal x100k hab., informe, presentación y {resumen.clean_datasets.length} CSV abiertos). <strong>¿Qué falta?</strong> Incluir capturas de <code>npm run preview</code> en el informe, validar usabilidad con un perfil municipal/CODISEC y, mediante convenio con Mininter, complementar con dotación policial PNP.</p>
           </div>
         </details>
 

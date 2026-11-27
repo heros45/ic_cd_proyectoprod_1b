@@ -135,7 +135,14 @@ def check_temporal_consistency(con) -> dict[str, Any]:
     renamu_in_2026 = con.sql(
         """
         SELECT COUNT(*) FROM mart_monitor_extorsion
-        WHERE anio = 2026 AND (tiene_registro_renamu OR serenos_total IS NOT NULL OR camaras_operativas IS NOT NULL)
+        WHERE anio = 2026
+          AND (
+              tiene_registro_renamu
+              OR serenos_total IS NOT NULL
+              OR camaras_operativas IS NOT NULL
+              OR patrullas_operativas IS NOT NULL
+              OR centrales_video_operativas IS NOT NULL
+          )
         """
     ).fetchall()[0][0]
 
@@ -336,6 +343,9 @@ def check_business_rules_and_coverage(con) -> dict[str, Any]:
         ("denuncias_extorsion <= denuncias_totales_temp5_2", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE denuncias_extorsion > denuncias_totales_temp5_2"),
         ("serenos_total >= 0 (cuando existe RENAMU)", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE serenos_total IS NOT NULL AND serenos_total < 0"),
         ("camaras_operativas >= 0 (cuando existe RENAMU)", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE camaras_operativas IS NOT NULL AND camaras_operativas < 0"),
+        ("patrullas_operativas >= 0 (cuando existe RENAMU)", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE patrullas_operativas IS NOT NULL AND patrullas_operativas < 0"),
+        ("autos_camionetas_operativos >= 0 (cuando existe RENAMU)", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE autos_camionetas_operativos IS NOT NULL AND autos_camionetas_operativos < 0"),
+        ("motos_operativas >= 0 (cuando existe RENAMU)", "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE motos_operativas IS NOT NULL AND motos_operativas < 0"),
     ]
 
     rule_results = []
@@ -352,6 +362,12 @@ def check_business_rules_and_coverage(con) -> dict[str, Any]:
     ).fetchall()[0][0]
     cam_inconsistent = con.sql(
         "SELECT COUNT(*) FROM mart_monitor_extorsion WHERE camaras_operativas IS NOT NULL AND camaras_operativas > camaras_total"
+    ).fetchall()[0][0]
+    autos_inconsistent = con.sql(
+        "SELECT COUNT(*) FROM renamu_seguridad_distrital WHERE autos_camionetas_operativos IS NOT NULL AND autos_camionetas_operativos > autos_camionetas_total"
+    ).fetchall()[0][0]
+    motos_inconsistent = con.sql(
+        "SELECT COUNT(*) FROM renamu_seguridad_distrital WHERE motos_operativas IS NOT NULL AND motos_operativas > motos_total"
     ).fetchall()[0][0]
     pop_nulls = con.sql(
         "SELECT ubigeo, distrito_nombre, anio, nota_creacion_inei FROM mart_monitor_extorsion WHERE poblacion IS NULL ORDER BY ubigeo, anio"
@@ -402,6 +418,8 @@ def check_business_rules_and_coverage(con) -> dict[str, Any]:
         "warnings": {
             "devengado_gt_pim_pp0030_cases": dev_gt_pim,
             "renamu_camaras_operativas_gt_total_cases": cam_inconsistent,
+            "renamu_autos_operativos_gt_total_cases": autos_inconsistent,
+            "renamu_motos_operativas_gt_total_cases": motos_inconsistent,
             "population_null_new_districts": [
                 {"ubigeo": r[0], "distrito": r[1], "anio": r[2], "nota": r[3]} for r in pop_nulls
             ],
@@ -538,6 +556,8 @@ def write_validation_report_md(report: dict[str, Any], out_path: Path) -> None:
     add("")
     add(f"- Casos con `devengado_pp0030 > pim_pp0030`: **{b['warnings']['devengado_gt_pim_pp0030_cases']}**")
     add(f"- Casos RENAMU con `camaras_operativas > camaras_total`: **{b['warnings']['renamu_camaras_operativas_gt_total_cases']}**")
+    add(f"- Casos RENAMU con `autos_camionetas_operativos > autos_camionetas_total`: **{b['warnings']['renamu_autos_operativos_gt_total_cases']}**")
+    add(f"- Casos RENAMU con `motos_operativas > motos_total`: **{b['warnings']['renamu_motos_operativas_gt_total_cases']}**")
     add(f"- Celdas con `poblacion IS NULL` (distritos creados después del año de referencia, 0 errores): **{len(b['warnings']['population_null_new_districts'])}**")
     for p in b["warnings"]["population_null_new_districts"]:
         add(f"  - `{p['ubigeo']}` ({p['distrito']}, {p['anio']}): `{p['nota']}`")

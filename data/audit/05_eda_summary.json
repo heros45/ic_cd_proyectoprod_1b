@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26T21:21:28",
-  "elapsed_sec": 2.59,
+  "generated_at": "2026-11-27T12:49:22",
+  "elapsed_sec": 1.93,
   "figures": [
     "fig01_evolucion_temporal_2022_2026.png",
     "fig02_distribuciones_e_iqr_2025.png",
@@ -17,6 +17,7 @@
       "devengado_pp0030": 1263379589.74,
       "pct_ejecucion_global": 82.8,
       "serenos_total": 34548,
+      "patrullas_operativas": 6306,
       "camaras_operativas": 12182
     },
     {
@@ -28,6 +29,7 @@
       "devengado_pp0030": 1467282203.21,
       "pct_ejecucion_global": 84.25,
       "serenos_total": 37006,
+      "patrullas_operativas": 6173,
       "camaras_operativas": 14722
     },
     {
@@ -39,6 +41,7 @@
       "devengado_pp0030": 1820948382.04,
       "pct_ejecucion_global": 88.75,
       "serenos_total": 39591,
+      "patrullas_operativas": 6852,
       "camaras_operativas": 16491
     },
     {
@@ -50,6 +53,7 @@
       "devengado_pp0030": 2013206522.09,
       "pct_ejecucion_global": 91.86,
       "serenos_total": 42333,
+      "patrullas_operativas": 7940,
       "camaras_operativas": 19737
     },
     {
@@ -61,6 +65,7 @@
       "devengado_pp0030": 1716812791.77,
       "pct_ejecucion_global": 71.86,
       "serenos_total": null,
+      "patrullas_operativas": null,
       "camaras_operativas": null
     }
   ],
@@ -156,33 +161,48 @@
       "n_outliers_upper": 681
     },
     {
-      "variable": "serenos_x10k_hab",
-      "label": "Serenos x10k hab (RENAMU)",
+      "variable": "serenos_x100k_hab",
+      "label": "Serenos x100k hab (RENAMU)",
       "count": 7547,
-      "mean": 11.89,
-      "median": 6.65,
+      "mean": 118.86,
+      "median": 66.5,
       "min": 0.0,
-      "max": 592.11,
-      "std": 23.35,
+      "max": 5921.05,
+      "std": 233.5,
       "q1": 0.0,
-      "q3": 14.37,
-      "iqr": 14.37,
-      "iqr_upper_fence": 35.93,
+      "q3": 143.72,
+      "iqr": 143.72,
+      "iqr_upper_fence": 359.31,
       "n_outliers_upper": 520
     },
     {
-      "variable": "camaras_op_x10k_hab",
-      "label": "Cámaras operativas x10k hab (RENAMU)",
+      "variable": "patrullas_op_x100k_hab",
+      "label": "Patrullas op. x100k hab (RENAMU)",
       "count": 7547,
-      "mean": 4.47,
+      "mean": 43.61,
+      "median": 11.24,
+      "min": 0.0,
+      "max": 1913.88,
+      "std": 100.85,
+      "q1": 0.0,
+      "q3": 42.94,
+      "iqr": 42.94,
+      "iqr_upper_fence": 107.34,
+      "n_outliers_upper": 812
+    },
+    {
+      "variable": "camaras_op_x100k_hab",
+      "label": "Cámaras activas x100k hab (RENAMU)",
+      "count": 7547,
+      "mean": 44.69,
       "median": 0.0,
       "min": 0.0,
-      "max": 489.36,
-      "std": 16.83,
+      "max": 4893.62,
+      "std": 168.25,
       "q1": 0.0,
-      "q3": 1.54,
-      "iqr": 1.54,
-      "iqr_upper_fence": 3.86,
+      "q3": 15.43,
+      "iqr": 15.43,
+      "iqr_upper_fence": 38.58,
       "n_outliers_upper": 1545
     }
   ],
@@ -278,33 +298,48 @@
       "n_outliers_upper": 168
     },
     {
-      "variable": "serenos_x10k_hab",
-      "label": "Serenos x10k hab (RENAMU)",
+      "variable": "serenos_x100k_hab",
+      "label": "Serenos x100k hab (RENAMU)",
       "count": 1891,
-      "mean": 12.0,
-      "median": 7.1,
+      "mean": 119.96,
+      "median": 71.0,
       "min": 0.0,
-      "max": 418.57,
-      "std": 21.28,
+      "max": 4185.69,
+      "std": 212.8,
       "q1": 0.0,
-      "q3": 15.06,
-      "iqr": 15.06,
-      "iqr_upper_fence": 37.66,
+      "q3": 150.64,
+      "iqr": 150.64,
+      "iqr_upper_fence": 376.6,
       "n_outliers_upper": 120
     },
     {
-      "variable": "camaras_op_x10k_hab",
-      "label": "Cámaras operativas x10k hab (RENAMU)",
+      "variable": "patrullas_op_x100k_hab",
+      "label": "Patrullas op. x100k hab (RENAMU)",
       "count": 1891,
-      "mean": 6.53,
+      "mean": 55.1,
+      "median": 17.19,
+      "min": 0.0,
+      "max": 1526.72,
+      "std": 119.33,
+      "q1": 0.0,
+      "q3": 54.32,
+      "iqr": 54.32,
+      "iqr_upper_fence": 135.8,
+      "n_outliers_upper": 195
+    },
+    {
+      "variable": "camaras_op_x100k_hab",
+      "label": "Cámaras activas x100k hab (RENAMU)",
+      "count": 1891,
+      "mean": 65.29,
       "median": 0.0,
       "min": 0.0,
-      "max": 489.36,
-      "std": 23.14,
+      "max": 4893.62,
+      "std": 231.45,
       "q1": 0.0,
-      "q3": 4.46,
-      "iqr": 4.46,
-      "iqr_upper_fence": 11.16,
+      "q3": 44.64,
+      "iqr": 44.64,
+      "iqr_upper_fence": 111.6,
       "n_outliers_upper": 279
     },
     {
@@ -476,6 +511,38 @@
     "high_risk_low_spend": 55,
     "median_tasa_x100k": 44.03,
     "median_devengado_per_capita": 38.19
+  },
+  "operational_capacity_2025": {
+    "national_totals": {
+      "serenos_total": 42333,
+      "autos_camionetas_operativos": 3301,
+      "motos_operativas": 4639,
+      "patrullas_operativas": 7940,
+      "camaras_operativas": 19737,
+      "centrales_video_operativas": 602
+    },
+    "urban_n": 295,
+    "urban_zero_deficits": {
+      "serenos_zero": 7,
+      "patrullas_zero": 8,
+      "camaras_zero": 73,
+      "centrales_video_zero": 86
+    },
+    "urban_high_rate_medians": {
+      "serenos_x100k_hab": 102.14,
+      "patrullas_op_x100k_hab": 17.16,
+      "camaras_op_x100k_hab": 41.72
+    },
+    "urban_low_rate_medians": {
+      "serenos_x100k_hab": 80.34,
+      "patrullas_op_x100k_hab": 14.07,
+      "camaras_op_x100k_hab": 27.68
+    },
+    "urban_spearman_vs_tasa": {
+      "serenos_x100k_hab": 0.2427,
+      "patrullas_op_x100k_hab": 0.1679,
+      "camaras_op_x100k_hab": 0.1142
+    }
   },
   "department_2025": [
     {
@@ -930,7 +997,9 @@
       "denuncias_extorsion": 1589,
       "tasa_extorsion_x100k": 598.4866,
       "devengado_pp0030_per_capita": 258.6757,
-      "serenos_x10k_hab": 37.25
+      "serenos_x100k_hab": 372.5005,
+      "patrullas_op_x100k_hab": 66.6659,
+      "camaras_op_x100k_hab": 65.536
     },
     {
       "ubigeo": "200601",
@@ -940,7 +1009,9 @@
       "denuncias_extorsion": 1033,
       "tasa_extorsion_x100k": 521.196,
       "devengado_pp0030_per_capita": 46.1667,
-      "serenos_x10k_hab": 10.6459
+      "serenos_x100k_hab": 106.4592,
+      "patrullas_op_x100k_hab": 10.5955,
+      "camaras_op_x100k_hab": 18.6682
     },
     {
       "ubigeo": "130208",
@@ -950,7 +1021,9 @@
       "denuncias_extorsion": 139,
       "tasa_extorsion_x100k": 463.5806,
       "devengado_pp0030_per_capita": 255.187,
-      "serenos_x10k_hab": 6.0032
+      "serenos_x100k_hab": 60.032,
+      "patrullas_op_x100k_hab": 13.3404,
+      "camaras_op_x100k_hab": 80.0427
     },
     {
       "ubigeo": "021808",
@@ -960,7 +1033,9 @@
       "denuncias_extorsion": 104,
       "tasa_extorsion_x100k": 432.7743,
       "devengado_pp0030_per_capita": 99.8882,
-      "serenos_x10k_hab": 18.3097
+      "serenos_x100k_hab": 183.0968,
+      "patrullas_op_x100k_hab": 12.4839,
+      "camaras_op_x100k_hab": 0.0
     },
     {
       "ubigeo": "130401",
@@ -970,7 +1045,9 @@
       "denuncias_extorsion": 215,
       "tasa_extorsion_x100k": 429.0133,
       "devengado_pp0030_per_capita": 45.1804,
-      "serenos_x10k_hab": 7.9816
+      "serenos_x100k_hab": 79.8164,
+      "patrullas_op_x100k_hab": 17.9587,
+      "camaras_op_x100k_hab": 67.844
     },
     {
       "ubigeo": "240301",
@@ -980,7 +1057,9 @@
       "denuncias_extorsion": 108,
       "tasa_extorsion_x100k": 380.0943,
       "devengado_pp0030_per_capita": 326.579,
-      "serenos_x10k_hab": 13.0217
+      "serenos_x100k_hab": 130.2175,
+      "patrullas_op_x100k_hab": 42.2327,
+      "camaras_op_x100k_hab": 0.0
     },
     {
       "ubigeo": "131201",
@@ -990,7 +1069,9 @@
       "denuncias_extorsion": 223,
       "tasa_extorsion_x100k": 360.0607,
       "devengado_pp0030_per_capita": 114.2616,
-      "serenos_x10k_hab": 10.495
+      "serenos_x100k_hab": 104.9504,
+      "patrullas_op_x100k_hab": 6.4585,
+      "camaras_op_x100k_hab": 0.0
     },
     {
       "ubigeo": "130702",
@@ -1000,7 +1081,9 @@
       "denuncias_extorsion": 166,
       "tasa_extorsion_x100k": 357.7432,
       "devengado_pp0030_per_capita": 25.2537,
-      "serenos_x10k_hab": 8.6203
+      "serenos_x100k_hab": 86.2032,
+      "patrullas_op_x100k_hab": 10.7754,
+      "camaras_op_x100k_hab": 0.0
     },
     {
       "ubigeo": "130101",
@@ -1010,7 +1093,9 @@
       "denuncias_extorsion": 1277,
       "tasa_extorsion_x100k": 354.74,
       "devengado_pp0030_per_capita": 33.5465,
-      "serenos_x10k_hab": 20.5566
+      "serenos_x100k_hab": 205.5658,
+      "patrullas_op_x100k_hab": 20.2788,
+      "camaras_op_x100k_hab": 12.7784
     },
     {
       "ubigeo": "240101",
@@ -1020,7 +1105,9 @@
       "denuncias_extorsion": 383,
       "tasa_extorsion_x100k": 316.4871,
       "devengado_pp0030_per_capita": 37.2181,
-      "serenos_x10k_hab": 5.2886
+      "serenos_x100k_hab": 52.8856,
+      "patrullas_op_x100k_hab": 8.2634,
+      "camaras_op_x100k_hab": 8.2634
     },
     {
       "ubigeo": "131202",
@@ -1030,7 +1117,9 @@
       "denuncias_extorsion": 140,
       "tasa_extorsion_x100k": 311.6999,
       "devengado_pp0030_per_capita": 55.0761,
-      "serenos_x10k_hab": 13.5812
+      "serenos_x100k_hab": 135.8121,
+      "patrullas_op_x100k_hab": 46.755,
+      "camaras_op_x100k_hab": 13.3586
     },
     {
       "ubigeo": "130102",
@@ -1040,7 +1129,9 @@
       "denuncias_extorsion": 413,
       "tasa_extorsion_x100k": 307.6167,
       "devengado_pp0030_per_capita": 36.1729,
-      "serenos_x10k_hab": 5.0649
+      "serenos_x100k_hab": 50.6488,
+      "patrullas_op_x100k_hab": 7.4483,
+      "camaras_op_x100k_hab": 48.4142
     },
     {
       "ubigeo": "130704",
@@ -1050,7 +1141,9 @@
       "denuncias_extorsion": 104,
       "tasa_extorsion_x100k": 302.8538,
       "devengado_pp0030_per_capita": 30.7599,
-      "serenos_x10k_hab": 9.6098
+      "serenos_x100k_hab": 96.0978,
+      "patrullas_op_x100k_hab": 26.2085,
+      "camaras_op_x100k_hab": 64.0652
     },
     {
       "ubigeo": "130205",
@@ -1060,7 +1153,9 @@
       "denuncias_extorsion": 93,
       "tasa_extorsion_x100k": 300.3876,
       "devengado_pp0030_per_capita": 20.0827,
-      "serenos_x10k_hab": 5.168
+      "serenos_x100k_hab": 51.6796,
+      "patrullas_op_x100k_hab": 16.1499,
+      "camaras_op_x100k_hab": 0.0
     },
     {
       "ubigeo": "130402",
@@ -1070,7 +1165,9 @@
       "denuncias_extorsion": 80,
       "tasa_extorsion_x100k": 296.45,
       "devengado_pp0030_per_capita": 24.1807,
-      "serenos_x10k_hab": 8.8935
+      "serenos_x100k_hab": 88.935,
+      "patrullas_op_x100k_hab": 18.5281,
+      "camaras_op_x100k_hab": 0.0
     }
   ],
   "findings_matrix": [

@@ -1,7 +1,7 @@
 # Diccionario Final desde Base de Datos, Dataset Analítico v1 y Respaldo (Fase 4)
 
 - **Proyecto:** Monitor Cívico de Riesgo Extorsivo
-- **Fecha de generación:** 2026-11-26T21:21:29
+- **Fecha de generación:** 2026-11-27T12:49:23
 - **Motor de almacenamiento:** DuckDB (`data/clean/monitor_extorsion.duckdb`) + Parquet ZSTD + CSV analítico (`v1`)
 
 ## 1. Inventario de Tablas en `monitor_extorsion.duckdb`
@@ -14,9 +14,9 @@
 | sidpol_extorsion_distrital | 8,090 | 9 | Tabla normalizada por fuente |
 | sunat_contribuyentes_distrital | 1,891 | 5 | Tabla normalizada por fuente |
 | renamu_seguridad_distrital | 7,547 | 20 | Tabla normalizada por fuente |
-| mart_monitor_extorsion | 9,460 | 52 | Tabla analítica integrada (panel 1,892 × 5 años) |
+| mart_monitor_extorsion | 9,460 | 56 | Tabla analítica integrada (panel 1,892 × 5 años) |
 | estacionalidad_mensual_dpto | 1,450 | 7 | Serie mensual departamental (25 dptos. × meses 2022–2026*) |
-| distritos_priorizados_riesgo | 1,892 | 26 | Modelo de priorización y brecha riesgo–capacidad (2025) |
+| distritos_priorizados_riesgo | 1,892 | 30 | Modelo de priorización y brecha riesgo–capacidad (2025) |
 
 ## 2. Diccionario de Datos Final — `mart_monitor_extorsion` (y `monitor_extorsion_analitico_v1.csv`)
 
@@ -63,23 +63,27 @@
 | 39 | camaras_operativas | BIGINT | Cámaras de videovigilancia operativas |
 | 40 | camaras_inoperativas | BIGINT | Cámaras de videovigilancia inoperativas |
 | 41 | centrales_video_operativas | BIGINT | Centrales de control de videovigilancia operativas |
-| 42 | patrullaje_integrado_pnp | INTEGER | Indicador homologado de patrullaje integrado Serenazgo–PNP (1=Sí, 0=No) |
-| 43 | tiene_codisec | INTEGER | Indicador de Comité Distrital/Provincial de Seguridad Ciudadana conformado |
-| 44 | tiene_plan_seguridad | INTEGER | Indicador de Plan de Seguridad Ciudadana formulado |
-| 45 | sunat_ruc_activos_habidos_ubigeo | BIGINT | Contribuyentes SUNAT ACTIVO+HABIDO con UBIGEO válido (corte 23/11/2026) |
-| 46 | sunat_empresas_juridicas_20 | HUGEINT | Empresas jurídicas SUNAT (RUC 20*) activas y habidas (corte 23/11/2026) |
-| 47 | tasa_extorsion_x100k | DOUBLE | Denuncias de extorsión por cada 100,000 habitantes |
-| 48 | pim_pp0030_per_capita | DOUBLE | Presupuesto modificado PP 0030 por habitante (S/ / hab) |
-| 49 | devengado_pp0030_per_capita | DOUBLE | Gasto devengado PP 0030 por habitante (S/ / hab) |
-| 50 | serenos_x10k_hab | DOUBLE | Efectivos de serenazgo por cada 10,000 habitantes (2022–2025) |
-| 51 | camaras_op_x10k_hab | DOUBLE | Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025) |
-| 52 | empresas_juridicas_x1k_hab | DOUBLE | Empresas jurídicas (RUC 20*) por cada 1,000 habitantes |
+| 42 | patrullas_operativas | BIGINT | Total de patrullas operativas municipales (autos/camionetas + motos operativas, RENAMU) |
+| 43 | patrullaje_integrado_pnp | INTEGER | Indicador homologado de patrullaje integrado Serenazgo–PNP (1=Sí, 0=No) |
+| 44 | tiene_codisec | INTEGER | Indicador de Comité Distrital/Provincial de Seguridad Ciudadana conformado |
+| 45 | tiene_plan_seguridad | INTEGER | Indicador de Plan de Seguridad Ciudadana formulado |
+| 46 | sunat_ruc_activos_habidos_ubigeo | BIGINT | Contribuyentes SUNAT ACTIVO+HABIDO con UBIGEO válido (corte 23/11/2026) |
+| 47 | sunat_empresas_juridicas_20 | HUGEINT | Empresas jurídicas SUNAT (RUC 20*) activas y habidas (corte 23/11/2026) |
+| 48 | tasa_extorsion_x100k | DOUBLE | Denuncias de extorsión por cada 100,000 habitantes |
+| 49 | pim_pp0030_per_capita | DOUBLE | Presupuesto modificado PP 0030 por habitante (S/ / hab) |
+| 50 | devengado_pp0030_per_capita | DOUBLE | Gasto devengado PP 0030 por habitante (S/ / hab) |
+| 51 | serenos_x10k_hab | DOUBLE | Efectivos de serenazgo por cada 10,000 habitantes (2022–2025) |
+| 52 | camaras_op_x10k_hab | DOUBLE | Cámaras de videovigilancia operativas por cada 10,000 habitantes (2022–2025) |
+| 53 | serenos_x100k_hab | DOUBLE | Efectivos de serenazgo municipales por cada 100,000 habitantes (2022–2025) |
+| 54 | patrullas_op_x100k_hab | DOUBLE | Patrullas municipales operativas (autos + motos) por cada 100,000 habitantes (2022–2025) |
+| 55 | camaras_op_x100k_hab | DOUBLE | Cámaras de videovigilancia activas por cada 100,000 habitantes (2022–2025) |
+| 56 | empresas_juridicas_x1k_hab | DOUBLE | Empresas jurídicas (RUC 20*) por cada 1,000 habitantes |
 
 ## 3. Ficha de Preparación del Dataset Analítico v1
 
 | Elemento | Especificación verificada |
 | --- | --- |
-| Archivo exportado | `data/clean/monitor_extorsion_analitico_v1.csv` (2,329.32 KB, UTF-8-SIG con BOM verificado) |
+| Archivo exportado | `data/clean/monitor_extorsion_analitico_v1.csv` (2,487.53 KB, UTF-8-SIG con BOM verificado) |
 | Unidad de análisis | Distrito del Perú (`ubigeo CHAR(6)`) por año calendario (`anio`) |
 | Granularidad y cardinalidad | 9,460 filas = 1,892 distritos × 5 años (`2022–2026`), 0 duplicados |
 | Control de `JOIN` | Left joins desde grilla maestra `dim_ubigeo × anios`; conteo validado (= 9,460) |
@@ -89,7 +93,7 @@
 
 | Parámetro de respaldo | Resultado |
 | --- | --- |
-| Archivo ZIP de respaldo | `data/clean/backups/monitor_extorsion_respaldo_v1.zip` (3.44 MB, 18 archivos) |
+| Archivo ZIP de respaldo | `data/clean/backups/monitor_extorsion_respaldo_v1.zip` (3.77 MB, 18 archivos) |
 | Integridad de conteos post-recuperación | Idéntica en las 9 tablas |
 | Integridad monetaria post-recuperación | Idéntica en PIM y Devengado PP 0030 |
 | Llaves huérfanas (`mart` vs `dim_ubigeo`) | 0 |

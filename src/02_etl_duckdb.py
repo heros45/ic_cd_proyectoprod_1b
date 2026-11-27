@@ -827,6 +827,11 @@ def build_mart_and_export(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             r.camaras_operativas,
             r.camaras_inoperativas,
             r.centrales_video_operativas,
+            CASE
+                WHEN r.autos_camionetas_operativos IS NOT NULL OR r.motos_operativas IS NOT NULL
+                THEN COALESCE(r.autos_camionetas_operativos, 0) + COALESCE(r.motos_operativas, 0)
+                ELSE NULL
+            END AS patrullas_operativas,
             r.patrullaje_integrado_pnp,
             r.tiene_codisec,
             r.tiene_plan_seguridad,
@@ -851,6 +856,15 @@ def build_mart_and_export(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             CASE WHEN p.poblacion > 0 AND r.camaras_operativas IS NOT NULL
                 THEN ROUND(10000.0 * r.camaras_operativas / p.poblacion, 4)
                 ELSE NULL END AS camaras_op_x10k_hab,
+            CASE WHEN p.poblacion > 0 AND r.serenos_total IS NOT NULL
+                THEN ROUND(100000.0 * r.serenos_total / p.poblacion, 4)
+                ELSE NULL END AS serenos_x100k_hab,
+            CASE WHEN p.poblacion > 0 AND (r.autos_camionetas_operativos IS NOT NULL OR r.motos_operativas IS NOT NULL)
+                THEN ROUND(100000.0 * (COALESCE(r.autos_camionetas_operativos, 0) + COALESCE(r.motos_operativas, 0)) / p.poblacion, 4)
+                ELSE NULL END AS patrullas_op_x100k_hab,
+            CASE WHEN p.poblacion > 0 AND r.camaras_operativas IS NOT NULL
+                THEN ROUND(100000.0 * r.camaras_operativas / p.poblacion, 4)
+                ELSE NULL END AS camaras_op_x100k_hab,
             CASE WHEN p25.poblacion > 0
                 THEN ROUND(1000.0 * COALESCE(su.ruc_personas_juridicas_20, 0) / p25.poblacion, 4)
                 ELSE NULL END AS empresas_juridicas_x1k_hab
@@ -1083,7 +1097,7 @@ def write_cleaning_log_md(audit: dict[str, Any], out_path: Path) -> None:
     # PASO 6: INTEGRACIÓN
     add("## 7. Paso 6 — Integración en Tabla Analítica (`mart_monitor_extorsion`) y Exportación")
     add("")
-    add("Se construyó un panel balanceado mediante producto cartesiano `dim_ubigeo (1,892) × años (2022–2026)` = **9,460 registros**, integrando mediante `LEFT JOIN` todas las fuentes limpias y derivando tasas comparables entre distritos de distinto tamaño poblacional (`tasa_extorsion_x100k`, `pim_pp0030_per_capita`, `devengado_pp0030_per_capita`, `serenos_x10k_hab`, `camaras_op_x10k_hab`, `empresas_juridicas_x1k_hab`). Adicionalmente se construyó `estacionalidad_mensual_dpto` (25 departamentos × meses `1..12` para `2022–2026*`) uniendo denuncias mensuales de SIDPOL y ejecución mensual de MEF (`MES_EJE 1..12`, preservando `NULL` fuera del mes de corte 2026).")
+    add("Se construyó un panel balanceado mediante producto cartesiano `dim_ubigeo (1,892) × años (2022–2026)` = **9,460 registros**, integrando mediante `LEFT JOIN` todas las fuentes limpias y derivando tasas comparables entre distritos de distinto tamaño poblacional (`tasa_extorsion_x100k`, `pim_pp0030_per_capita`, `devengado_pp0030_per_capita`, `serenos_x10k_hab`, `camaras_op_x10k_hab`, `serenos_x100k_hab`, `patrullas_op_x100k_hab`, `camaras_op_x100k_hab`, `empresas_juridicas_x1k_hab`). Adicionalmente se construyó `estacionalidad_mensual_dpto` (25 departamentos × meses `1..12` para `2022–2026*`) uniendo denuncias mensuales de SIDPOL y ejecución mensual de MEF (`MES_EJE 1..12`, preservando `NULL` fuera del mes de corte 2026).")
     add("")
     add(md_table(
         ["Tabla limpia (DuckDB & Parquet)", "Filas", "Archivo Parquet", "Tamaño (KB)"],
